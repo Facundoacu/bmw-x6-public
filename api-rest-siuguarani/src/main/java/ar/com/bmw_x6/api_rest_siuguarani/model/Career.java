@@ -1,0 +1,33 @@
+package ar.com.bmw_x6.api_rest_siuguarani.model;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.Setter;
+
+@Entity
+@Table(name = "carrera")
+@Getter
+@Setter
+public class Career {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_carrera")
+    private Long idCarrera;
+
+    @Column(name = "nombre", nullable = false, length = 100)
+    private String nombre;
+
+    @Column(name = "duracion")
+    private Integer duracion;
+
+    @ManyToOne
+    @JoinColumn(name = "id_facultad", nullable = false)
+    private University facultad;
+}
