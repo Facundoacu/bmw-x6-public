@@ -17,8 +17,8 @@ public class CareerService {
   public List<Career> getAllCareers() {
     return careerRepository.findAll();
   }
-
-  public List<Career> getCarrerasByFacultad(Long idFacultad) {
+/*
+  public List<Career> getCarrerasByFacultad(Integer idFacultad) {
     return careerRepository.findByFacultadIdFacultad(idFacultad);
-  }
+  }*/
 }
