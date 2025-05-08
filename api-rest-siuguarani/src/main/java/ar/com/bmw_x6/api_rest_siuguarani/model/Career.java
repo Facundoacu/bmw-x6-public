@@ -33,7 +33,8 @@ public class Career {
     private Integer duracion;
     @OneToMany(mappedBy = "carrera")
     private List<Materia> materias;
-   /* @ManyToOne
+    
+    @ManyToOne
     @JoinColumn(name = "id_facultad", nullable = false)
-    private University facultad;*/
+    private University facultad;
 }
