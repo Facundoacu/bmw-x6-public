@@ -10,13 +10,10 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "estudiante")
-
+@Getter
+@Setter
 public class Student {
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer LU;
-	
-	public Integer getLU() {
-		return LU;
-	}
+    private Long LU;
 }

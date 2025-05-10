@@ -19,7 +19,7 @@ public class University {
   @Id
   @GeneratedValue(strategy = GenerationType.IDENTITY)
   @Column(name = "id_facultad")
-  private Long idFacultad;
+  private Integer idFacultad;
 
   @Column(name = "nombre", nullable = false, length = 100)
   private String nombre;

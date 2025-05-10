@@ -1,5 +1,6 @@
 package ar.com.bmw_x6.api_rest_siuguarani.model;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import jakarta.persistence.Column;
@@ -18,19 +19,20 @@ import lombok.Setter;
 @Table(name = "carrera")
 @Getter
 @Setter
-public class Career {
+public class Carrera {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_carrera")
     private Integer idCarrera;
-    public Integer getCarrera() {
-    	return idCarrera;
-    }
+
     @Column(name = "nombre", nullable = false, length = 100)
     private String nombre;
 
     @Column(name = "duracion")
     private Integer duracion;
+    
+    @OneToMany(mappedBy = "carrera")
+    private List<CarreraEstudiante> estudiantes = new ArrayList<>();
     @OneToMany(mappedBy = "carrera")
     private List<Materia> materias;
     
