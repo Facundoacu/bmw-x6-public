@@ -30,7 +30,7 @@ public class CareerController {
 
     @Operation(summary = "Listar carreras por facultad")
     @GetMapping("/{idFacultad}")
-    public List<Career> getCarrerasByFacultad(@PathVariable Long idFacultad) {
+    public List<Career> getCarrerasByFacultad(@PathVariable Integer idFacultad) {
         return careerService.getCarrerasByFacultad(idFacultad);
     }
 }
