@@ -18,7 +18,7 @@ public class ServicioCarrera {
     return repositorioCarrera.findAll();
   }
 
-//  public List<Career> getCarrerasByFacultad(Integer idFacultad) {
-//    return careerRepository.findByFacultadIdFacultad(idFacultad);
-//  }
+ public List<Carrera> getCarrerasByFacultad(Integer idFacultad) {
+   return repositorioCarrera.findByFacultad_IdFacultad(idFacultad);
+ }
 }

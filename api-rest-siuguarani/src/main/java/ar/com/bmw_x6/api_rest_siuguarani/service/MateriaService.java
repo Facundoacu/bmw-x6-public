@@ -5,9 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import ar.com.bmw_x6.api_rest_siuguarani.model.Career;
 import ar.com.bmw_x6.api_rest_siuguarani.model.Materia;
-import ar.com.bmw_x6.api_rest_siuguarani.repository.CareerRepository;
 import ar.com.bmw_x6.api_rest_siuguarani.repository.MateriaRepository;
 
 @Service

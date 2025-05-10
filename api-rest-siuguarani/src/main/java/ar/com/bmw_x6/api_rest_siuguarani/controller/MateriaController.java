@@ -11,9 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
-import ar.com.bmw_x6.api_rest_siuguarani.model.Career;
 import ar.com.bmw_x6.api_rest_siuguarani.model.Materia;
-import ar.com.bmw_x6.api_rest_siuguarani.service.CareerService;
 import ar.com.bmw_x6.api_rest_siuguarani.service.MateriaService;
 
 @RestController()
