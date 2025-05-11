@@ -2,6 +2,7 @@ package ar.com.bmw_x6.api_rest_siuguarani.model;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Set;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -33,10 +34,11 @@ public class Carrera {
     
     @OneToMany(mappedBy = "carrera")
     private List<CarreraEstudiante> estudiantes = new ArrayList<>();
+    
     @OneToMany(mappedBy = "carrera")
-    private List<Materia> materias;
+    private Set<Materia> materias;
     
     @ManyToOne
     @JoinColumn(name = "id_facultad", nullable = false)
-    private University facultad;
+    private Facultad facultad;
 }
