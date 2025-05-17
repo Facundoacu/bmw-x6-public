@@ -8,11 +8,12 @@ A continuación, se detallan los pasos para configurar el entorno y ejecutar la 
 
 Primero, es necesario establecer la estructura de la base de datos.
 
-* Ejecutar el script: `esquema-bmw-v2.sql`
+* Ejecutar el script: [esquema-bmw-v2.sql](src/esquema/esquema-bmw-v2.sql)
 
 ---
 
 ## 2. Carga de Datos Estáticos 📚
+
 
 Una vez creado el esquema, se procederá a cargar los datos fundamentales del sistema. Estos datos incluyen información sobre:
 * Profesores
@@ -21,7 +22,7 @@ Una vez creado el esquema, se procederá a cargar los datos fundamentales del si
 * Carreras
 * Etc.
 
-* Ejecutar los scripts de **datos estáticos** correspondientes.
+* Ejecutar los scripts de [datos estáticos](src/datos_estaticos) correspondientes.
 
 ---
 
@@ -29,7 +30,7 @@ Una vez creado el esquema, se procederá a cargar los datos fundamentales del si
 
 Con los datos base cargados, el siguiente paso es definir la lógica de la simulación.
 
-* Ejecutar los scripts de `historia_academica`. Estos scripts contienen el algoritmo de simulación y sus funciones asociadas.
+* Ejecutar los scripts de [historia_academica](src/historia_academica). Estos scripts contienen el algoritmo de simulación y sus funciones asociadas.
 
 ---
 
