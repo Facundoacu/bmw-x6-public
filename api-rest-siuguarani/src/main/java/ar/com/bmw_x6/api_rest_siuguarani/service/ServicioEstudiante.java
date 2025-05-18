@@ -8,7 +8,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import ar.com.bmw_x6.api_rest_siuguarani.dto.EstudianteDTO;
+import ar.com.bmw_x6.api_rest_siuguarani.dto.HistoriaAcademicaDTO;
 import ar.com.bmw_x6.api_rest_siuguarani.model.Estudiante;
+import ar.com.bmw_x6.api_rest_siuguarani.model.HistoriaAcademica;
+import ar.com.bmw_x6.api_rest_siuguarani.repository.HistoriaAcademicaRepository;
 import ar.com.bmw_x6.api_rest_siuguarani.repository.RepositorioEstudiante;
 
 @Service
@@ -16,14 +19,29 @@ public class ServicioEstudiante {
 
 	@Autowired
 	private RepositorioEstudiante repositorioEstudiante;
-
-	public List<EstudianteDTO> getEstudiantes(Integer id_carrera, String nombre, String apellido, String e_mail,
+	
+	@Autowired
+    private HistoriaAcademicaRepository historiaAcademicaRepository;
+	
+	public List<EstudianteDTO> getEstudiantes(Integer LU, Integer id_carrera, String nombre, String apellido, String e_mail,
             Date fecha_nacimiento, String loc_origen) {
-        List<Estudiante> estudiantes = repositorioEstudiante.findByFilters(id_carrera, nombre, apellido, e_mail, fecha_nacimiento, loc_origen);
-        return estudiantes.stream().map(this::convertirADTO).collect(Collectors.toList());
+        List<Estudiante> estudiantes = repositorioEstudiante.findByFilters(LU, id_carrera, nombre, apellido, e_mail, fecha_nacimiento, loc_origen);
+        return estudiantes.stream().map(this::convertirEstudianteADTO).collect(Collectors.toList());
+    }
+	
+	public List<HistoriaAcademicaDTO> getHistoriaAcademica(Integer lu, Integer idMateria) {
+        List<HistoriaAcademica> historiaList;
+        
+        if (idMateria != null) {
+            historiaList = historiaAcademicaRepository.findByEstudiante_LUAndMateria_IdMateria(lu, idMateria);
+        } else {
+            historiaList = historiaAcademicaRepository.findByEstudiante_LU(lu);
+        }
+
+        return historiaList.stream().map(this::convertirHistoriaAcademicaADTO).collect(Collectors.toList());
     }
 
-    private EstudianteDTO convertirADTO(Estudiante estudiante) {
+    private EstudianteDTO convertirEstudianteADTO(Estudiante estudiante) {
         EstudianteDTO dto = new EstudianteDTO();
         dto.setLU(estudiante.getLU());
         dto.setDNI(estudiante.getDNI());
@@ -32,6 +50,15 @@ public class ServicioEstudiante {
         dto.setEmail(estudiante.getEmail());
         dto.setFechaNacimiento(estudiante.getFechaNacimiento());
         dto.setLocalidadOrigen(estudiante.getLocalidadOrigen());
+        return dto;
+    }
+    
+    private HistoriaAcademicaDTO convertirHistoriaAcademicaADTO(HistoriaAcademica historia) {
+        HistoriaAcademicaDTO dto = new HistoriaAcademicaDTO();
+        dto.setIdHistAcademica(historia.getIdHistAcademica());
+        dto.setMateria(historia.getMateria().getNombMateria());
+        dto.setNotaCursada(historia.getNotaCursada());
+        dto.setPromocion(historia.getPromocion());
         return dto;
     }
 }

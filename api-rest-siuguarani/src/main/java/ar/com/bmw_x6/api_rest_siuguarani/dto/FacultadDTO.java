@@ -8,5 +8,6 @@ import lombok.Data;
 public class FacultadDTO {
     private Integer idFacultad;
     private String nombre;
+    private String dirSede;
     private List<CarreraDTO> carreras;
 }
