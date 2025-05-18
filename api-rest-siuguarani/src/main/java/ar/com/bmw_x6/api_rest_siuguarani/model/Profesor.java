@@ -42,7 +42,13 @@ public class Profesor {
     // relación a la tabla intermedia ProfesorMateria
     @OneToMany(mappedBy = "profesor", fetch = FetchType.LAZY)
     private List<ProfesorMateria> dictaMaterias = new ArrayList<>();
-
+    
+    public Integer getIdProfesor() {
+    	return idProfesor;
+    }
+    public String getNombre() {
+    	return nombre;
+    }
 	@Override
 	public String toString() {
 		return this.getNombre() + " " + this.getApellido() + " " + this.getDictaMaterias();
