@@ -1,15 +1,43 @@
-# Generación de Datos para Guaraní
+# Pasos para crear y poblar la base de datos del Guarani 🚀
 
-Este repositorio contiene scripts y documentación para la generación de datos utilizados en el sistema Guaraní. El proyecto se divide en dos partes principales:
+A continuación, se detallan los pasos para configurar el entorno y ejecutar la simulación de historia académica:
+
+---
+
+## 1. Creación del Esquema de Base de Datos 🧱
+
+Primero, es necesario establecer la estructura de la base de datos.
+
+* Ejecutar el script: [esquema-bmw-v2.sql](src/esquema/esquema-bmw-v2.sql)
+
+---
+
+## 2. Carga de Datos Estáticos 📚
 
 
-### Scripts Principales
+Una vez creado el esquema, se procederá a cargar los datos fundamentales del sistema. Estos datos incluyen información sobre:
+* Profesores
+* Materias
+* Correlatividades
+* Carreras
+* Etc.
 
-* **Esquema de la Base de Datos**: Scripts para la creación de las tablas y relaciones de la base de datos de Guaraní.
-* **Población de Datos Estáticos**: Scripts para insertar datos que no cambian con el tiempo, como carreras, materias, etc.
-* **Generación de Datos Dinámicos**: Scripts que implementan algoritmos para simular la generación de datos variables, como inscripciones de alumnos, actas de examen, etc.
+* Ejecutar los scripts de [datos estáticos](src/datos_estaticos) correspondientes.
 
-## Contenido de `docs/`
+---
 
-La carpeta `docs/` contiene documentación detallada sobre la estructura y el funcionamiento de los scripts en `src/`. Esta documentación está destinada a desarrolladores y administradores de la base de datos.
+## 3. Definición del Algoritmo de Simulación ⚙️
 
+Con los datos base cargados, el siguiente paso es definir la lógica de la simulación.
+
+* Ejecutar los scripts de [historia_academica](src/historia_academica). Estos scripts contienen el algoritmo de simulación y sus funciones asociadas.
+
+---
+
+## 4. Ejecución de la Simulación 🏁
+
+Finalmente, con todo el entorno preparado, se puede invocar el procedimiento para simular la historia académica.
+
+* Invocar el procedimiento almacenado: `CALL simular_historia_academicav3();`
+
+---
