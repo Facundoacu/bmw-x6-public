@@ -16,11 +16,12 @@ public interface RepositorioEstudiante extends JpaRepository<Estudiante, Long> {
 	        "FROM Estudiante e " +
 	        "JOIN CarreraEstudiante ce ON e.LU = ce.idEstudiante " +
 	        "WHERE (:id_carrera IS NULL OR ce.idCarrera = :id_carrera) AND " +
+	        "(:LU IS NULL OR e.LU = %:LU%) AND " +
 	        "(:nombre IS NULL OR e.nombre LIKE %:nombre%) AND " +
 	        "(:apellido IS NULL OR e.apellido LIKE %:apellido%) AND " +
 	        "(:e_mail IS NULL OR e.email LIKE %:e_mail%) AND " +
 	        "(:fecha_nacimiento IS NULL OR e.fechaNacimiento = :fecha_nacimiento) AND " +
 	        "(:loc_origen IS NULL OR e.localidadOrigen LIKE %:loc_origen%)")
-	List<Estudiante> findByFilters(Integer id_carrera, String nombre, String apellido, String e_mail,
+	List<Estudiante> findByFilters(Integer LU, Integer id_carrera, String nombre, String apellido, String e_mail,
 	        Date fecha_nacimiento, String loc_origen);
 }

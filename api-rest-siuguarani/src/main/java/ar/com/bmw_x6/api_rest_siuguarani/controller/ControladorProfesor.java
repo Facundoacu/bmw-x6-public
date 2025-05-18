@@ -17,7 +17,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 
 @RestController
-@RequestMapping("/profesor")
+@RequestMapping("v1/profesor")
 @Tag(name = "Profesores", description = "Operaciones relacionadas con los profesores.")
 public class ControladorProfesor {
 
