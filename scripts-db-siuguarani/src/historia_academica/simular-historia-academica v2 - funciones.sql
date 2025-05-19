@@ -165,6 +165,47 @@ BEGIN
   CLOSE cur3;
 END$$
 
+create  PROCEDURE `generar_encuesta`(
+    p_id_profesor INT,
+    p_id_materia INT,
+    p_aprobado BOOL
+)
+    DETERMINISTIC
+BEGIN
+    DECLARE valoracion_academica INT;
+    DECLARE respeto INT;
+    DECLARE asistencia INT;
+    DECLARE puntualidad INT;
+    DECLARE quejas INT;
+
+    DECLARE encuesta_neutra INT DEFAULT 3;
+
+    IF p_aprobado = 0 THEN
+        -- Más probabilidad de valores bajos y quejas altas
+        SET valoracion_academica = IF(RAND() < 0.6, FLOOR(RAND() * 3), encuesta_neutra);
+        SET respeto = IF(RAND() < 0.6, FLOOR(RAND() * 3), encuesta_neutra);
+        SET asistencia = IF(RAND() < 0.6, FLOOR(RAND() * 3), encuesta_neutra);
+        SET puntualidad = IF(RAND() < 0.6, FLOOR(RAND() * 3), encuesta_neutra);
+        SET quejas = IF(RAND() < 0.6, FLOOR(2 + RAND() * 4), 0);
+    ELSE
+        -- Alta probabilidad de valores neutros o buenos, pocas quejas
+        SET valoracion_academica = IF(RAND() < 0.7, encuesta_neutra, FLOOR(3 + RAND() * 3));
+        SET respeto = IF(RAND() < 0.7, encuesta_neutra, FLOOR(3 + RAND() * 3));
+        SET asistencia = IF(RAND() < 0.7, encuesta_neutra, FLOOR(3 + RAND() * 3));
+        SET puntualidad = IF(RAND() < 0.7, encuesta_neutra, FLOOR(3 + RAND() * 3));
+        SET quejas = IF(RAND() < 0.9, 0, FLOOR(RAND() * 2));
+    END IF;
+
+    INSERT INTO encuesta(
+        id_materia, id_profesor, valoracion_academica, respeto, asistencia, puntualidad, quejas
+    ) VALUES (
+        p_id_materia, p_id_profesor, valoracion_academica, respeto, asistencia, puntualidad, quejas
+    );
+
+    
+END$$
+
+
 
 
 
