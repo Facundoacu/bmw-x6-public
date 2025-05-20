@@ -8,7 +8,7 @@ import lombok.Setter;
 public class DictaDTO {
     private Integer idProfesor;
     private Integer idMateria;
-    private String antiguedadMateria;
+    private Integer antiguedadMateria;
     private String rol;
 	public Integer getIdProfesor() {
 		return idProfesor;
@@ -22,10 +22,10 @@ public class DictaDTO {
 	public void setIdMateria(Integer idMateria) {
 		this.idMateria = idMateria;
 	}
-	public String getAntiguedadMateria() {
+	public Integer getAntiguedadMateria() {
 		return antiguedadMateria;
 	}
-	public void setAntiguedadMateria(String antiguedadMateria) {
+	public void setAntiguedadMateria(Integer antiguedadMateria) {
 		this.antiguedadMateria = antiguedadMateria;
 	}
 	public String getRol() {

@@ -16,7 +16,7 @@ public interface RepositorioEstudiante extends JpaRepository<Estudiante, Long> {
 	        "FROM Estudiante e " +
 	        "JOIN CarreraEstudiante ce ON e.LU = ce.idEstudiante " +
 	        "WHERE (:id_carrera IS NULL OR ce.idCarrera = :id_carrera) AND " +
-	        "(:LU IS NULL OR e.LU = %:LU%) AND " +
+	        "(:LU IS NULL OR e.LU = :LU) AND " +
 	        "(:nombre IS NULL OR e.nombre LIKE %:nombre%) AND " +
 	        "(:apellido IS NULL OR e.apellido LIKE %:apellido%) AND " +
 	        "(:e_mail IS NULL OR e.email LIKE %:e_mail%) AND " +

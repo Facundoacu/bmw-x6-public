@@ -1,25 +1,13 @@
 package ar.com.bmw_x6.api_rest_siuguarani.model;
-import java.io.Serializable;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.OneToMany;
-import jakarta.persistence.Table;
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import java.io.Serializable;
 import java.util.Objects;
+import lombok.Getter;
+import lombok.Setter;
 @Embeddable
 @Getter
 @Setter
-@NoArgsConstructor
-@AllArgsConstructor
 public class DictaId implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -29,33 +17,6 @@ public class DictaId implements Serializable {
 
     @Column(name = "id_materia")
     private Integer materiaId;
-
-    // Constructores (necesario uno sin argumentos y uno con ambos campos)
-    public DictaId() {
-    }
-
-    public DictaId(Integer profesorId, Integer materiaId) {
-        this.profesorId = profesorId;
-        this.materiaId = materiaId;
-    }
-
-    // Getters y setters
-
-    public Integer getProfesorId() {
-        return profesorId;
-    }
-
-    public void setProfesorId(Integer profesorId) {
-        this.profesorId = profesorId;
-    }
-
-    public Integer getMateriaId() {
-        return materiaId;
-    }
-
-    public void setMateriaId(Integer materiaId) {
-        this.materiaId = materiaId;
-    }
 
     // Métodos equals y hashCode (importantes para claves primarias compuestas)
     @Override
