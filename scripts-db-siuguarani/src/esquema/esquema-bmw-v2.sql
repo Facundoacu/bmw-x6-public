@@ -35,7 +35,7 @@ CREATE TABLE estudiante (
 
 CREATE TABLE profesor (
     id_profesor INT AUTO_INCREMENT PRIMARY KEY,
-    apell VARCHAR(50),
+    apellido VARCHAR(50),
     nombre VARCHAR(50),
     fecha_nac DATE,
     e_mail VARCHAR(100),
