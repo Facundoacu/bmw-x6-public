@@ -42,7 +42,7 @@ BEGIN
     WHEN 6 THEN 0.10
     ELSE 0.03
   END;
-END$$
+END;
 
 CREATE PROCEDURE insertar_cursadas_cuatrimestre(
     IN p_est_lu INT,
@@ -67,7 +67,7 @@ BEGIN
     AND NOT EXISTS (
       SELECT 1 FROM materias_con_cursada_aprobada mc WHERE mc.id_materia = m.id_materia
     );
-END$$
+END;
 
 CREATE PROCEDURE evaluar_cursadas(
     IN p_est_lu INT
@@ -123,7 +123,7 @@ BEGIN
     CALL generar_encuesta(id_profesor_materia, mat_id, @aprobo);
   END LOOP;
   CLOSE cur2;
-END$$
+END;
 
 CREATE PROCEDURE rendir_finales(
     IN p_est_lu INT
@@ -163,7 +163,7 @@ BEGIN
   END LOOP;
 
   CLOSE cur3;
-END$$
+END;
 
 create  PROCEDURE `generar_encuesta`(
     p_id_profesor INT,
@@ -203,7 +203,7 @@ BEGIN
     );
 
     
-END$$
+END;
 
 
 
