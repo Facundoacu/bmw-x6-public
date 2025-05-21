@@ -25,7 +25,7 @@ BEGIN
   END;
 
   RETURN prob_base + impacto_prof;
-END$$
+END;
 DROP FUNCTION IF EXISTS calcular_probabilidad_desercion;
 
 -- Probabilidad de desertar según cuatrimestre acumulado
@@ -34,13 +34,13 @@ RETURNS FLOAT
 DETERMINISTIC
 BEGIN
   RETURN CASE cuat_acum
-    WHEN 1 THEN 0.10
-    WHEN 2 THEN 0.05
-    WHEN 3 THEN 0.05
-    WHEN 4 THEN 0.02
-    WHEN 5 THEN 0.04
+    WHEN 1 THEN 0.05
+    WHEN 2 THEN 0.02
+    WHEN 3 THEN 0.01
+    WHEN 4 THEN 0.01
+    WHEN 5 THEN 0.02
     WHEN 6 THEN 0.10
-    ELSE 0.03
+    ELSE 0.02
   END;
 END;
 
@@ -101,8 +101,8 @@ BEGIN
       INSERT INTO examen (id_materia, id_profesor, fecha, turno_mesa, nota)
       VALUES (mat_id, id_profesor_materia, @fechaFinCuatrimestre, 'Cursada', 2);
       SET @id_examen = LAST_INSERT_ID();
-      INSERT INTO historia_academica (id_estudiante, id_materia, id_cursa, promocion, id_examen)
-      VALUES (p_est_lu, mat_id, id_cursada_actual, 0, @id_examen);
+      INSERT INTO historia_academica (id_estudiante, id_materia, id_cursa, promocion, id_examen, nota_cursada)
+      VALUES (p_est_lu, mat_id, id_cursada_actual, 0, @id_examen, 2);
     ELSE
       SET @aprobo = true;
       SET @nota_cursada = FLOOR(4 + RAND() * 4);
@@ -154,7 +154,7 @@ BEGIN
       VALUES (mat_final_id, mat_final_prof, @fechaFinCuatrimestre, 'Final', @nota_final);
       SET @id_examen = LAST_INSERT_ID();
       INSERT INTO historia_academica (id_estudiante, id_materia, id_cursa, nota_cursada, promocion, id_examen)
-      VALUES (p_est_lu, mat_final_id, mat_final_cursa, mat_final_nota_cursada, 0, @id_examen);
+      VALUES (p_est_lu, mat_final_id, null, null, 0, @id_examen);
       IF @nota_final >= 4 THEN
         INSERT IGNORE INTO materias_aprobadas (id_materia) VALUES (mat_final_id);
         DELETE FROM materias_con_cursada_aprobada WHERE id_materia = mat_final_id;
