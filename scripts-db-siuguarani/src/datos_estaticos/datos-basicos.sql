@@ -114,48 +114,41 @@ VALUES
 
 
 
--- 5. MATERIAS (1° a 5° año, 2 cuatrimestres por año, ejemplo completo con 30 materias)
-INSERT INTO materia (id_carrera, anio_academico, cuatrimestre, nomb_materia, id_profesor)
-VALUES
--- 1er Año
-(1, 1, 1, 'Introducción a la Ingeniería', 1),
-(1, 1, 1, 'Análisis Matemático I', 2),
-(1, 1, 1, 'Álgebra y Geometría Analítica', 3),
-(1, 1, 2, 'Algoritmos y Estructuras de Datos I', 4),
-(1, 1, 2, 'Sistemas y Organizaciones', 5),
--- 2do Año
-(1, 2, 1, 'Análisis Matemático II', 2),
-(1, 2, 1, 'Física I', 6),
-(1, 2, 1, 'Arquitectura de Computadoras', 7),
-(1, 2, 2, 'Algoritmos y Estructuras de Datos II', 4),
-(1, 2, 2, 'Física II', 6),
--- 3er Año
-(1, 3, 1, 'Bases de Datos I', 8),
-(1, 3, 1, 'Ingeniería de Software I', 9),
-(1, 3, 1, 'Probabilidades y Estadística', 10),
-(1, 3, 2, 'Redes de Computadoras', 11),
-(1, 3, 2, 'Sistemas Operativos', 12),
--- 4to Año
-(1, 4, 1, 'Bases de Datos II', 13),
-(1, 4, 1, 'Ingeniería de Software II', 9),
-(1, 4, 1, 'Simulación', 14),
-(1, 4, 2, 'Gestión de Proyectos de Software', 15),
-(1, 4, 2, 'Evaluación de Proyectos', 16),
--- 5to Año
-(1, 5, 1, 'Aspectos Legales de la Informática', 17),
-(1, 5, 1, 'Administración de Recursos Informáticos', 18),
-(1, 5, 2, 'Seminario de Sistemas', 19),
-(1, 5, 2, 'Seguridad Informática', 20),
-(1, 5, 2, 'Práctica Profesional Supervisada', 1);
-
--- Algunas materias extra para simulación de correlativas o electivas
-INSERT INTO materia (id_carrera, anio_academico, cuatrimestre, nomb_materia, id_profesor)
-VALUES
-(1, 4, 2, 'Inteligencia Artificial', 8),
-(1, 4, 2, 'Ingeniería de Requisitos', 9),
-(1, 3, 2, 'Programación Concurrente', 10),
-(1, 3, 2, 'Teoría de la Computación', 11),
-(1, 2, 2, 'Lógica y Matemática Discreta', 12);
+INSERT INTO materia (id_materia, id_carrera, anio_academico, cuatrimestre, nomb_materia, id_profesor) VALUES
+(1, 1, 1, 1, 'Introducción a la Programación I', 1),
+(2, 1, 1, 1, 'Análisis Matemático I', 2),
+(3, 1, 1, 1, 'Álgebra I', 3),
+(4, 1, 1, 1, 'Química', 4),
+(5, 1, 1, 2, 'Ciencias de la Computación I', 5),
+(6, 1, 1, 2, 'Introducción a la Programación II', 6),
+(7, 1, 1, 2, 'Álgebra Lineal', 7),
+(8, 1, 1, 2, 'Física General', 8),
+(9, 1, 1, 2, 'Matemática Discreta', 9),
+(10, 1, 2, 1, 'Ciencias de la Computación II', 10),
+(11, 1, 2, 1, 'Análisis y Diseño de Algoritmos I', 11),
+(12, 1, 2, 1, 'Introducción a la Arquitectura de Sistemas', 12),
+(13, 1, 2, 1, 'Análisis Matemático II', 13),
+(14, 1, 2, 1, 'Electricidad y Magnetismo', 14),
+(15, 1, 2, 2, 'Análisis y Diseño de Algoritmos II', 15),
+(16, 1, 2, 2, 'Comunicación de Datos I', 16),
+(17, 1, 2, 2, 'Probabilidades y Estadística', 17),
+(18, 1, 2, 2, 'Electrónica Digital', 18),
+(19, 1, 3, 1, 'Programación Orientada a Objetos', 19),
+(20, 1, 3, 1, 'Estructuras de Almacenamiento de Datos', 20),
+(21, 1, 3, 1, 'Metodologías de Desarrollo de Software I', 21),
+(22, 1, 3, 1, 'Arquitectura de Computadoras I', 22),
+(23, 1, 3, 2, 'Programación Exploratoria', 23),
+(24, 1, 3, 2, 'Base de Datos I', 24),
+(25, 1, 3, 2, 'Lenguajes de Programación I', 25),
+(26, 1, 3, 2, 'Sistemas Operativos I', 26),
+(27, 1, 3, 2, 'Investigación Operativa I', 27),
+(28, 1, 4, 1, 'Arquitectura de Computadoras y Técnicas Digitales', 28),
+(29, 1, 4, 1, 'Teoría de la Información', 29),
+(30, 1, 4, 1, 'Comunicación de Datos II', 30),
+(31, 1, 4, 1, 'Introducción al Cálculo Diferencial e Integral', 31),
+(32, 1, 4, 2, 'Diseño de Sistemas de Software', 32),
+(33, 1, 4, 2, 'Diseño de Compiladores I', 33),
+(34, 1, 5, 1, 'Ingeniería de Software', 34);
 
 
 

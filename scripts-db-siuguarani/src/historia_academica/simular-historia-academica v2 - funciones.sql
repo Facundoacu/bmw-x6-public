@@ -61,7 +61,7 @@ BEGIN
       FROM correlativa c
       WHERE c.id_materia = m.id_materia
         AND c.id_materia_correlativa NOT IN (
-          SELECT id_materia FROM materias_aprobadas
+          SELECT id_materia FROM materias_con_cursada_aprobada
         )
     )
     AND NOT EXISTS (
