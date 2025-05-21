@@ -8,5 +8,7 @@ public class HistoriaAcademicaDTO {
     private String materia;
     private Integer notaCursada;
     private Boolean promocion;
-    private Integer examen;
+    private ExamenDTO examen; // Cambia de Integer a ExamenDTO
+
+ 
 }
