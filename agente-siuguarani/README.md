@@ -2,7 +2,6 @@
 - Python 3.10+
 - LangChain
 - requests
-- openai (opcional, para LLM)
 
 # Instalación
 
