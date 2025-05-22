@@ -32,11 +32,15 @@ public class ServicioEstudiante {
 	
 	public List<HistoriaAcademicaDTO> getHistoriaAcademica(Integer lu, Integer idMateria) {
         List<HistoriaAcademica> historiaList;
-        
-        if (idMateria != null) {
+        if (lu == null && idMateria == null) {
+            historiaList = historiaAcademicaRepository.findAll();
+        } else if (lu != null && idMateria != null) {
             historiaList = historiaAcademicaRepository.findByEstudiante_LUAndMateria_IdMateria(lu, idMateria);
-        } else {
+        } else if (lu != null) {
             historiaList = historiaAcademicaRepository.findByEstudiante_LU(lu);
+        } else {
+            // Si solo idMateria está presente, podrías agregar un método para buscar por materia si lo necesitas
+            historiaList = List.of(); // O lanzar excepción, según tu lógica
         }
 
         return historiaList.stream().map(this::convertirHistoriaAcademicaADTO).collect(Collectors.toList());

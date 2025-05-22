@@ -1,0 +1,4 @@
+langchain
+requests
+openai
+langchain-google-genai

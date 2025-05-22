@@ -45,14 +45,10 @@ public class ControladorEstudiante {
 		}
 	}
 
-	@Operation(summary = "Obtener la historica academica de un estudiante por LU")
+	@Operation(summary = "Obtener la historica academica de un estudiante por LU o de todos si no se especifica LU")
 	@GetMapping("/historia-academica")
 	public ResponseEntity<ApiResponse<List<HistoriaAcademicaDTO>>> getHistoriaAcademica(@RequestParam(required = false) Integer lu,
 			@RequestParam(required = false) Integer idMateria) {
-
-		if (lu == null || lu <= 0) {
-			return ResponseEntity.badRequest().body(new ApiResponse<>("LU inválido", "INVALID_LU", null));
-		}
 
 		try {
 			List<HistoriaAcademicaDTO> lista = servicioEstudiante.getHistoriaAcademica(lu, idMateria);
