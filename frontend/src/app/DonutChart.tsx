@@ -1,37 +1,71 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { Doughnut } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
   ArcElement,
   Tooltip,
-  Legend
+  Legend,
 } from 'chart.js';
 
 ChartJS.register(ArcElement, Tooltip, Legend);
 
-const data = {
-  labels: ['Matemáticas', 'Física', 'Posgrado'],
-  datasets: [
-    {
-      label: 'Inscriptos',
-      data: [30, 20, 50],
-      backgroundColor: [
-        '#1f2937', // Matemáticas - gris oscuro
-        '#9ca3af', // Física - gris medio
-        '#e5e7eb'  // Posgrado - gris claro
-      ],
-      borderColor: '#ffffff',
-      borderWidth: 2
-    }
-  ]
-};
-
 export default function DonutChart() {
+  const [labels, setLabels] = useState<string[]>([]);
+  const [dataValues, setDataValues] = useState<number[]>([]);
+
+  useEffect(() => {
+    async function fetchMaterias() {
+      try {
+        const res = await fetch('http://localhost:8080/v1/materias');
+        const materias = await res.json();
+
+        // Agrupar materias por nombre
+        const countMap: Record<string, number> = {};
+
+        for (const materia of materias) {
+          const nombre = materia.nombre;
+          countMap[nombre] = (countMap[nombre] || 0) + 1;
+        }
+
+        const labelsTmp = Object.keys(countMap);
+        const dataTmp = Object.values(countMap);
+
+        setLabels(labelsTmp);
+        setDataValues(dataTmp);
+      } catch (error) {
+        console.error('Error cargando materias:', error);
+      }
+    }
+
+    fetchMaterias();
+  }, []);
+
+  const generateColors = (length: number) =>
+    Array.from({ length }, () =>
+      `hsl(${Math.floor(Math.random() * 360)}, 70%, 60%)`
+    );
+
+  const data = {
+    labels,
+    datasets: [
+      {
+        label: 'Cantidad de materias',
+        data: dataValues,
+        backgroundColor: generateColors(dataValues.length),
+        borderWidth: 1,
+      },
+    ],
+  };
+
   return (
-    <div className="w-72 h-72 ml-auto text-gray-700">
-      <h2 className="text-center text-xl mb-4">Inscriptos por área</h2>
-      <Doughnut data={data} />
+    <div className="w-full max-w-md">
+      {dataValues.length > 0 ? (
+        <Doughnut data={data} />
+      ) : (
+        <p>Cargando datos...</p>
+      )}
     </div>
   );
 }
