@@ -1,27 +1,19 @@
 import DonutChart from './DonutChart';
 import Grafico from './Grafico';
-{/*ml-20, mt-10, mb-10, etc. te permiten mover cada gráfico a donde quieras:
 
-ml = margin left
-
-mt = margin top
-
-mb = margin bottom
-Cuál usar?
-Para ajustes simples: usa ml, mt, mb, mr, etc.
-Para colocar en cualquier lugar exacto de un panel: usa relative + absolute.*/
- }
 export default function Home() {
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center bg-gray-100 p-10">
-      <h1 className="text-3xl font-bold mb-20">Dashboard</h1>
-      
-      {/* Contenedor horizontal */}
-      <div className="flex flex-row gap-20"> {/*esto lo separa en longitud entre estos*/ }
-        <div className="w-[700px]"> 
+    <main className="flex flex-col items-center justify-center bg-gray-100 p-10 min-h-screen">
+      <h1 className="text-3xl font-bold mb-10">Dashboard</h1>
+
+      <div className="flex flex-row gap-10 w-full max-w-6xl">
+        {/* Gráfico de líneas a la izquierda */}
+        <div className="flex-1 bg-white rounded-xl shadow-md p-4">
           <Grafico />
         </div>
-        <div className="w-[300px]">
+
+        {/* Gráfico de donuts a la derecha */}
+        <div className="w-80 bg-white rounded-xl shadow-md p-4">
           <DonutChart />
         </div>
       </div>
