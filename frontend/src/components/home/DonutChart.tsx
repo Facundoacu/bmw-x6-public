@@ -32,8 +32,8 @@ export default function DonutChart() {
         const labelsTmp = Object.keys(countMap);
         const dataTmp = Object.values(countMap);
 
-        setLabels(labelsTmp);
-        setDataValues(dataTmp);
+        setLabels(labelsTmp.slice(0,4));
+        setDataValues(dataTmp.slice(0,4));
       } catch (error) {
         console.error('Error cargando materias:', error);
       }
@@ -51,9 +51,11 @@ export default function DonutChart() {
     labels,
     datasets: [
       {
-        label: 'Cantidad de materias',
+        label: 'Cantidad de Inscriptos',
         data: dataValues,
-        backgroundColor: generateColors(dataValues.length),
+         //backgroundColor: generateColors(dataValues.length),
+
+        backgroundColor: generateColors(5),
         borderWidth: 1,
       },
     ],

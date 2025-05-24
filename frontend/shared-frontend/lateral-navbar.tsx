@@ -96,7 +96,7 @@ export function LateralNavbarNavigation({
     <div
       className={cn(
         "hidden lg:flex flex-col h-full transition-all duration-300",
-        collapsed ? "w-[90px]" : "w-[240px]",
+        collapsed ? "w-[90px]" : "w-[240px] absolute",
         darkMode ? "bg-[#0F1A30] text-white" : "bg-gray-100 text-gray-900",
         className
       )}

@@ -10,7 +10,6 @@ import {
   Tooltip,
 } from 'chart.js';
 import { Line } from 'react-chartjs-2';
-import { useEffect, useState } from 'react';
 
 ChartJS.register(
   LineElement,
@@ -21,6 +20,81 @@ ChartJS.register(
   Tooltip
 );
 
+type CarreraInscriptos = {
+  anio: number;
+  carreras: {
+    nombre: string;
+    inscriptos: number;
+  }[];
+};
+
+const inscriptosPorAnio: CarreraInscriptos[] = [
+  {
+    anio: 2020,
+    carreras: [
+      { nombre: 'Ingeniería en Sistemas', inscriptos: 28 },
+      { nombre: 'TUDAI', inscriptos: 18 },
+      { nombre: 'Matemáticas', inscriptos: 2 },
+      { nombre: 'Física', inscriptos: 2 },
+    ],
+  },
+  {
+    anio: 2021,
+    carreras: [
+      { nombre: 'Ingeniería en Sistemas', inscriptos: 30 },
+      { nombre: 'TUDAI', inscriptos: 25 },
+      { nombre: 'Matemáticas', inscriptos: 3 },
+      { nombre: 'Física', inscriptos: 1 },
+    ],
+  },
+  {
+    anio: 2022,
+    carreras: [
+      { nombre: 'Ingeniería en Sistemas', inscriptos: 34 },
+      { nombre: 'TUDAI', inscriptos: 22 },
+      { nombre: 'Matemáticas', inscriptos: 4 },
+      { nombre: 'Física', inscriptos: 2 },
+    ],
+  },
+  {
+    anio: 2023,
+    carreras: [
+      { nombre: 'Ingeniería en Sistemas', inscriptos: 12 },
+      { nombre: 'TUDAI', inscriptos: 22 },
+      { nombre: 'Matemáticas', inscriptos: 4 },
+      { nombre: 'Física', inscriptos: 2 },
+    ],
+  },
+  {
+    anio: 2024,
+    carreras: [
+      { nombre: 'Ingeniería en Sistemas', inscriptos: 15 },
+      { nombre: 'TUDAI', inscriptos: 22 },
+      { nombre: 'Matemáticas', inscriptos: 4 },
+      { nombre: 'Física', inscriptos: 2 },
+    ],
+  },
+  {
+    anio: 2025,
+    carreras: [
+      { nombre: 'Ingeniería en Sistemas', inscriptos: 17 },
+      { nombre: 'TUDAI', inscriptos: 22 },
+      { nombre: 'Matemáticas', inscriptos: 4 },
+      { nombre: 'Física', inscriptos: 2 },
+    ],
+  },
+];
+
+
+const getColor = (materia: string) => {
+  const colorMap: Record<string, string> = {
+    'Ingeniería en Sistemas': '#f4d03f',
+    'TUDAI': '#5499c7',
+    'Matemáticas': '#c0392b',
+    'Física': '#7d3c98',
+  };
+  return colorMap[materia] || '#' + Math.floor(Math.random() * 16777215).toString(16);
+};
 const options = {
   responsive: true,
   plugins: {
@@ -45,60 +119,24 @@ const options = {
 };
 
 export default function Grafico() {
-  const [labels, setLabels] = useState<string[]>([]);
-  const [datasets, setDatasets] = useState<any[]>([]);
+  // 1. Labels (años)
+  const labels = inscriptosPorAnio.map((e) => e.anio.toString());
 
-  useEffect(() => {
-    async function fetchData() {
-      try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_API_GUARANI}/v1/profesor/profesores`);
-        const data = await res.json();
-        console.log(data?.data)
+  // 2. Obtener nombres únicos de carreras
+  const nombresCarreras = Array.from(
+    new Set(inscriptosPorAnio.flatMap((e) => e.carreras.map((c) => c.nombre)))
+  );
 
-        const counts: Record<string, Record<number, number>> = {};
-        const yearsSet = new Set<number>();
-
-        for (const profesor of data?.data) {
-          for (const materia of profesor.dictaMaterias) {
-            const nombre = materia.nombre;
-            const anio = materia.anioAcademico;
-
-            if (!counts[nombre]) counts[nombre] = {};
-            counts[nombre][anio] = (counts[nombre][anio] || 0) + 1;
-
-            yearsSet.add(anio);
-          }
-        }
-        console.log(yearsSet)
-        const sortedYears = Array.from(yearsSet).sort((a, b) => a - b);
-        const labelsTmp = sortedYears.map((y) => y.toString());
-
-        const datasetsTmp = Object.keys(counts).map((nombreMateria) => ({
-          label: nombreMateria,
-          data: sortedYears.map((anio) => counts[nombreMateria][anio] || 0),
-          borderColor: getColor(nombreMateria),
-          backgroundColor: getColor(nombreMateria),
-        }));
-
-        setLabels(labelsTmp);
-        setDatasets(datasetsTmp);
-      } catch (error) {
-        console.error('Error cargando datos:', error);
-      }
-    }
-
-    fetchData();
-  }, []);
-
-  const getColor = (materia: string) => {
-    const colorMap: Record<string, string> = {
-      IS: '#f4d03f',
-      TUDAI: '#5499c7',
-      TUARI: '#af7ac5',
-      MATEMATICAS: '#c0392b',
-    };
-    return colorMap[materia.toUpperCase()] || '#' + Math.floor(Math.random() * 16777215).toString(16);
-  };
+  // 3. Generar datasets por carrera
+  const datasets = nombresCarreras.map((nombreCarrera) => ({
+    label: nombreCarrera,
+    data: inscriptosPorAnio.map((e) => {
+      const carrera = e.carreras.find((c) => c.nombre === nombreCarrera);
+      return carrera ? carrera.inscriptos : 0;
+    }),
+    borderColor: getColor(nombreCarrera),
+    backgroundColor: getColor(nombreCarrera),
+  }));
 
   const data = {
     labels,
@@ -106,11 +144,11 @@ export default function Grafico() {
   };
 
   return (
-    <div className="p-4 bg-white">
-      <h2 className="text-lg font-semibold mb-4 text-gray-700">
+    <div className="p-4 bg-white h-100">
+      <h2 className="text-lg font-semibold text-gray-700">
         Inscriptos por año
       </h2>
-      {labels.length > 0 ? <Line data={data} options={options} /> : <p>Cargando datos...</p>}
+      <Line className='h-full' data={data} options={options} />
     </div>
   );
 }

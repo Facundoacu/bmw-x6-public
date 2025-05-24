@@ -5,10 +5,10 @@ import { Home as HomeIcon, Settings } from 'lucide-react';
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es">
-      <body className="bg-gray-100">
+      <body className="bg-gray-100 overflow-x-hidden">
         <main className="flex flex-row min-h-screen">
           {/* Barra lateral fija */}
-          <div className="h-screen">
+          <div className="f-full bg-[#0F1A30]">
             <LateralNavbarNavigation
               userName='Roberto Gomez'
               userRole='Secretario Academico'
@@ -27,7 +27,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                 },
               ]}
               defaultCollapsed={true}
-              className="h-full"
+              className="h-screen"
             />
           </div>
 
