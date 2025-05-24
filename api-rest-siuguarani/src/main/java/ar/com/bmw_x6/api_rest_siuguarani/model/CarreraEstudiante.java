@@ -1,5 +1,7 @@
 package ar.com.bmw_x6.api_rest_siuguarani.model;
 
+import java.util.Date;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
@@ -35,4 +37,7 @@ public class CarreraEstudiante {
     @ManyToOne
     @JoinColumn(name = "id_estudiante", insertable = false, updatable = false)
     private Estudiante estudiante;
+    
+    @Column(name = "fecha_inscripcion")
+    private Date fechaInscripcion;
 }
