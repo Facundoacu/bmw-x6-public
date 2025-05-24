@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import ar.com.bmw_x6.api_rest_siuguarani.dto.CarreraDTO;
+import ar.com.bmw_x6.api_rest_siuguarani.dto.CarreraInscriptosDTO;
+import ar.com.bmw_x6.api_rest_siuguarani.dto.InscriptosPorAnioDTO;
 import ar.com.bmw_x6.api_rest_siuguarani.model.Carrera;
 import ar.com.bmw_x6.api_rest_siuguarani.service.ServicioCarrera;
 import io.swagger.v3.oas.annotations.Operation;
@@ -34,5 +36,17 @@ public class ControladorCarrera {
 	@GetMapping("/{idFacultad}")
 	public List<Carrera> getCarrerasByFacultad(@PathVariable Integer idFacultad) {
 		return servicioCarrera.getCarrerasByFacultad(idFacultad);
+	}
+	
+	@Operation(summary = "Cantidad de inscriptos por carrera")
+	@GetMapping("/inscriptos-por-carrera")
+	public List<CarreraInscriptosDTO> getInscriptosPorCarrera() {
+	    return servicioCarrera.getCantidadInscriptosPorCarrera();
+	}
+
+	@Operation(summary = "Cantidad de inscriptos por año y carrera")
+	@GetMapping("/inscriptos-por-anio")
+	public List<InscriptosPorAnioDTO> getInscriptosPorAnioYCarrera() {
+	    return servicioCarrera.getCantidadInscriptosPorAnioYCarrera();
 	}
 }
