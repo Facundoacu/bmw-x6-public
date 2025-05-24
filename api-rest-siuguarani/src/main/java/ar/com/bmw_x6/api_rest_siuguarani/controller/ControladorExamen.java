@@ -3,6 +3,10 @@ package ar.com.bmw_x6.api_rest_siuguarani.controller;
 import java.time.LocalDateTime;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -10,6 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import ar.com.bmw_x6.api_rest_siuguarani.dto.EvaluacionDTO;
 import ar.com.bmw_x6.api_rest_siuguarani.service.ServicioExamen;
 import ar.com.bmw_x6.api_rest_siuguarani.util.ApiResponse;
 import io.swagger.v3.oas.annotations.Operation;
@@ -62,4 +67,16 @@ public class ControladorExamen {
                             "FECHA_EXAMEN_ERROR", null));
         }
     }
+    
+    @Operation(summary = "Obtener evaluaciones recientes paginadas")
+    @GetMapping("/evaluaciones-recientes")
+    public ResponseEntity<Page<EvaluacionDTO>> getEvaluacionesRecientes(
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+
+        Pageable pageable = PageRequest.of(page, size, Sort.by("fecha").descending());
+        Page<EvaluacionDTO> evaluaciones = servicioExamen.getEvaluacionesRecientes(pageable);
+        return ResponseEntity.ok(evaluaciones);
+    }
+
 }
