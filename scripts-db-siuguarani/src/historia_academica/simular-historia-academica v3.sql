@@ -40,7 +40,7 @@ BEGIN
     DELETE FROM materias_aprobadas;
     DELETE FROM materias_con_cursada_aprobada;
 
-    SET anio = FLOOR(2018 + RAND() * 6);  -- 2014 a 2024 inclusive
+    SET anio = FLOOR(2018 + RAND() * 4);  -- 2018 a 2022 inclusive
 
     SET cuatrimestre = 1;
     SET @cuatrimestres_cursados = 0;

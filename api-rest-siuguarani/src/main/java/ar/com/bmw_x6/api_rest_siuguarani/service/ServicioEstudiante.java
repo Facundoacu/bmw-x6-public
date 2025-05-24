@@ -8,6 +8,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import ar.com.bmw_x6.api_rest_siuguarani.dto.EstudianteDTO;
+import ar.com.bmw_x6.api_rest_siuguarani.dto.ExamenDTO;
 import ar.com.bmw_x6.api_rest_siuguarani.dto.HistoriaAcademicaDTO;
 import ar.com.bmw_x6.api_rest_siuguarani.model.Estudiante;
 import ar.com.bmw_x6.api_rest_siuguarani.model.HistoriaAcademica;
@@ -59,6 +60,15 @@ public class ServicioEstudiante {
         dto.setMateria(historia.getMateria().getNombMateria());
         dto.setNotaCursada(historia.getNotaCursada());
         dto.setPromocion(historia.getPromocion());
+        if (historia.getExamen() != null) {
+            ExamenDTO examenDTO = new ExamenDTO();
+            examenDTO.setIdExamen(historia.getExamen().getIdExamen());
+            examenDTO.setNota(historia.getExamen().getNota());
+            examenDTO.setTurnoMesa(historia.getExamen().getTurnoMesa());
+            examenDTO.setFecha(historia.getExamen().getFecha() != null ? historia.getExamen().getFecha().toString() : null);
+            // Agrega más campos si lo necesitas
+            dto.setExamen(examenDTO);
+        }
         return dto;
     }
 }

@@ -41,4 +41,8 @@ public class HistoriaAcademica {
 
     @Column(name = "promocion")
     private Boolean promocion;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    @JoinColumn(name = "id_examen", nullable = true)
+    private Examen examen;
 }
