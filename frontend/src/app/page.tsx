@@ -1,11 +1,26 @@
+import DonutChart from '@/components/home/DonutChart';
+import Grafico from '@/components/home/Grafico';
+import "../globals.css";
+import IncidenciasActuales from '@/components/incidencias/IncidenciasActuales';
+
 export default function Home() {
   return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <p>dashboard</p>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-      </footer>
-    </div>
+    <main className="py-8 px-2 sm:px-20 flex flex-col gap-8">
+      <div className="flex flex-col md:flex-row gap-10">
+        <IncidenciasActuales/>
+      </div>
+      <div className="flex flex-col md:flex-row gap-4">
+        {/* Gráfico de líneas a la izquierda */}
+        <div className="flex-1 rounded-xl shadow-sm p-4 border border-gray-300">
+          <Grafico />
+        </div>
+
+        {/* Gráfico de donuts a la derecha */}
+        <div className="w-full md:w-120 rounded-xl shadow-sm p-4 border border-gray-300">
+          <DonutChart />
+        </div>
+      </div>
+
+    </main>
   );
 }
