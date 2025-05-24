@@ -1,8 +1,11 @@
 # Punto de entrada principal
 
+import sys
+import os
+sys.path.append(os.path.dirname(os.path.abspath(__file__)))
+
 from agente.agent import crear_agente
-from agente.tools import TOOLS
-from langchain.tools import Tool
+from agente.all_tools import TOOLS
 
 
 if __name__ == "__main__":
