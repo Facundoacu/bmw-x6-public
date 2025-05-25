@@ -24,6 +24,6 @@ public interface RepositorioCarreraEstudiante extends JpaRepository<CarreraEstud
     @Query("SELECT new ar.com.bmw_x6.api_rest_siuguarani.util.InscriptosPorAnioCarreraRaw(YEAR(ce.fechaInscripcion), c.idCarrera, c.nombre, COUNT(ce)) " +
            "FROM CarreraEstudiante ce JOIN ce.carrera c " +
            "GROUP BY YEAR(ce.fechaInscripcion), c.idCarrera, c.nombre " +
-           "ORDER BY YEAR(ce.fechaInscripcion) DESC")
+           "ORDER BY YEAR(ce.fechaInscripcion) ASC")
     List<InscriptosPorAnioCarreraRaw> contarInscriptosPorAnioYCarrera();
 }

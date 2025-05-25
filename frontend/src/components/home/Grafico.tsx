@@ -9,6 +9,7 @@ import {
   Legend,
   Tooltip,
 } from 'chart.js';
+import { useState, useEffect } from 'react';
 import { Line } from 'react-chartjs-2';
 
 ChartJS.register(
@@ -28,70 +29,13 @@ type CarreraInscriptos = {
   }[];
 };
 
-const inscriptosPorAnio: CarreraInscriptos[] = [
-  {
-    anio: 2020,
-    carreras: [
-      { nombre: 'Ingeniería en Sistemas', inscriptos: 28 },
-      { nombre: 'TUDAI', inscriptos: 18 },
-      { nombre: 'Matemáticas', inscriptos: 2 },
-      { nombre: 'Física', inscriptos: 2 },
-    ],
-  },
-  {
-    anio: 2021,
-    carreras: [
-      { nombre: 'Ingeniería en Sistemas', inscriptos: 30 },
-      { nombre: 'TUDAI', inscriptos: 25 },
-      { nombre: 'Matemáticas', inscriptos: 3 },
-      { nombre: 'Física', inscriptos: 1 },
-    ],
-  },
-  {
-    anio: 2022,
-    carreras: [
-      { nombre: 'Ingeniería en Sistemas', inscriptos: 34 },
-      { nombre: 'TUDAI', inscriptos: 22 },
-      { nombre: 'Matemáticas', inscriptos: 4 },
-      { nombre: 'Física', inscriptos: 2 },
-    ],
-  },
-  {
-    anio: 2023,
-    carreras: [
-      { nombre: 'Ingeniería en Sistemas', inscriptos: 12 },
-      { nombre: 'TUDAI', inscriptos: 22 },
-      { nombre: 'Matemáticas', inscriptos: 4 },
-      { nombre: 'Física', inscriptos: 2 },
-    ],
-  },
-  {
-    anio: 2024,
-    carreras: [
-      { nombre: 'Ingeniería en Sistemas', inscriptos: 15 },
-      { nombre: 'TUDAI', inscriptos: 22 },
-      { nombre: 'Matemáticas', inscriptos: 4 },
-      { nombre: 'Física', inscriptos: 2 },
-    ],
-  },
-  {
-    anio: 2025,
-    carreras: [
-      { nombre: 'Ingeniería en Sistemas', inscriptos: 17 },
-      { nombre: 'TUDAI', inscriptos: 22 },
-      { nombre: 'Matemáticas', inscriptos: 4 },
-      { nombre: 'Física', inscriptos: 2 },
-    ],
-  },
-];
-
 
 const getColor = (materia: string) => {
   const colorMap: Record<string, string> = {
     'Ingeniería en Sistemas': '#f4d03f',
     'TUDAI': '#5499c7',
-    'Matemáticas': '#c0392b',
-    'Física': '#7d3c98',
+    'Matematicas': '#c0392b',
+    'Fisica': '#7d3c98',
   };
   return colorMap[materia] || '#' + Math.floor(Math.random() * 16777215).toString(16);
 };
@@ -119,24 +63,53 @@ const options = {
 };
 
 export default function Grafico() {
-  // 1. Labels (años)
-  const labels = inscriptosPorAnio.map((e) => e.anio.toString());
+  const [labels, setLabels] = useState([])
+  const [datasets, setDatasets] = useState<any[]>([]);
 
-  // 2. Obtener nombres únicos de carreras
-  const nombresCarreras = Array.from(
-    new Set(inscriptosPorAnio.flatMap((e) => e.carreras.map((c) => c.nombre)))
-  );
+  useEffect(() => {
+    async function fetchAnios() {
+      try {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_GUARANI}/v1/carrera/inscriptos-por-anio`);
+        const inscripciones = await res.json();
 
-  // 3. Generar datasets por carrera
-  const datasets = nombresCarreras.map((nombreCarrera) => ({
-    label: nombreCarrera,
-    data: inscriptosPorAnio.map((e) => {
-      const carrera = e.carreras.find((c) => c.nombre === nombreCarrera);
-      return carrera ? carrera.inscriptos : 0;
-    }),
-    borderColor: getColor(nombreCarrera),
-    backgroundColor: getColor(nombreCarrera),
-  }));
+        setLabels(inscripciones.map((insc: any) => insc?.anio ))
+        const aniosOrdenados = inscripciones
+          .map((insc: any) => insc.anio)
+          .sort((a: number, b: number) => a - b);
+        // Obtener todas las carreras únicas
+        const nombresCarreras = Array.from(
+          new Set(
+            inscripciones.flatMap((anio: any) =>
+              anio.carreras.map((carrera: any) => carrera.nombre)
+            )
+          )
+        );
+
+        const datasetsGenerados = nombresCarreras.map((nombreCarrera: any) => {
+          const data = aniosOrdenados.map((anio: number) => {
+            const anioEncontrado = inscripciones.find((e: any) => e.anio === anio);
+            const carrera = anioEncontrado?.carreras.find(
+              (c: any) => c.nombre === nombreCarrera
+            );
+            return carrera ? carrera.cantidadInscriptos : 0;
+          });
+
+          return {
+            label: nombreCarrera,
+            data,
+            borderColor: getColor(nombreCarrera),
+            backgroundColor: getColor(nombreCarrera),
+          };
+        });
+
+        setDatasets(datasetsGenerados);
+      } catch (error) {
+        console.error('Error cargando materias:', error);
+      }
+    }
+
+    fetchAnios();
+  }, []);
 
   const data = {
     labels,
