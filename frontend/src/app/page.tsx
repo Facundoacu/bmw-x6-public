@@ -1,24 +1,28 @@
 import EvaluacionesRecientesGrid from './EvaluacionesRecientesGrid';
-import DonutChart from './DonutChart';
-import Grafico from './Grafico';
+import DonutChart from '@/components/home/DonutChart';
+import Grafico from '@/components/home/Grafico';
+import "../globals.css";
+import IncidenciasActuales from '@/components/incidencias/IncidenciasActuales';
 
 export default function Home() {
   return (
-    <main className="flex flex-col items-center justify-center bg-gray-100 p-10 min-h-screen">
-      <h1 className="text-3xl font-bold mb-10">Dashboard</h1>
-        <div className="max-w-5xl mx-auto mt-10">
-          <EvaluacionesRecientesGrid />
-        </div>
-      <div className="flex flex-row gap-10 w-full max-w-6xl">
+    <main className="py-8 px-2 sm:px-20 flex flex-col gap-8 w-full overflow-x-hidden">
+      <div className="flex flex-col md:flex-row gap-10">
+        <IncidenciasActuales/>
+      </div>
+      <div className="flex flex-col md:flex-row gap-4 ">
         {/* Gráfico de líneas a la izquierda */}
-        <div className="flex-1 bg-white rounded-xl shadow-md p-4">
+        <div className="flex-1 rounded-xl shadow-sm p-4 border border-gray-300">
           <Grafico />
         </div>
 
         {/* Gráfico de donuts a la derecha */}
-        <div className="w-80 bg-white rounded-xl shadow-md p-4">
+        <div className="w-full md:w-120 rounded-xl shadow-sm p-4 border border-gray-300">
           <DonutChart />
         </div>
+      </div>
+      <div className='flex'>
+        <EvaluacionesRecientesGrid/>
       </div>
     </main>
   );

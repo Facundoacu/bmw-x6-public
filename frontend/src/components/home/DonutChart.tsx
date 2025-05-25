@@ -18,7 +18,7 @@ export default function DonutChart() {
   useEffect(() => {
     async function fetchMaterias() {
       try {
-        const res = await fetch('http://localhost:8080/v1/materias');
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_GUARANI}/v1/carrera/inscriptos-por-carrera`);
         const materias = await res.json();
 
         // Agrupar materias por nombre
@@ -26,7 +26,7 @@ export default function DonutChart() {
 
         for (const materia of materias) {
           const nombre = materia.nombre;
-          countMap[nombre] = (countMap[nombre] || 0) + 1;
+          countMap[nombre] = materia.cantidadInscriptos;
         }
 
         const labelsTmp = Object.keys(countMap);
@@ -51,7 +51,7 @@ export default function DonutChart() {
     labels,
     datasets: [
       {
-        label: 'Cantidad de materias',
+        label: 'Cantidad de Inscriptos',
         data: dataValues,
         backgroundColor: generateColors(dataValues.length),
         borderWidth: 1,
@@ -61,6 +61,9 @@ export default function DonutChart() {
 
   return (
     <div className="w-full max-w-md">
+      <h2 className="text-lg font-semibold text-gray-700">
+        Inscriptos por Area
+      </h2>
       {dataValues.length > 0 ? (
         <Doughnut data={data} />
       ) : (

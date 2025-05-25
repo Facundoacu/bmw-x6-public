@@ -24,7 +24,7 @@ const EvaluacionesRecientesGrid: React.FC = () => {
     setError(null);
 
     try {
-      const response = await fetch(`http://localhost:8080/v1/examen/evaluaciones-recientes?page=${page}&size=${size}`);
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_GUARANI}/v1/examen/evaluaciones-recientes?page=${page}&size=${size}`);
       if (!response.ok) {
         throw new Error('Error al obtener datos');
       }
@@ -54,7 +54,7 @@ const EvaluacionesRecientesGrid: React.FC = () => {
   if (error) return <div className="p-6 text-red-500">{error}</div>;
 
   return (
-    <div className="p-6 rounded-2xl shadow-md bg-white text-black">
+    <div className="p-6 rounded-2xl shadow-md bg-white text-black w-full">
       <h2 className="text-2xl font-semibold mb-4">Evaluaciones Recientes</h2>
       <div className="overflow-x-auto">
         <table className="min-w-full table-auto border border-black">
