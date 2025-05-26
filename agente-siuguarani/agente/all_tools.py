@@ -1,13 +1,9 @@
 # Aquí se definirán las herramientas personalizadas para interactuar con la API
 
-from .tools.api_tool import APIGuaraniTool
 from .tools.documentacion_tool import DocumentacionTool
-from .config import API_URL
 from langchain.tools import Tool
-from .system_message import SYSTEM_MESSAGE
 
-# Crear instancias de las herramientas
-api_tool = APIGuaraniTool()
+# Crear instancias de herramientas generales
 documentacion_tool = DocumentacionTool()
 
 # Tool de fallback para saludos y mensajes generales
@@ -29,6 +25,6 @@ fallback_tool = Tool(
 )
 
 
-# Exporta las tools para usarlas en main.py
-TOOLS = [fallback_tool, api_tool, documentacion_tool]
+# Exporta las tools generales para usarlas en el agente general
+TOOLS = [fallback_tool, documentacion_tool]
 

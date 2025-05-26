@@ -26,7 +26,8 @@ class APIGuaraniTool(BaseTool):
     name: str = "Llamado API Guarani"
     description: str = (
         "Usa esta herramienta SOLO cuando ya sepas exactamente qué endpoint de la API Guarani necesitas consultar y qué parámetros requiere, según la documentación. "
-        "Debes enviar un diccionario con la clave 'params', que incluya 'url' (ruta del endpoint, por ejemplo: '/v1/estudiante/historia-academica') y opcionalmente 'query_params' (diccionario de parámetros de consulta). "
+        "EVITA a toda costa consultar directamente grandes volumenes de datos que no podras procesar, como por ejemplo /estudiantes/historia-academica."
+        "Debes enviar un diccionario con la clave 'params', que incluya 'url' (ruta del endpoint, por ejemplo: '/v1/estudiante/estudiantes') y opcionalmente 'query_params' (diccionario de parámetros de consulta). "
         "NO inventes endpoints ni parámetros: usa solo los que aparecen en la documentación obtenida previamente. "
         "Antes de usar esta herramienta, asegúrate de tener la aprobación del usuario sobre el endpoint y los parámetros a consultar. "
         "La respuesta será un JSON con los datos solicitados. Analiza estos datos usando tu capacidad de razonamiento: puedes agrupar, contar, filtrar y detectar patrones para responder a las necesidades del usuario."
@@ -51,6 +52,8 @@ class APIGuaraniTool(BaseTool):
         if not url_completa:
             print("[DEBUG] Error: No se pudo construir la URL completa del endpoint.")
             return {"error": "No se pudo construir la URL completa del endpoint."}
+        
+        
         response = requests.get(url_completa, params=query_params or {})
         print(f"[DEBUG] Respuesta status: {response.status_code})")
         return response.json()
