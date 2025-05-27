@@ -5,6 +5,8 @@ import lombok.Data;
 @Data
 public class HistoriaAcademicaDTO {
     private Integer idHistAcademica;
+    private Integer idAlumno;
+    private Integer idMateria;
     private String materia;
     private Integer notaCursada;
     private Boolean promocion;

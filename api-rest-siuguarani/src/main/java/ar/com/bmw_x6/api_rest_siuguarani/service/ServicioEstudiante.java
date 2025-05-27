@@ -64,6 +64,8 @@ public class ServicioEstudiante {
         dto.setMateria(historia.getMateria().getNombMateria());
         dto.setNotaCursada(historia.getNotaCursada());
         dto.setPromocion(historia.getPromocion());
+        dto.setIdAlumno(historia.getEstudiante().getLU());
+        dto.setIdMateria(historia.getMateria().getIdMateria());
         if (historia.getExamen() != null) {
             ExamenDTO examenDTO = new ExamenDTO();
             examenDTO.setIdExamen(historia.getExamen().getIdExamen());

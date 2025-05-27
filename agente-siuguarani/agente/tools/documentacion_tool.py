@@ -2,7 +2,7 @@ from langchain.tools import BaseTool
 from typing import Type
 from pydantic import BaseModel, Field
 import requests
-from ..config import API_URL
+from ..env import API_URL
 import json
 from ..contexto.schema import SCHEMA
 
@@ -22,14 +22,7 @@ DESCRIPCION_GENERAL = f"""
     Cuando se habla de recursar una materia, hay que buscar una historia academica con nota_cursada desaprobada para la materia.
 """
 
-class DocumentacionInput(BaseModel):
-    """
-    Input para la herramienta de documentación.
-    """
-    param: str = Field(
-        description="Parámetro opcional para compatibilidad.",
-        default=""
-    )
+
 
 class DocumentacionTool(BaseTool):
     name: str = "Consultar Documentación API Guarani"
@@ -42,7 +35,6 @@ class DocumentacionTool(BaseTool):
         "parámetros adecuados. No uses esta herramienta para responder preguntas generales o "
         "cuando ya conoces el endpoint y los parámetros necesarios."
     )
-    args_schema: Type[BaseModel] = DocumentacionInput
 
     def _run(self, param: str = "", **kwargs) -> dict:
         print("[DEBUG] Llamando a la documentación Swagger de la API Guarani...", param)

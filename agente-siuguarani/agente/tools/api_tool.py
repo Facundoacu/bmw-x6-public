@@ -2,25 +2,9 @@ from langchain.tools import BaseTool
 from typing import Type, Optional
 from pydantic import BaseModel, Field, root_validator
 import requests
-from ..config import API_URL
+from ..env import API_URL
 
-class APIGuaraniInput(BaseModel):
-    """
-    Input para la herramienta de consulta a la API Guarani.
-    """
-    params: dict = Field(description="Diccionario con 'url' y opcionalmente 'query_params'. Ejemplo: {\"url\": \"/v1/estudiante/historia-academica\", \"query_params\": {'legajo': 12345}} IMPORTANTE tenes que usar comillas dobles para las llaves y valores.")
 
-    @root_validator(pre=True)
-    def validate_and_convert_params(cls, values):
-        params = values.get("params")
-        if isinstance(params, str):
-            import json
-            try:
-                values["params"] = json.loads(params.replace("'", "\""))
-            except json.JSONDecodeError as e:
-                raise ValueError(f"El parámetro 'params' no es un diccionario válido: {e}")
-        print(f"[DEBUG] Validando y convirtiendo params: {values}")
-        return values
 
 class APIGuaraniTool(BaseTool):
     name: str = "Llamado API Guarani"
@@ -32,7 +16,6 @@ class APIGuaraniTool(BaseTool):
         "Antes de usar esta herramienta, asegúrate de tener la aprobación del usuario sobre el endpoint y los parámetros a consultar. "
         "La respuesta será un JSON con los datos solicitados. Analiza estos datos usando tu capacidad de razonamiento: puedes agrupar, contar, filtrar y detectar patrones para responder a las necesidades del usuario."
     )
-    args_schema: Type[BaseModel] = APIGuaraniInput
 
     def _run(self, params: dict, **kwargs) -> dict:
         print(f"[DEBUG] Llamando a la API Guarani... params={params}")

@@ -2,15 +2,21 @@
 - Python 3.10+
 - LangChain
 - requests
-- openai (opcional, para LLM)
 
 # Instalación
 
 ```powershell
 python -m venv venv
 .\venv\Scripts\activate
-pip install langchain requests openai
+pip install langchain requests langchain-google-genai
 ```
+# Ejecutar proyecto
+
+```
+    Ejecutar python -m agente.main
+
+```
+
 
 # Estructura sugerida
 - agente_siuguarani/

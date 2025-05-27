@@ -4,14 +4,13 @@ import sys
 import os
 sys.path.append(os.path.dirname(os.path.abspath(__file__)))
 
-from agente.all_tools import TOOLS
-from agente.agentes.general_agent import crear_agente_general, SYSTEM_MESSAGE
-from agente.agentes.academic_history_agent import crear_agente_historia_academica, generar_prompt
-
+from agente.agentes.agente_general import crear_agente_general
+from agente.agentes.agente_especializado import crear_agente_especializado, generar_prompt
+from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
 
 if __name__ == "__main__":
     agente_general = crear_agente_general()
-    agente_especializado = crear_agente_historia_academica()
+    agente_especializado = crear_agente_especializado()
     
     estado = "refinamiento"
     consulta_refinada_para_especialista = None 
@@ -20,8 +19,9 @@ if __name__ == "__main__":
     while True:
 
         if estado == "refinamiento":
+
             current_user_input = input("Usuario: ")
-            agent_input_str = f"{SYSTEM_MESSAGE}\\nUsuario: {current_user_input}"
+            agent_input_str = f"{AGENTE_GENERAL_SYSTEM_MESSAGE}\\nUsuario: {current_user_input}"
 
             respuesta_general_dict = agente_general.invoke({"input": agent_input_str})
 

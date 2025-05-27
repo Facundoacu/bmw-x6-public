@@ -45,7 +45,7 @@ public class ControladorEstudiante {
 		}
 	}
 
-	@Operation(summary = "Obtener la historica academica de un estudiante por LU o de todos si no se especifica LU")
+	@Operation(summary = "Obtener la historica academica de todos los estudiantes. Se puede recibir Lu o idMateria como parametros opcional para acotar la busqueda")
 	@GetMapping("/historia-academica")
 	public ResponseEntity<ApiResponse<List<HistoriaAcademicaDTO>>> getHistoriaAcademica(@RequestParam(required = false) Integer lu,
 			@RequestParam(required = false) Integer idMateria) {
