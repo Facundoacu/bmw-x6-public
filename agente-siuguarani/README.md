@@ -2,7 +2,7 @@
 - Python 3.10+
 - LangChain
 - requests
-
+- langchain-google-genai
 # Instalación
 
 ```powershell
