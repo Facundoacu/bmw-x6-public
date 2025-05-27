@@ -1,0 +1,19 @@
+# Requisitos del proyecto
+- Python 3.10+
+- LangChain
+- requests
+
+# Instalación
+
+```powershell
+python -m venv venv
+.\venv\Scripts\activate
+pip install langchain requests langchain-google-genai
+```
+# Ejecutar proyecto
+
+```
+    Ejecutar python -m agente.main
+
+```
+
