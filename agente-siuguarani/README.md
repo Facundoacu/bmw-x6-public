@@ -17,13 +17,3 @@ pip install langchain requests langchain-google-genai
 
 ```
 
-
-# Estructura sugerida
-- agente_siuguarani/
-    - __init__.py
-    - main.py
-    - agent.py
-    - tools.py
-    - config.py
-- requirements.txt
-- README.md
