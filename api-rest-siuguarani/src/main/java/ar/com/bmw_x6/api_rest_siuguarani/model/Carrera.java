@@ -41,4 +41,30 @@ public class Carrera {
     @ManyToOne
     @JoinColumn(name = "id_facultad", nullable = false)
     private Facultad facultad;
+
+	public Integer getIdCarrera() {
+		return idCarrera;
+	}
+
+	public String getNombre() {
+		return nombre;
+	}
+
+	public Integer getDuracion() {
+		return duracion;
+	}
+
+	public List<CarreraEstudiante> getEstudiantes() {
+		return estudiantes;
+	}
+
+	public Set<Materia> getMaterias() {
+		return materias;
+	}
+
+	public Facultad getFacultad() {
+		return facultad;
+	}
+    
+    
 }

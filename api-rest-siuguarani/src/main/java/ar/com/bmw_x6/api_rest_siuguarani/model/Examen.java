@@ -40,4 +40,30 @@ public class Examen {
     
     @Column(name = "nota")
     private Integer nota;
+
+	public Integer getIdExamen() {
+		return idExamen;
+	}
+
+	public String getTurnoMesa() {
+		return turnoMesa;
+	}
+
+	public Materia getMateria() {
+		return materia;
+	}
+
+	public Profesor getProfesor() {
+		return profesor;
+	}
+
+	public LocalDate getFecha() {
+		return fecha;
+	}
+
+	public Integer getNota() {
+		return nota;
+	}
+    
+    
 }

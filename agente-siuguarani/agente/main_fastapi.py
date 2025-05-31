@@ -1,0 +1,44 @@
+# agente/main_fastapi.py
+
+from fastapi import FastAPI
+from pydantic import BaseModel
+
+from agente.agentes.agente_general import crear_agente_general
+from agente.agentes.agente_especializado import crear_agente_especializado, generar_prompt
+from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
+from langchain.memory import ConversationBufferMemory
+
+from agente.agentes_service import procesar_mensaje, procesar_confirmacion
+
+# Inicializar FastAPI
+app = FastAPI()
+
+# Memorias por chat_id
+chat_memorias = {}
+agente_general_por_chat = {}
+estado_por_chat = {}
+consulta_refinada_por_chat = {}
+
+# Modelo de entrada
+class ChatRequest(BaseModel):
+    chat_id: str
+    mensaje: str
+
+@app.post("/chat")
+async def chat_endpoint(request: ChatRequest):
+    chat_id = request.chat_id
+    mensaje_usuario = request.mensaje
+    respuesta = procesar_mensaje(chat_id, mensaje_usuario)
+
+    return {"respuesta": respuesta}
+
+
+@app.post("/confirmacion")
+async def procesar_endpoint(request: ChatRequest):
+    chat_id = request.chat_id
+    mensaje_usuario = request.mensaje
+    respuesta = procesar_confirmacion(chat_id, mensaje_usuario)
+
+    return {"respuesta": respuesta}
+
+

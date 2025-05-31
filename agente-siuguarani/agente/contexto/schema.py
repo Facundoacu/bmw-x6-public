@@ -103,5 +103,22 @@ SCHEMA = {
             "id_profesor": "profesor(id_profesor)",
             "id_materia": "materia(id_materia)"
         }
+    },
+    "encuesta": {
+    "columns": {
+        "id_encuesta": "INT",
+        "id_materia": "INT",
+        "id_profesor": "INT",
+        "valoracion_academica": "INT",
+        "respeto": "INT",
+        "asistencia": "INT",
+        "puntualidad": "INT", 
+        "quejas": "INT"
+    },
+    "relations": {
+        "id_materia": "materia(id_materia)",
+        "id_profesor": "profesor(id_profesor)"
+    },
+    "notes": "Cada encuesta corresponde a la evaluación que un estudiante hace de una materia cursada. Los valores de recomendación, entendimiento, satisfacción, etc., van de 1 a 5."
     }
 }

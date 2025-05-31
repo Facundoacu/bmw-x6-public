@@ -40,4 +40,29 @@ public class CarreraEstudiante {
     
     @Column(name = "fecha_inscripcion")
     private Date fechaInscripcion;
+
+	public Integer getIdCarrera() {
+		return idCarrera;
+	}
+
+	public Integer getIdEstudiante() {
+		return idEstudiante;
+	}
+
+	public Integer getPromedio() {
+		return promedio;
+	}
+
+	public Carrera getCarrera() {
+		return carrera;
+	}
+
+	public Estudiante getEstudiante() {
+		return estudiante;
+	}
+
+	public Date getFechaInscripcion() {
+		return fechaInscripcion;
+	}
+    
 }

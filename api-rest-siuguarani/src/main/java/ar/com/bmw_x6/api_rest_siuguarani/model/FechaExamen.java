@@ -34,4 +34,27 @@ public class FechaExamen {
     
     @Column(name = "aula", length = 45)
     private String aula;
+
+	public LocalDateTime getFecha() {
+		return fecha;
+	}
+
+	public Materia getMateria() {
+		return materia;
+	}
+
+	public Profesor getProfesor() {
+		return profesor;
+	}
+
+	public String getTurnoMesa() {
+		return turnoMesa;
+	}
+
+	public String getAula() {
+		return aula;
+	}
+    
+    
+    
 }

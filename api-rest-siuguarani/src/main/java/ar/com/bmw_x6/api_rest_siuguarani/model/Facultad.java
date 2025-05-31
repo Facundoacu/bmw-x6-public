@@ -34,4 +34,22 @@ public class Facultad {
   @OneToMany(mappedBy = "facultad", fetch = FetchType.LAZY)
   private List<Carrera> carreras = new ArrayList<>();
 
+public Integer getIdFacultad() {
+	return idFacultad;
+}
+
+public String getNombre() {
+	return nombre;
+}
+
+public String getDirSede() {
+	return dirSede;
+}
+
+public List<Carrera> getCarreras() {
+	return carreras;
+}
+  
+  
+
 }

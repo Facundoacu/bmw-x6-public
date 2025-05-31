@@ -44,4 +44,6 @@ public class Materia {
     public Integer getAnioAcademico() { return anioAcademico; }
     public Integer getCuatrimestre() { return cuatrimestre; }
     public Profesor getProfesorMateria() { return profesor; }
+    
+    
 }
