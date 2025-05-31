@@ -3,6 +3,7 @@ import DonutChart from '@/components/home/DonutChart';
 import Grafico from '@/components/home/Grafico';
 import "../globals.css";
 import IncidenciasActuales from '@/components/incidencias/IncidenciasActuales';
+import ChatButton from '@/components/home/ChatButton';
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
       <div className='flex'>
         <EvaluacionesRecientesGrid/>
       </div>
+      <ChatButton/>
     </main>
   );
 }
