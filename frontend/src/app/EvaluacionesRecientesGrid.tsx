@@ -56,30 +56,34 @@ const EvaluacionesRecientesGrid: React.FC = () => {
   return (
     <div className="p-6 rounded-2xl shadow-md bg-white text-black w-full">
       <h2 className="text-2xl font-semibold mb-4">Evaluaciones Recientes</h2>
-      <div className="overflow-x-auto">
-        <table className="min-w-full table-auto border border-black">
-          <thead className="bg-gray-200">
+      <div className="overflow-x-auto rounded-lg shadow-md">
+        <table className="min-w-full table-auto">
+          <thead className="bg-gray-100 text-gray-700 text-sm">
             <tr>
-              <th className="px-4 py-2 text-left border-b border-black">Materia</th>
-              <th className="px-4 py-2 text-left border-b border-black">Fecha</th>
-              <th className="px-4 py-2 text-left border-b border-black">Inscriptos</th>
-              <th className="px-4 py-2 text-left border-b border-black">Mesa Evaluadora</th>
-              <th className="px-4 py-2 text-left border-b border-black">Acta</th>
+              <th className="px-4 py-3 text-left font-semibold">Materia</th>
+              <th className="px-4 py-3 text-left font-semibold">Fecha</th>
+              <th className="px-4 py-3 text-left font-semibold">Inscriptos</th>
+              <th className="px-4 py-3 text-left font-semibold">Mesa Evaluadora</th>
+              <th className="px-4 py-3 text-left font-semibold">Acta</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody className="text-sm text-gray-600">
             {evaluaciones.map((ev, index) => (
-              <tr key={index} className="border-t border-black">
-                <td className="px-4 py-2 border-b border-black">{ev.materia}</td>
-                <td className="px-4 py-2 border-b border-black">{ev.fecha}</td>
-                <td className="px-4 py-2 border-b border-black">{ev.inscriptos}</td>
-                <td className="px-4 py-2 border-b border-black">{ev.mesaEvaluadora}</td>
-                <td className="px-4 py-2 border-b border-black">{ev.acta}</td>
+              <tr
+                key={index}
+                className="hover:bg-gray-50 even:bg-gray-50 transition-colors duration-150"
+              >
+                <td className="px-4 py-3 border-t border-gray-200">{ev.materia}</td>
+                <td className="px-4 py-3 border-t border-gray-200">{ev.fecha}</td>
+                <td className="px-4 py-3 border-t border-gray-200">{ev.inscriptos}</td>
+                <td className="px-4 py-3 border-t border-gray-200">{ev.mesaEvaluadora}</td>
+                <td className="px-4 py-3 border-t border-gray-200">{ev.acta}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+
 
       {/* Paginación */}
       <div className="mt-4 flex justify-between items-center">

@@ -2,6 +2,7 @@
 
 from fastapi import FastAPI
 from pydantic import BaseModel
+from fastapi.middleware.cors import CORSMiddleware
 
 from agente.agentes.agente_general import crear_agente_general
 from agente.agentes.agente_especializado import crear_agente_especializado, generar_prompt
@@ -12,6 +13,14 @@ from agente.agentes_service import procesar_mensaje, procesar_confirmacion
 
 # Inicializar FastAPI
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Permití todos los orígenes o poné "http://localhost:3000" si querés limitar
+    allow_credentials=True,
+    allow_methods=["*"],  # Permití todos los métodos (POST, GET, etc.)
+    allow_headers=["*"],  # Permití todos los headers
+)
 
 # Memorias por chat_id
 chat_memorias = {}
