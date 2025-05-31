@@ -36,9 +36,35 @@ public class ProfesorMateria {
     @ManyToOne
     @JoinColumn(name = "id_materia", insertable = false, updatable = false)
     private Materia materia;
-
+/*
 	@Override
 	public String toString() {
 		return "[" + this.getIdProfesor() + " - " + this.getIdMateria() + "]";
+	}*/
+
+	public Integer getIdProfesor() {
+		return idProfesor;
 	}
+
+	public Integer getIdMateria() {
+		return idMateria;
+	}
+
+	public String getRol() {
+		return rol;
+	}
+
+	public Integer getAntiguedadMateria() {
+		return antiguedadMateria;
+	}
+
+	public Profesor getProfesor() {
+		return profesor;
+	}
+
+	public Materia getMateria() {
+		return materia;
+	}
+    
+    
 }

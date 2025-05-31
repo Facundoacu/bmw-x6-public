@@ -49,8 +49,26 @@ public class Profesor {
     public String getNombre() {
     	return nombre;
     }
-	@Override
-	public String toString() {
-		return this.getNombre() + " " + this.getApellido() + " " + this.getDictaMaterias();
+	//@Override
+	//public String toString() {
+		//return this.getNombre() + " " + this.getApellido() + " " + this.getDictaMaterias();
+	public String getApellido() {
+		return apellido;
 	}
+	public LocalDate getFechaNac() {
+		return fechaNac;
+	}
+	public String getEmail() {
+		return email;
+	}
+	public Integer getAntiguedad() {
+		return antiguedad;
+	}
+	public List<ProfesorMateria> getDictaMaterias() {
+		return dictaMaterias;
+	}
+    
+	//}
+    
+    
 }

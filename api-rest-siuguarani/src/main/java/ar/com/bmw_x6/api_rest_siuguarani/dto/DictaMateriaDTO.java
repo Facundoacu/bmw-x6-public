@@ -15,4 +15,37 @@ public class DictaMateriaDTO {
         this.rol = rol;
         this.antiguedadMateria = antiguedadMateria;
     }
+
+	public Integer getIdMateria() {
+		return idMateria;
+	}
+
+	public void setIdMateria(Integer idMateria) {
+		this.idMateria = idMateria;
+	}
+
+	public String getNombre() {
+		return nombre;
+	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public String getRol() {
+		return rol;
+	}
+
+	public void setRol(String rol) {
+		this.rol = rol;
+	}
+
+	public Integer getAntiguedadMateria() {
+		return antiguedadMateria;
+	}
+
+	public void setAntiguedadMateria(Integer antiguedadMateria) {
+		this.antiguedadMateria = antiguedadMateria;
+	}
+    
 }

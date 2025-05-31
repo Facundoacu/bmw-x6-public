@@ -39,6 +39,7 @@ class APIGuaraniTool(BaseTool):
         
         response = requests.get(url_completa, params=query_params or {})
         print(f"[DEBUG] Respuesta status: {response.status_code})")
+        print("[DEBUG] JSON recibido:", response.json())  # <-- Esto
         return response.json()
 
     async def _arun(self, params: dict, **kwargs) -> dict:

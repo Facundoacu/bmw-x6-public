@@ -45,4 +45,35 @@ public class HistoriaAcademica {
     @ManyToOne(fetch = FetchType.EAGER)
     @JoinColumn(name = "id_examen", nullable = true)
     private Examen examen;
+
+	public Integer getIdHistAcademica() {
+		return idHistAcademica;
+	}
+
+	public Estudiante getEstudiante() {
+		return estudiante;
+	}
+
+	public Materia getMateria() {
+		return materia;
+	}
+
+	public Cursa getCursa() {
+		return cursa;
+	}
+
+	public Integer getNotaCursada() {
+		return notaCursada;
+	}
+
+	public Boolean getPromocion() {
+		return promocion;
+	}
+
+	public Examen getExamen() {
+		return examen;
+	}
+    
+    
+    
 }

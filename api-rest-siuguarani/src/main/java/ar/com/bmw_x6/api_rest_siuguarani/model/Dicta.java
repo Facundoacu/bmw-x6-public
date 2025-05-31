@@ -32,4 +32,26 @@ public class Dicta {
     @Column(name = "antiguedad_materia")
     private Integer antiguedadMateria;
 
+	public DictaId getId() {
+		return id;
+	}
+
+	public Profesor getProfesor() {
+		return profesor;
+	}
+
+	public Materia getMateria() {
+		return materia;
+	}
+
+	public String getRol() {
+		return rol;
+	}
+
+	public Integer getAntiguedadMateria() {
+		return antiguedadMateria;
+	}
+    
+    
+
 }

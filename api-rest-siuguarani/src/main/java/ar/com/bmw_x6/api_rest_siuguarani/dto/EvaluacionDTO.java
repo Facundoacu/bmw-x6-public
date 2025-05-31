@@ -9,4 +9,35 @@ public class EvaluacionDTO {
     private int inscriptos;
     private String mesaEvaluadora;
     private String acta;
+	public String getMateria() {
+		return materia;
+	}
+	public void setMateria(String materia) {
+		this.materia = materia;
+	}
+	public String getFecha() {
+		return fecha;
+	}
+	public void setFecha(String fecha) {
+		this.fecha = fecha;
+	}
+	public int getInscriptos() {
+		return inscriptos;
+	}
+	public void setInscriptos(int inscriptos) {
+		this.inscriptos = inscriptos;
+	}
+	public String getMesaEvaluadora() {
+		return mesaEvaluadora;
+	}
+	public void setMesaEvaluadora(String mesaEvaluadora) {
+		this.mesaEvaluadora = mesaEvaluadora;
+	}
+	public String getActa() {
+		return acta;
+	}
+	public void setActa(String acta) {
+		this.acta = acta;
+	}
+    
 }

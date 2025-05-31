@@ -4,7 +4,7 @@ import lombok.AllArgsConstructor;
 import lombok.Data;
 
 @Data
-@AllArgsConstructor
+
 public class EncuestaDTO {
     private Integer idEncuesta;
     private Integer idProfesor;
@@ -16,6 +16,22 @@ public class EncuestaDTO {
     private Integer asistencia;
     private Integer puntualidad;
     private Integer quejas;
+    
+	public EncuestaDTO(Integer idEncuesta, Integer idProfesor, String nombreProfesor, Integer idMateria,
+			String nombreMateria, Integer valoracionAcademica, Integer respeto, Integer asistencia, Integer puntualidad,
+			Integer quejas) {
+		super();
+		this.idEncuesta = idEncuesta;
+		this.idProfesor = idProfesor;
+		this.nombreProfesor = nombreProfesor;
+		this.idMateria = idMateria;
+		this.nombreMateria = nombreMateria;
+		this.valoracionAcademica = valoracionAcademica;
+		this.respeto = respeto;
+		this.asistencia = asistencia;
+		this.puntualidad = puntualidad;
+		this.quejas = quejas;
+	}
 	public void setIdEncuesta(Integer idEncuesta) {
 		this.idEncuesta = idEncuesta;
 	}
@@ -76,20 +92,6 @@ public class EncuestaDTO {
 	public Integer getQuejas() {
 		return quejas;
 	}
-	public EncuestaDTO(Integer idEncuesta, Integer idProfesor, String nombreProfesor, Integer idMateria,
-			String nombreMateria, Integer valoracionAcademica, Integer respeto, Integer asistencia, Integer puntualidad,
-			Integer quejas) {
-		super();
-		this.idEncuesta = idEncuesta;
-		this.idProfesor = idProfesor;
-		this.nombreProfesor = nombreProfesor;
-		this.idMateria = idMateria;
-		this.nombreMateria = nombreMateria;
-		this.valoracionAcademica = valoracionAcademica;
-		this.respeto = respeto;
-		this.asistencia = asistencia;
-		this.puntualidad = puntualidad;
-		this.quejas = quejas;
-	}
+
     
 }

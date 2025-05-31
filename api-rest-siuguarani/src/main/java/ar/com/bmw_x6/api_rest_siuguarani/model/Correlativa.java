@@ -32,4 +32,21 @@ public class Correlativa {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_materia_correlativa", insertable = false, updatable = false)
     private Materia correlativa;
+
+	public Integer getIdMateria() {
+		return idMateria;
+	}
+
+	public Integer getIdMateriaCorrelativa() {
+		return idMateriaCorrelativa;
+	}
+
+	public Materia getMateria() {
+		return materia;
+	}
+
+	public Materia getCorrelativa() {
+		return correlativa;
+	}
+    
 }

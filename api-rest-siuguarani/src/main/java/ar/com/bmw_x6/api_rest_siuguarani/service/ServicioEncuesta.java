@@ -1,13 +1,15 @@
 package ar.com.bmw_x6.api_rest_siuguarani.service;
 
-import ar.com.bmw_x6.api_rest_siuguarani.dto.EncuestaDTO;
-import ar.com.bmw_x6.api_rest_siuguarani.model.Encuesta;
-import ar.com.bmw_x6.api_rest_siuguarani.repository.RepositorioEncuesta;
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import java.util.List;
-import java.util.stream.Collectors;
+import ar.com.bmw_x6.api_rest_siuguarani.dto.EncuestaDTO;
+import ar.com.bmw_x6.api_rest_siuguarani.model.Encuesta;
+import ar.com.bmw_x6.api_rest_siuguarani.repository.RepositorioEncuesta;
+
 
 @Service
 public class ServicioEncuesta {

@@ -70,5 +70,6 @@ public class Encuesta {
 	public Integer getQuejas() {
 		return quejas;
 	}
+	
     
 }
