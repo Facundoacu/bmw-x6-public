@@ -16,4 +16,22 @@ public class InscriptosPorAnioCarreraRaw {
         this.nombre = nombre;
         this.cantidadInscriptos = cantidadInscriptos;
     }
+
+	public Integer getAnio() {
+		return anio;
+	}
+
+	public Integer getIdCarrera() {
+		return idCarrera;
+	}
+
+	public String getNombre() {
+		return nombre;
+	}
+
+	public Long getCantidadInscriptos() {
+		return cantidadInscriptos;
+	}
+
+	
 }

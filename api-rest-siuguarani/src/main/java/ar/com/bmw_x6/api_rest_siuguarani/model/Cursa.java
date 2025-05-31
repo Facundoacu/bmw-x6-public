@@ -37,4 +37,25 @@ public class Cursa {
 
     @Column(name = "fin")
     private LocalDate fin;
+
+	public Integer getIdCursada() {
+		return idCursada;
+	}
+
+	public Estudiante getEstudiante() {
+		return estudiante;
+	}
+
+	public Materia getMateria() {
+		return materia;
+	}
+
+	public LocalDate getInicio() {
+		return inicio;
+	}
+
+	public LocalDate getFin() {
+		return fin;
+	}
+    
 }

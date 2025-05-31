@@ -57,10 +57,19 @@ def crear_agente_especializado():
 
 def generar_prompt(consulta_refinada):
     return f"""
-    Es IMPORTANTE que en la respuesta, ademas del resultado, expliques el razonamiento exacto que seguiste, 
-    SIN dar informacion tecnica de la API y base de datos, es para un usuario que no entiende de eso,
-    Pero si dar un Analisis final con coclusiones y posibles pasos para seguir analizando el problema
-    
+     Es IMPORTANTE que en la respuesta, además del resultado, expliques el razonamiento exacto que seguiste, 
+    SIN dar información técnica de la API ni base de datos, ya que es para un usuario que no entiende de eso.
+    Además, al usar herramientas, asegúrate de **NO incluir comillas alrededor de los diccionarios**, 
+    ni tampoco uses bloques de código con ```json. Simplemente pasá el diccionario Python como tal.
+
+    ⚠️ Muy importante:
+    - No devuelvas bloques de código (nada de Python, JSON, etc.).
+    - No uses `print()`, ni `import`, ni listas largas.
+    - El resultado debe ser una oración clara y concreta para el usuario. Ejemplo: "El promedio general de notas del estudiante es 6.33".
+    - Si querés, podés dar una pequeña conclusión en una segunda oración, pero breve, sin términos técnicos ni estructura de código.
+    - Evitá repetir los datos, y no muestres el contenido completo del historial académico.
+   
     {consulta_refinada}
+
     
     """

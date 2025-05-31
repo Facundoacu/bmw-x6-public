@@ -13,4 +13,29 @@ public class CarreraInscriptosDTO {
 		this.nombre = nombre;
 		this.cantidadInscriptos = cantidadInscriptos;
 	}
+
+	public Integer getIdCarrera() {
+		return idCarrera;
+	}
+
+	public void setIdCarrera(Integer idCarrera) {
+		this.idCarrera = idCarrera;
+	}
+
+	public String getNombre() {
+		return nombre;
+	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public Long getCantidadInscriptos() {
+		return cantidadInscriptos;
+	}
+
+	public void setCantidadInscriptos(Long cantidadInscriptos) {
+		this.cantidadInscriptos = cantidadInscriptos;
+	}
+    
 }

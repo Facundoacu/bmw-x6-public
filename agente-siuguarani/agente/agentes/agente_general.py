@@ -14,11 +14,11 @@ llm = ChatGoogleGenerativeAI(
     model="gemini-2.0-flash",
 )
 
-def crear_agente_general():
+def crear_agente_general(memoria):
     return initialize_agent(
         [], 
         llm, 
         agent=AgentType.CHAT_CONVERSATIONAL_REACT_DESCRIPTION, 
         handle_parsing_errors=True,
-        memory=memory
+        memory=memoria
     )

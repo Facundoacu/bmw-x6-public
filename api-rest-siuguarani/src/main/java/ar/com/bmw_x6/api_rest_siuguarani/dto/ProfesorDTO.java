@@ -25,4 +25,62 @@ public class ProfesorDTO {
 		this.antiguedad = antiguedad;
 		this.dictaMaterias = dictaMaterias;
 	}
+
+	public Integer getIdProfesor() {
+		return idProfesor;
+	}
+
+	public void setIdProfesor(Integer idProfesor) {
+		this.idProfesor = idProfesor;
+	}
+
+	public String getApellido() {
+		return apellido;
+	}
+
+	public void setApellido(String apellido) {
+		this.apellido = apellido;
+	}
+
+	public String getNombre() {
+		return nombre;
+	}
+
+	public void setNombre(String nombre) {
+		this.nombre = nombre;
+	}
+
+	public LocalDate getFechaNac() {
+		return fechaNac;
+	}
+
+	public void setFechaNac(LocalDate fechaNac) {
+		this.fechaNac = fechaNac;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+
+	public Integer getAntiguedad() {
+		return antiguedad;
+	}
+
+	public void setAntiguedad(Integer antiguedad) {
+		this.antiguedad = antiguedad;
+	}
+
+	public List<DictaMateriaDTO> getDictaMaterias() {
+		return dictaMaterias;
+	}
+
+	public void setDictaMaterias(List<DictaMateriaDTO> dictaMaterias) {
+		this.dictaMaterias = dictaMaterias;
+	}
+	
+	
 }

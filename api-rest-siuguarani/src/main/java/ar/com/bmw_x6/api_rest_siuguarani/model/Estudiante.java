@@ -44,4 +44,38 @@ public class Estudiante {
 	
 	@OneToMany(mappedBy = "estudiante")
     private List<CarreraEstudiante> carreras = new ArrayList<>();
+
+	public Integer getLU() {
+		return LU;
+	}
+
+	public String getDNI() {
+		return DNI;
+	}
+
+	public String getApellido() {
+		return apellido;
+	}
+
+	public String getNombre() {
+		return nombre;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public Date getFechaNacimiento() {
+		return fechaNacimiento;
+	}
+
+	public String getLocalidadOrigen() {
+		return localidadOrigen;
+	}
+
+	public List<CarreraEstudiante> getCarreras() {
+		return carreras;
+	}
+	
+	
 }
