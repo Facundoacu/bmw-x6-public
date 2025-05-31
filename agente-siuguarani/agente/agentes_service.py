@@ -5,10 +5,8 @@ from agente.agentes.agente_general import crear_agente_general
 from agente.agentes.agente_especializado import crear_agente_especializado, generar_prompt
 from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
 
-app = FastAPI()
 
 # Mapa para mantener la memoria por cada chat_id
-chat_memories = {}
 agente_general_por_chat = {}
 
 # Variables de estado por chat_id
@@ -20,19 +18,16 @@ class ChatRequest(BaseModel):
     chat_id: str
     mensaje: str
 
-@app.post("/chat")
-def chat_endpoint(request: ChatRequest):
-    chat_id = request.chat_id
-    mensaje_usuario = request.mensaje
+
+def procesar_mensaje(chat_id:str, mensaje_usuario:str):
 
     # Inicializar memoria si no existe para este chat_id
-    if chat_id not in chat_memories:
-        chat_memories[chat_id] = ConversationBufferMemory(memory_key="chat_history", return_messages=True)
-        agente_general_por_chat[chat_id] = crear_agente_general(chat_memories[chat_id])
+    if chat_id not in agente_general_por_chat:
+        memoria = ConversationBufferMemory(memory_key="chat_history", return_messages=True)
+        agente_general_por_chat[chat_id] = crear_agente_general(memoria)
         estado_por_chat[chat_id] = "refinamiento"
         consulta_refinada_por_chat[chat_id] = None
 
-    memory = chat_memories[chat_id]
     agente_general = agente_general_por_chat[chat_id]
     estado = estado_por_chat[chat_id]
 
@@ -66,15 +61,11 @@ def chat_endpoint(request: ChatRequest):
             "requiere_confirmacion": False
         }
 
-@app.post("/confirmacion")
-def confirmacion_endpoint(request: ChatRequest):
-    chat_id = request.chat_id
-    mensaje_confirmacion = request.mensaje
+def procesar_confirmacion(chat_id:str, mensaje_confirmacion:str):
 
-    if chat_id not in chat_memories:
+    if chat_id not in agente_general_por_chat:
         return {"respuesta": "No hay una sesión activa para este chat_id. Iniciá con /chat."}
 
-    memory = chat_memories[chat_id]
     agente_general = agente_general_por_chat[chat_id]
     consulta_refinada = consulta_refinada_por_chat.get(chat_id)
 

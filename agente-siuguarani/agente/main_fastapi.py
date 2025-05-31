@@ -8,6 +8,8 @@ from agente.agentes.agente_especializado import crear_agente_especializado, gene
 from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
 from langchain.memory import ConversationBufferMemory
 
+from agente.agentes_service import procesar_mensaje, procesar_confirmacion
+
 # Inicializar FastAPI
 app = FastAPI()
 
@@ -26,15 +28,17 @@ class ChatRequest(BaseModel):
 async def chat_endpoint(request: ChatRequest):
     chat_id = request.chat_id
     mensaje_usuario = request.mensaje
-
-    # Inicializar memoria si no existe
-    if chat_id not in chat_memorias:
-        chat_memorias[chat_id] = ConversationBufferMemory(memory_key="chat_history", return_messages=True)
-        agente_general_por_chat[chat_id] = crear_agente_general(chat_memorias[chat_id])
-        estado_por_chat[chat_id] = "inicio"
-        consulta_refinada_por_chat[chat_id] = ""
-
-    agente = agente_general_por_chat[chat_id]
-    respuesta = agente.run(mensaje_usuario)
+    respuesta = procesar_mensaje(chat_id, mensaje_usuario)
 
     return {"respuesta": respuesta}
+
+
+@app.post("/confirmacion")
+async def procesar_endpoint(request: ChatRequest):
+    chat_id = request.chat_id
+    mensaje_usuario = request.mensaje
+    respuesta = procesar_confirmacion(chat_id, mensaje_usuario)
+
+    return {"respuesta": respuesta}
+
+

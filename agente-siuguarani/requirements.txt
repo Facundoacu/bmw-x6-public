@@ -1,3 +1,5 @@
 langchain
 requests
 langchain-google-genai
+uvicorn
+fastapi
