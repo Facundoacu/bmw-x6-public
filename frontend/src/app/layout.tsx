@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           </div>
 
           {/* Contenido de la página */}
-          <div className="flex flex-col w-full h-full bg-white">
+          <div className="flex flex-col w-full h-screen bg-white">
             <div className='flex items-center h-[57px] px-8 border-b-1 border-opacity-10 border-gray-200'>
               <h2 className='text-2xl font-bold'>Analitica Guaraní</h2>
             </div>
