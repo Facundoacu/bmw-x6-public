@@ -33,7 +33,7 @@ async def procesar_endpoint(request: ChatRequest):
     respuesta = procesar_confirmacion(request.chat_id, request.mensaje)
     return {"respuesta": respuesta}
 
-
+```
 agentes_service.py
 Este módulo contiene la lógica de interacción entre los agentes y el manejo del estado de la conversación.
 
