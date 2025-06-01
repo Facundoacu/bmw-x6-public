@@ -12,6 +12,8 @@ public interface HistoriaAcademicaRepository extends JpaRepository<HistoriaAcade
     
     List<HistoriaAcademica> findByEstudiante_LU(Integer lu);
 
+    List<HistoriaAcademica> findByMateria_IdMateria(Integer idMateria);
+
     List<HistoriaAcademica> findByEstudiante_LUAndMateria_IdMateria(Integer lu, Integer idMateria);
 
     List<HistoriaAcademica> findAll();
