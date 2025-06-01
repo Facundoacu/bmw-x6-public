@@ -15,8 +15,9 @@ class APIGuaraniTool(BaseTool):
         "NO inventes endpoints ni parámetros: usa solo los que aparecen en la documentación obtenida previamente. "
         "Antes de usar esta herramienta, asegúrate de tener la aprobación del usuario sobre el endpoint y los parámetros a consultar. "
         "La respuesta será un JSON con los datos solicitados. Analiza estos datos usando tu capacidad de razonamiento: puedes agrupar, contar, filtrar y detectar patrones para responder a las necesidades del usuario."
+        "Para saber que profesores dictan una materia, podes usar el endpoint de profesor/profesores, que te da cada profesor con sus materias que dicta"
     )
-
+ 
     def _run(self, params: dict, **kwargs) -> dict:
         print(f"[DEBUG] Llamando a la API Guarani... params={params}")
         # Verificar si params es una cadena y convertirla a diccionario
