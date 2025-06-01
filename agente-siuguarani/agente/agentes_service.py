@@ -91,6 +91,21 @@ def procesar_confirmacion(chat_id:str, mensaje_confirmacion:str):
         respuesta_final_dict = agente_especializado.invoke({"input": prompt_especialista})
         respuesta_especializada = respuesta_final_dict.get("output", "No se pudo obtener respuesta.")
 
+        prompt_agente_general = ("""
+             "La respuesta del Agente fue:" {respuesta_especializada}                      
+             Preguntale que le parecen los resultados obtenidos, si está satisfecho con la respuesta o si necesita más información. 
+             Si está satisfecho, finaliza la conversación. Si necesita más información, vuelve a iniciar el proceso de refinamiento considerando toda la informacion.
+             Es FUNDAMENTAL que entiendas que, el flujo a partir de ahora se reinicia. con lo cual tenes que volver a encontrar la consulta refinada, retornar el tag <consulta-refinada>, etc.
+             Si el Usuario te pide nuevos datos, o nuevos analisis en funcion de los resultados obtenidos, es importante que la consulta refinada que generes tenga la informacion que conoces.
+             Por ejemplo, si el resultado fueron materias, y el usuario te pide que le digas que profesores dictan esas materias, tenes que generar una consulta refinada que pida los profesores de esas materias.       
+             
+                                                              """)
+        # Esto hace que el agente general vuelva a iniciar el proceso de refinamiento, pero con la información de los resultados.
+        # repregunta_agente_general generalmente ser algo como "Te interesaron los resultados, ¿te gustaría que te ayude con algo más?"
+        # Podemos enviarsela al front para que ademas de los resultados muestre este siguiente mensaje
+        
+        repregunta_agente_general = agente_general.invoke({"input": prompt_agente_general})
+
         # Resetear estado
         estado_por_chat[chat_id] = "refinamiento"
         consulta_refinada_por_chat[chat_id] = None
@@ -110,7 +125,3 @@ def procesar_confirmacion(chat_id:str, mensaje_confirmacion:str):
         "requiere_confirmacion": True
     }
 
-# Para correr con uvicorn
-if __name__ == "__main__":
-    import uvicorn
-    uvicorn.run("agente.main:app", host="127.0.0.1", port=8000, reload=True)
