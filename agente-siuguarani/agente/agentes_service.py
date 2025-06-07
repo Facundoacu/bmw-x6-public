@@ -3,8 +3,10 @@ from pydantic import BaseModel
 from langchain.memory import ConversationBufferMemory
 from agente.agentes.agente_general import crear_agente_general
 from agente.agentes.agente_especializado import crear_agente_especializado, generar_prompt
+from agente.agentes.agente_encuesta import crear_agente_encuestas
 from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
-
+from agente.agentes.Memoria.Mongo import (
+    inicializar_sesion, guardar_estado, agregar_mensaje)
 
 # Mapa para mantener la memoria por cada chat_id
 agente_general_por_chat = {}
@@ -18,59 +20,61 @@ class ChatRequest(BaseModel):
     chat_id: str
     mensaje: str
 
-
-def procesar_mensaje(chat_id:str, mensaje_usuario:str):
-
-    # Inicializar memoria si no existe para este chat_id
+def procesar_mensaje(chat_id: str, mensaje_usuario: str):
     if chat_id not in agente_general_por_chat:
-        memoria = ConversationBufferMemory(memory_key="chat_history", return_messages=True)
+        memoria, estado, consulta_refinada = inicializar_sesion(chat_id)
         agente_general_por_chat[chat_id] = crear_agente_general(memoria)
-        estado_por_chat[chat_id] = "refinamiento"
-        consulta_refinada_por_chat[chat_id] = None
+        estado_por_chat[chat_id] = estado
+        consulta_refinada_por_chat[chat_id] = consulta_refinada
 
     agente_general = agente_general_por_chat[chat_id]
     estado = estado_por_chat[chat_id]
+
+    agregar_mensaje(chat_id, "usuario", mensaje_usuario)
 
     if estado == "refinamiento":
         agent_input_str = f"{AGENTE_GENERAL_SYSTEM_MESSAGE}\nUsuario: {mensaje_usuario}"
         respuesta_dict = agente_general.invoke({"input": agent_input_str})
         respuesta = respuesta_dict.get("output", "")
 
+        agregar_mensaje(chat_id, "agente", respuesta)
+
         if "<consulta-refinada>" in respuesta:
             try:
                 refinada = respuesta.split("<consulta-refinada>:", 1)[1].strip()
                 if refinada:
                     consulta_refinada_por_chat[chat_id] = refinada
+                    guardar_estado(chat_id, "refinamiento", refinada)
                     return {
                         "respuesta": f"Confirmá si esta es tu consulta: '{refinada}'",
                         "requiere_confirmacion": True
                     }
                 else:
-                    return {
-                        "respuesta": "La consulta refinada está vacía. ¿Podés intentar ser más específico?",
-                        "requiere_confirmacion": False
-                    }
+                    return {"respuesta": "La consulta refinada está vacía.", "requiere_confirmacion": False}
             except IndexError:
-                return {
-                    "respuesta": "Hubo un error al procesar la consulta refinada.",
-                    "requiere_confirmacion": False
-                }
+                return {"respuesta": "Error al procesar la consulta refinada.", "requiere_confirmacion": False}
 
-        return {
-            "respuesta": respuesta,
-            "requiere_confirmacion": False
-        }
+        guardar_estado(chat_id, "refinamiento")
+        return {"respuesta": respuesta, "requiere_confirmacion": False}
 
-def procesar_confirmacion(chat_id:str, mensaje_confirmacion:str):
+def es_consulta_de_encuesta(consulta: str) -> bool:
+    palabras_clave = ["encuesta", "opinión", "satisfacción", "formularios", "valoración"]
+    return any(palabra in consulta.lower() for palabra in palabras_clave)
 
+def procesar_confirmacion(chat_id: str, mensaje_confirmacion: str):
     if chat_id not in agente_general_por_chat:
-        return {"respuesta": "No hay una sesión activa para este chat_id. Iniciá con /chat."}
+        memoria, estado, consulta_refinada = inicializar_sesion(chat_id)
+        agente_general_por_chat[chat_id] = crear_agente_general(memoria)
+        estado_por_chat[chat_id] = estado
+        consulta_refinada_por_chat[chat_id] = consulta_refinada
 
     agente_general = agente_general_por_chat[chat_id]
     consulta_refinada = consulta_refinada_por_chat.get(chat_id)
 
     if not consulta_refinada:
         return {"respuesta": "No hay una consulta refinada pendiente de confirmar."}
+
+    agregar_mensaje(chat_id, "usuario", mensaje_confirmacion)
 
     prompt_confirmacion = (
         f"Instrucción Especial: El usuario ha respondido a una solicitud de confirmación sobre una consulta previamente refinada. "
@@ -82,46 +86,32 @@ def procesar_confirmacion(chat_id:str, mensaje_confirmacion:str):
     )
 
     interpretacion = agente_general.invoke({"input": prompt_confirmacion}).get("output", "")
-    
+    agregar_mensaje(chat_id, "agente", interpretacion)
+
     if "<confirmacion-positiva>" in interpretacion:
         estado_por_chat[chat_id] = "procesamiento"
-        agente_especializado = crear_agente_especializado()
-        prompt_especialista = generar_prompt(consulta_refinada)
+        guardar_estado(chat_id, "procesamiento", consulta_refinada)
 
-        respuesta_final_dict = agente_especializado.invoke({"input": prompt_especialista})
-        respuesta_especializada = respuesta_final_dict.get("output", "No se pudo obtener respuesta.")
+    # Selección automática del agente
+    if es_consulta_de_encuesta(consulta_refinada):
+        agente_especializado = crear_agente_encuestas()
+    else:
+        agente_especializado = crear_agente_especializado
 
-        prompt_agente_general = ("""
-             "La respuesta del Agente fue:" {respuesta_especializada}                      
-             Preguntale que le parecen los resultados obtenidos, si está satisfecho con la respuesta o si necesita más información. 
-             Si está satisfecho, finaliza la conversación. Si necesita más información, vuelve a iniciar el proceso de refinamiento considerando toda la informacion.
-             Es FUNDAMENTAL que entiendas que, el flujo a partir de ahora se reinicia. con lo cual tenes que volver a encontrar la consulta refinada, retornar el tag <consulta-refinada>, etc.
-             Si el Usuario te pide nuevos datos, o nuevos analisis en funcion de los resultados obtenidos, es importante que la consulta refinada que generes tenga la informacion que conoces.
-             Por ejemplo, si el resultado fueron materias, y el usuario te pide que le digas que profesores dictan esas materias, tenes que generar una consulta refinada que pida los profesores de esas materias.       
-             
-                                                              """)
-        # Esto hace que el agente general vuelva a iniciar el proceso de refinamiento, pero con la información de los resultados.
-        # repregunta_agente_general generalmente ser algo como "Te interesaron los resultados, ¿te gustaría que te ayude con algo más?"
-        # Podemos enviarsela al front para que ademas de los resultados muestre este siguiente mensaje
-        
-        repregunta_agente_general = agente_general.invoke({"input": prompt_agente_general})
+    prompt_especialista = generar_prompt(consulta_refinada)
+    respuesta_final_dict = agente_especializado.invoke({"input": prompt_especialista})
+    respuesta_especializada = respuesta_final_dict.get("output", "No se pudo obtener respuesta.")
 
-        # Resetear estado
-        estado_por_chat[chat_id] = "refinamiento"
-        consulta_refinada_por_chat[chat_id] = None
+    agregar_mensaje(chat_id, "agente", respuesta_especializada)
 
-        return {"respuesta": respuesta_especializada}
+    # Repregunta para continuar
+    prompt_repregunta = f"""La respuesta del Agente fue: {respuesta_especializada} ... [instrucciones de seguimiento]"""
+    repregunta = agente_general.invoke({"input": prompt_repregunta}).get("output", "")
+    agregar_mensaje(chat_id, "agente", repregunta)
 
-    elif "<confirmacion-negativa>" in interpretacion:
-        estado_por_chat[chat_id] = "refinamiento"
-        consulta_refinada_por_chat[chat_id] = None
-        return {
-            "respuesta": f"No se confirmó la consulta. {interpretacion}",
-            "requiere_confirmacion": False
-        }
+    estado_por_chat[chat_id] = "refinamiento"
+    consulta_refinada_por_chat[chat_id] = None
+    guardar_estado(chat_id, "refinamiento", None)
 
-    return {
-        "respuesta": "No entendí si querés proceder o no. Podés responder con 'sí' o explicar mejor.",
-        "requiere_confirmacion": True
-    }
+    return {"respuesta": respuesta_especializada}
 
