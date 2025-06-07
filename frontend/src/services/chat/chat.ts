@@ -18,6 +18,14 @@ interface ChatResponseConfirm {
   };
 }
 
+export interface ResponseRecomendations {
+  respuesta: {
+    titulo: string;
+    descripcion: string;
+  }[];
+}
+
+
 const sendMessage = async (body: chatInput): Promise<ChatResponse> => {
   const response = await fetch(`${NEXT_PUBLIC_API_AGENTE}/chat`, {
     method: 'POST',
@@ -52,4 +60,23 @@ const sendMessageConfirm = async (body: chatInput): Promise<ChatResponseConfirm>
   return data;
 }
 
-export { sendMessage, sendMessageConfirm }
+const getRecomendations = async (body: chatInput): Promise<ResponseRecomendations> => {
+  const response = await fetch(`${NEXT_PUBLIC_API_AGENTE}/recomendar`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP error! status: ${response.status}`);
+  }
+
+  const data: ResponseRecomendations = await response.json();
+  return data;
+}
+
+
+
+export { sendMessage, sendMessageConfirm, getRecomendations }
