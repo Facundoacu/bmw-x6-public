@@ -9,7 +9,7 @@ from agente.agentes.agente_especializado import crear_agente_especializado, gene
 from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
 from langchain.memory import ConversationBufferMemory
 
-from agente.agentes_service import procesar_mensaje, procesar_confirmacion
+from agente.agentes_service import procesar_mensaje, procesar_confirmacion, generar_recomendacion
 
 # Inicializar FastAPI
 app = FastAPI()
@@ -50,4 +50,9 @@ async def procesar_endpoint(request: ChatRequest):
 
     return {"respuesta": respuesta}
 
-
+@app.post("/recomendar")
+async def chat_recomendacion(request: ChatRequest):
+    chat_id = request.chat_id
+    respuesta = generar_recomendacion(chat_id)
+    
+    return {"respuesta": respuesta["respuesta"]}
