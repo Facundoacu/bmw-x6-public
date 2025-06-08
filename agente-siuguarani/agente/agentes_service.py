@@ -7,6 +7,9 @@ from agente.agentes.agente_encuesta import crear_agente_encuestas
 from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
 from agente.agentes.Memoria.Mongo import (
     inicializar_sesion, guardar_estado, agregar_mensaje)
+from agente.agentes.agente_metricas import crear_agente_bienvenida_metricas, generar_prompt_bienvenida
+from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
+
 
 # Mapa para mantener la memoria por cada chat_id
 agente_general_por_chat = {}
@@ -137,4 +140,33 @@ def procesar_confirmacion(chat_id: str, mensaje_confirmacion: str):
     return {
         "respuesta": "No entendí si querés proceder o no. Podés responder con 'sí' o explicar mejor.",
         "requiere_confirmacion": True
+
     }
+    }
+
+def generar_recomendacion(chat_id: str):
+    agente_bienvenida = crear_agente_bienvenida_metricas()
+    prompt = generar_prompt_bienvenida()
+
+    respuesta_inicial = agente_bienvenida.run(prompt)
+
+    recomendaciones = extraer_metricas_de_texto(respuesta_inicial)
+
+    return {
+        "respuesta": recomendaciones,
+    }
+
+def extraer_metricas_de_texto(texto: str):
+    """
+    Extrae las métricas desde un texto con formato numerado como:
+    1. Nombre: Descripción.
+    2. ...
+    Devuelve una lista de diccionarios con 'titulo' y 'descripcion'
+    """
+    patron = r"\d+\.\s*(.*?):\s*(.*?)(?=\n\d+\.|\Z)"
+    coincidencias = re.findall(patron, texto, re.DOTALL)
+
+    return [
+        {"titulo": titulo.strip(), "descripcion": descripcion.strip()}
+        for titulo, descripcion in coincidencias
+    ]
