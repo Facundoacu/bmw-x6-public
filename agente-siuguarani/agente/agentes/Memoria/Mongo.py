@@ -9,8 +9,6 @@ from langchain.schema import BaseMessage
 client = MongoClient("mongodb://localhost:27017/")
 db = client.chatguarani
 coleccion = db.conversaciones 
-for conversacion in db.conversaciones.find():
-    print(conversacion)
 def inicializar_sesion(chat_id: str):
     existente = coleccion.find_one({"chat_id": chat_id})
 

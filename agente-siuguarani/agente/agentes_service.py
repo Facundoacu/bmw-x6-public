@@ -14,7 +14,7 @@ agente_general_por_chat = {}
 # Variables de estado por chat_id
 estado_por_chat = {}
 consulta_refinada_por_chat = {}
-
+agente_especializado_por_chat = {}
 # Modelo para los requests
 class ChatRequest(BaseModel):
     chat_id: str
@@ -45,22 +45,31 @@ def procesar_mensaje(chat_id: str, mensaje_usuario: str):
                 if refinada:
                     consulta_refinada_por_chat[chat_id] = refinada
                     guardar_estado(chat_id, "refinamiento", refinada)
+
+                    #  Acá clasificás la consulta refinada
+                    prompt_deteccion = f"""
+                    Dado el siguiente texto, indicá a qué dominio pertenece. 
+                    Texto: '{refinada}'
+                    Respuestas posibles: <dominio:encuesta>, <dominio:historia-academica>, <dominio:otro>.
+                    Solo respondé con una de esas etiquetas, sin explicaciones.
+                    """
+                    clasificacion = agente_general.invoke({"input": prompt_deteccion}).get("output", "")
+                    if "<dominio:encuesta>" in clasificacion:
+                        agente_especializado_por_chat[chat_id] = "encuesta"
+                        print(f"Agente especializado para {chat_id} es encuesta.")
+                    else:
+                        agente_especializado_por_chat[chat_id] = "default"
+
                     return {
                         "respuesta": f"Confirmá si esta es tu consulta: '{refinada}'",
                         "requiere_confirmacion": True
-                    }
-                else:
-                    return {"respuesta": "La consulta refinada está vacía.", "requiere_confirmacion": False}
-            except IndexError:
-                return {"respuesta": "Error al procesar la consulta refinada.", "requiere_confirmacion": False}
-
+                        }
+            except Exception as e:
+                # Manejo simple del error, podrías personalizar el mensaje si lo deseas
+                return {"respuesta": "Ocurrió un error al procesar la consulta refinada.", "requiere_confirmacion": False}
         guardar_estado(chat_id, "refinamiento")
         return {"respuesta": respuesta, "requiere_confirmacion": False}
-
-def es_consulta_de_encuesta(consulta: str) -> bool:
-    palabras_clave = ["encuesta", "opinión", "satisfacción", "formularios", "valoración"]
-    return any(palabra in consulta.lower() for palabra in palabras_clave)
-
+    
 def procesar_confirmacion(chat_id: str, mensaje_confirmacion: str):
     if chat_id not in agente_general_por_chat:
         memoria, estado, consulta_refinada = inicializar_sesion(chat_id)
@@ -92,26 +101,40 @@ def procesar_confirmacion(chat_id: str, mensaje_confirmacion: str):
         estado_por_chat[chat_id] = "procesamiento"
         guardar_estado(chat_id, "procesamiento", consulta_refinada)
 
-    # Selección automática del agente
-    if es_consulta_de_encuesta(consulta_refinada):
-        agente_especializado = crear_agente_encuestas()
-    else:
-        agente_especializado = crear_agente_especializado
+        # agente guardado 
+        tipo_agente = agente_especializado_por_chat.get(chat_id, "encuesta")
+        if tipo_agente == "encuesta":
+            agente_especializado = crear_agente_encuestas()
+        else:
+            agente_especializado = crear_agente_especializado()
 
-    prompt_especialista = generar_prompt(consulta_refinada)
-    respuesta_final_dict = agente_especializado.invoke({"input": prompt_especialista})
-    respuesta_especializada = respuesta_final_dict.get("output", "No se pudo obtener respuesta.")
+        prompt_especialista = generar_prompt(consulta_refinada)
+        respuesta_final_dict = agente_especializado.invoke({"input": prompt_especialista})
+        respuesta_especializada = respuesta_final_dict.get("output", "No se pudo obtener respuesta.")
 
-    agregar_mensaje(chat_id, "agente", respuesta_especializada)
+        agregar_mensaje(chat_id, "agente", respuesta_especializada)
 
-    # Repregunta para continuar
-    prompt_repregunta = f"""La respuesta del Agente fue: {respuesta_especializada} ... [instrucciones de seguimiento]"""
-    repregunta = agente_general.invoke({"input": prompt_repregunta}).get("output", "")
-    agregar_mensaje(chat_id, "agente", repregunta)
+        # Repregunta
+        prompt_repregunta = f"""La respuesta del Agente fue: {respuesta_especializada} ... [instrucciones de seguimiento]"""
+        repregunta = agente_general.invoke({"input": prompt_repregunta}).get("output", "")
+        agregar_mensaje(chat_id, "agente", repregunta)
 
-    estado_por_chat[chat_id] = "refinamiento"
-    consulta_refinada_por_chat[chat_id] = None
-    guardar_estado(chat_id, "refinamiento", None)
+        estado_por_chat[chat_id] = "refinamiento"
+        consulta_refinada_por_chat[chat_id] = None
+        guardar_estado(chat_id, "refinamiento", None)
 
-    return {"respuesta": respuesta_especializada}
+        return {"respuesta": respuesta_especializada}
 
+    elif "<confirmacion-negativa>" in interpretacion:
+        estado_por_chat[chat_id] = "refinamiento"
+        consulta_refinada_por_chat[chat_id] = None
+        guardar_estado(chat_id, "refinamiento", None)
+        return {
+            "respuesta": f"No se confirmó la consulta. {interpretacion}",
+            "requiere_confirmacion": False
+        }
+
+    return {
+        "respuesta": "No entendí si querés proceder o no. Podés responder con 'sí' o explicar mejor.",
+        "requiere_confirmacion": True
+    }

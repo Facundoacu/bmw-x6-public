@@ -8,7 +8,7 @@ from ..tools.api_tool import APIGuaraniTool
 from ..tools.documentacion_tool import DocumentacionTool
 from langchain_experimental.tools import PythonREPLTool
 from ..contexto.schema import SCHEMA
-
+from ..tools.mock_encuesta import MockEncuestaTool
 
 # Configuración del modelo LLM
 llm = ChatGoogleGenerativeAI(
@@ -32,7 +32,8 @@ DOCUMENTRATION_TOOL_DESC = f"""
        
         Usa esta herramienta SOLO cuando necesites saber qué endpoints existen en la API Guarani:
         {escaped_schema_str}
-        
+        NOTA: Si te llega algo relacionado con encuestas, usa la herramienta MockEncuestaTool.
+        Esta herramienta te ayudará a entender qué endpoints están disponibles
         y qué parámetros acepta cada uno. Esta herramienta devuelve la documentación técnica 
         (OpenAPI/Swagger) en formato JSON, que describe todos los endpoints, métodos, parámetros 
         y entidades disponibles en la API. Lee y analiza esta documentación antes de intentar 
@@ -46,7 +47,8 @@ DOCUMENTRATION_TOOL_DESC = f"""
 
 def crear_agente_especializado():
     herramientas = [
-                    APIGuaraniTool(), 
+                    APIGuaraniTool(),
+                    MockEncuestaTool, 
                     DocumentacionTool(description=DOCUMENTRATION_TOOL_DESC), 
                     PythonREPLTool(description=PYTHON_TOOL_DESC)
                  ]
@@ -61,7 +63,8 @@ def generar_prompt(consulta_refinada):
     SIN dar información técnica de la API ni base de datos, ya que es para un usuario que no entiende de eso.
     Además, al usar herramientas, asegúrate de **NO incluir comillas alrededor de los diccionarios**, 
     ni tampoco uses bloques de código con ```json. Simplemente pasá el diccionario Python como tal.
-
+    MockEncuestaTool es una herramienta que devuelve encuestas hardcodeadas, cosas relacionadas con encuestas, utiliza esa herramienta,
+    y no la API Guarani.
     ⚠️ Muy importante:
     - No devuelvas bloques de código (nada de Python, JSON, etc.).
     - No uses `print()`, ni `import`, ni listas largas.
