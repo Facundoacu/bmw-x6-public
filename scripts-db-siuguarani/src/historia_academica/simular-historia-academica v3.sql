@@ -12,7 +12,7 @@ BEGIN
   DECLARE done INT DEFAULT FALSE;
 
   -- Cursor para recorrer estudiantes
-  DECLARE cur CURSOR FOR SELECT LU FROM estudiante ORDER BY LU LIMIT 100;
+  DECLARE cur CURSOR FOR SELECT LU FROM estudiante ORDER BY LU LIMIT 1000;
   DECLARE CONTINUE HANDLER FOR NOT FOUND SET done = TRUE;
 
   -- Tabla temporal para materias aprobadas y cursadas sin final
