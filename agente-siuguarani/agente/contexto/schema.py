@@ -113,7 +113,8 @@ SCHEMA = {
         "respeto": "INT",
         "asistencia": "INT",
         "puntualidad": "INT", 
-        "quejas": "INT"
+        "quejas": "INT",
+        "comentarios": "TEXT"
     },
     "relations": {
         "id_materia": "materia(id_materia)",
