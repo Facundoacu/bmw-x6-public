@@ -165,7 +165,7 @@ BEGIN
   CLOSE cur3;
 END;
 
-create  PROCEDURE `generar_encuesta`(
+CREATE PROCEDURE `generar_encuesta`(
     p_id_profesor INT,
     p_id_materia INT,
     p_aprobado BOOL
@@ -177,8 +177,13 @@ BEGIN
     DECLARE asistencia INT;
     DECLARE puntualidad INT;
     DECLARE quejas INT;
-
+    DECLARE texto VARCHAR(255);
     DECLARE encuesta_neutra INT DEFAULT 3;
+
+    -- Listas de textos (puedes expandirlas)
+    DECLARE textos_negativos TEXT DEFAULT 'No aprendí nada|El profesor fue muy poco claro|Me sentí frustrado|No me sentí acompañado|La materia fue un caos|No entendí los temas|Me sentí perdido|No hubo respeto|No se cumplían los horarios|Hubo muchas quejas|Me sentí desmotivado|No hubo asistencia|No se resolvieron dudas|El ambiente fue tenso|No hubo empatía|Me sentí ignorado|No hubo interés|No se respetó el tiempo|No hubo apoyo|Me sentí solo|La experiencia fue decepcionante';
+    DECLARE textos_positivos TEXT DEFAULT 'Aprendí mucho|El profesor fue excelente|Me sentí motivado|Hubo mucho acompañamiento|La materia fue clara|Entendí todos los temas|Me sentí contenido|Hubo mucho respeto|Se cumplían los horarios|Hubo pocas quejas|Me sentí inspirado|Hubo buena asistencia|Se resolvieron dudas|El ambiente fue ameno|Hubo empatía|Me sentí escuchado|Hubo interés|Se respetó el tiempo|Hubo apoyo|Me sentí parte|La experiencia fue enriquecedora';
+    DECLARE textos_neutros TEXT DEFAULT 'La materia fue normal|El profesor fue correcto|No tengo mucho para decir|Fue una experiencia regular|No hubo nada destacable|No me sentí ni bien ni mal|Hubo respeto suficiente|Los horarios fueron aceptables|Hubo algunas quejas|No me sentí especialmente motivado|La asistencia fue normal|Se resolvieron algunas dudas|El ambiente fue neutro|Hubo algo de empatía|Me sentí indiferente|Hubo interés moderado|El tiempo fue suficiente|Hubo algo de apoyo|Me sentí neutral|No hubo grandes problemas|Nada fuera de lo común';
 
     IF p_aprobado = 0 THEN
         -- Más probabilidad de valores bajos y quejas altas
@@ -196,13 +201,88 @@ BEGIN
         SET quejas = IF(RAND() < 0.9, 0, FLOOR(RAND() * 2));
     END IF;
 
-    INSERT INTO encuesta(
-        id_materia, id_profesor, valoracion_academica, respeto, asistencia, puntualidad, quejas
-    ) VALUES (
-        p_id_materia, p_id_profesor, valoracion_academica, respeto, asistencia, puntualidad, quejas
-    );
+    END IF;
 
-    
+    -- Determinar la tendencia de las valoraciones
+    IF valoracion_academica <= 2 AND respeto <= 2 AND asistencia <= 2 AND puntualidad <= 2 THEN
+        -- Negativo
+        SET texto = ELT(FLOOR(1 + RAND() * 20),
+            SUBSTRING_INDEX(textos_negativos, '|', 1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 2), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 3), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 4), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 5), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 6), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 7), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 8), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 9), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 10), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 11), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 12), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 13), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 14), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 15), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 16), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 17), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 18), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 19), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_negativos, '|', 20), '|', -1)
+        );
+    ELSEIF valoracion_academica >= 4 AND respeto >= 4 AND asistencia >= 4 AND puntualidad >= 4 THEN
+        -- Positivo
+        SET texto = ELT(FLOOR(1 + RAND() * 20),
+            SUBSTRING_INDEX(textos_positivos, '|', 1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 2), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 3), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 4), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 5), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 6), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 7), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 8), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 9), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 10), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 11), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 12), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 13), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 14), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 15), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 16), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 17), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 18), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 19), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_positivos, '|', 20), '|', -1)
+        );
+    ELSE
+        -- Neutro
+        SET texto = ELT(FLOOR(1 + RAND() * 20),
+            SUBSTRING_INDEX(textos_neutros, '|', 1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 2), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 3), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 4), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 5), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 6), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 7), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 8), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 9), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 10), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 11), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 12), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 13), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 14), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 15), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 16), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 17), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 18), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 19), '|', -1),
+            SUBSTRING_INDEX(SUBSTRING_INDEX(textos_neutros, '|', 20), '|', -1)
+        );
+    END IF;
+
+    INSERT INTO encuesta(
+        id_materia, id_profesor, valoracion_academica, respeto, asistencia, puntualidad, quejas, texto
+    ) VALUES (
+        p_id_materia, p_id_profesor, valoracion_academica, respeto, asistencia, puntualidad, quejas, texto
+    );
 END$$
 
 DELIMITER ;

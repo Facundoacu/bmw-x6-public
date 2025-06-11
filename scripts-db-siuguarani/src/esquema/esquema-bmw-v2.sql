@@ -134,6 +134,7 @@ CREATE TABLE encuesta (
     asistencia INT,
     puntualidad INT,
     quejas INT,
+    texto TEXT,
     PRIMARY KEY (id_encuesta),
     FOREIGN KEY (id_materia) REFERENCES materia(id_materia),
     FOREIGN KEY (id_profesor) REFERENCES profesor(id_profesor)
