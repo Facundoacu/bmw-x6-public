@@ -69,59 +69,83 @@ BEGIN
     );
 END;
 
-CREATE PROCEDURE evaluar_cursadas(
+CREATE  PROCEDURE evaluar_cursadas(
     IN p_est_lu INT
 )
 BEGIN
   DECLARE done2 BOOLEAN DEFAULT FALSE;
-  DECLARE mat_id INT;
-  DECLARE id_cursada_actual INT;
-  DECLARE id_profesor_materia INT;
+  DECLARE cursada_id INT;
+  DECLARE materia_id INT;
+  DECLARE profesor_id INT;
+
+  DECLARE nota_cursada INT;
+  DECLARE promociona BOOLEAN;
+  DECLARE aprobo BOOLEAN;
+  DECLARE examen_id INT;
+  DECLARE fail_prob FLOAT;
 
   DECLARE cur2 CURSOR FOR
-    SELECT id_cursada, id_materia, id_profesor_materia
-    FROM cursa
-    WHERE id_estudiante = p_est_lu AND fin IS NULL;
+    SELECT c.id_cursada, c.id_materia, m.id_profesor
+    FROM cursa c
+    JOIN materia m ON c.id_materia = m.id_materia
+    WHERE c.id_estudiante = p_est_lu AND c.fin IS NULL;
 
   DECLARE CONTINUE HANDLER FOR NOT FOUND SET done2 = TRUE;
 
-  SET done2 = FALSE;
   OPEN cur2;
+  SET done2 = FALSE;
 
-  materia_loop: LOOP
-    FETCH cur2 INTO id_cursada_actual, mat_id, id_profesor_materia;
+  cursada_loop: LOOP
+    FETCH cur2 INTO cursada_id, materia_id, profesor_id;
     IF done2 THEN
-      LEAVE materia_loop;
+      LEAVE cursada_loop;
     END IF;
 
-    SET @fail_prob = calcular_probabilidad_desaprobacion(mat_id, id_profesor_materia);
-    SET @aprobo = false;
-    IF RAND() < @fail_prob THEN
-      UPDATE cursa SET fin = @fechaFinCuatrimestre WHERE id_cursada = id_cursada_actual;
+    SET fail_prob = calcular_probabilidad_desaprobacion(materia_id, profesor_id);
+    SET aprobo = FALSE;
+  IF profesor_id IS NULL THEN
+    SELECT id_profesor INTO profesor_id
+    FROM materia
+    WHERE id_materia = materia_id
+    LIMIT 1;
+  END IF;
+
+    IF RAND() < fail_prob THEN
+      -- No aprueba
+      UPDATE cursa SET fin = @fechaFinCuatrimestre WHERE id_cursada = cursada_id;
       INSERT INTO examen (id_materia, id_profesor, fecha, turno_mesa, nota)
-      VALUES (mat_id, id_profesor_materia, @fechaFinCuatrimestre, 'Cursada', 2);
-      SET @id_examen = LAST_INSERT_ID();
+      VALUES (materia_id, profesor_id, @fechaFinCuatrimestre, 'Cursada', 2);
+      SET examen_id = LAST_INSERT_ID();
+
       INSERT INTO historia_academica (id_estudiante, id_materia, id_cursa, promocion, id_examen, nota_cursada)
-      VALUES (p_est_lu, mat_id, id_cursada_actual, 0, @id_examen, 2);
+      VALUES (p_est_lu, materia_id, cursada_id, 0, examen_id, 2);
     ELSE
-      SET @aprobo = true;
-      SET @nota_cursada = FLOOR(4 + RAND() * 4);
-      SET @promociona = IF(@nota_cursada >= 7 AND RAND() > 0.3, 1, 0);
+      -- Aprueba
+      SET aprobo = TRUE;
+      SET nota_cursada = FLOOR(4 + RAND() * 4);
+      SET promociona = IF(nota_cursada >= 7 AND RAND() > 0.3, 1, 0);
+
       INSERT INTO examen (id_materia, id_profesor, fecha, turno_mesa, nota)
-      VALUES (mat_id, id_profesor_materia, @fechaFinCuatrimestre, 'Cursada', @nota_cursada);
-      SET @id_examen = LAST_INSERT_ID();
+      VALUES (materia_id, profesor_id, @fechaFinCuatrimestre, 'Cursada', nota_cursada);
+      SET examen_id = LAST_INSERT_ID();
+
       INSERT INTO historia_academica (id_estudiante, id_materia, id_cursa, nota_cursada, promocion, id_examen)
-      VALUES (p_est_lu, mat_id, id_cursada_actual, @nota_cursada, @promociona, @id_examen);
-      UPDATE cursa SET fin = @fechaFinCuatrimestre WHERE id_cursada = id_cursada_actual;
-      IF @promociona = 1 THEN
-        INSERT IGNORE INTO materias_aprobadas (id_materia) VALUES (mat_id);
+      VALUES (p_est_lu, materia_id, cursada_id, nota_cursada, promociona, examen_id);
+
+      UPDATE cursa SET fin = @fechaFinCuatrimestre WHERE id_cursada = cursada_id;
+
+      IF promociona = 1 THEN
+        INSERT IGNORE INTO materias_aprobadas (id_materia) VALUES (materia_id);
       ELSE
         INSERT IGNORE INTO materias_con_cursada_aprobada (id_materia, id_cursa, nota_cursada, id_profesor)
-        VALUES (mat_id, id_cursada_actual, @nota_cursada, id_profesor_materia);
+        VALUES (materia_id, cursada_id, nota_cursada, profesor_id);
       END IF;
+
+      CALL generar_encuesta(profesor_id, materia_id, aprobo);
     END IF;
-    CALL generar_encuesta(id_profesor_materia, mat_id, @aprobo);
+
   END LOOP;
+
   CLOSE cur2;
 END;
 
@@ -135,7 +159,8 @@ BEGIN
   DECLARE mat_final_prof INT;
   DECLARE mat_final_nota_cursada INT;
 
-  DECLARE cur3 CURSOR FOR SELECT id_materia, id_cursa, id_profesor, nota_cursada FROM materias_con_cursada_aprobada;
+  DECLARE cur3 CURSOR FOR 
+  SELECT id_materia, id_cursa, id_profesor, nota_cursada FROM materias_con_cursada_aprobada;
   DECLARE CONTINUE HANDLER FOR NOT FOUND SET done3 = TRUE;
 
   OPEN cur3;
@@ -164,6 +189,7 @@ BEGIN
 
   CLOSE cur3;
 END;
+
 
 CREATE PROCEDURE `generar_encuesta`(
     p_id_profesor INT,
@@ -199,8 +225,6 @@ BEGIN
         SET asistencia = IF(RAND() < 0.7, encuesta_neutra, FLOOR(3 + RAND() * 3));
         SET puntualidad = IF(RAND() < 0.7, encuesta_neutra, FLOOR(3 + RAND() * 3));
         SET quejas = IF(RAND() < 0.9, 0, FLOOR(RAND() * 2));
-    END IF;
-
     END IF;
 
     -- Determinar la tendencia de las valoraciones
