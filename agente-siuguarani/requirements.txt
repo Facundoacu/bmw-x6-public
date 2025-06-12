@@ -1,5 +1,6 @@
 langchain
+langchain_experimental
 requests
 langchain-google-genai
 uvicorn
-fastapi
+fastapi[all]
