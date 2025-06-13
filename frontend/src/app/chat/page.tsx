@@ -6,7 +6,7 @@ import { sendMessage, sendMessageConfirm, getRecomendations, ResponseRecomendati
 
 export default function Chat() {
   const [message, setMessage] = useState('');
-  const [chatId,setChatId] = useState<string>('2')
+  const [chatId,setChatId] = useState<string>(new Date().getTime().toString()); // Genera un ID de chat único basado en la fecha actual
   const [messages, setMessages] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [requireConfirmation,setRequireConfirmation] = useState(false) 

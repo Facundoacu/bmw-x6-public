@@ -34,3 +34,4 @@ public class ControladorEncuesta {
         return servicioEncuesta.getEncuestasPorMateria(idMateria);
     }
 }
+
