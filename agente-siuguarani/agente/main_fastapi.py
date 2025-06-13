@@ -56,3 +56,8 @@ async def chat_recomendacion(request: ChatRequest):
     respuesta = generar_recomendacion(chat_id)
     
     return {"respuesta": respuesta["respuesta"]}
+
+@app.post("/preguntas_alumnos")
+async def chat_preguntas_alumnos(request: ChatRequest):
+    chat_id = request.chat_id
+    mensaje_usuario = request.mensaje

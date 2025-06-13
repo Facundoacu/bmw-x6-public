@@ -17,7 +17,11 @@ public class ControladorEncuesta {
 
     @Autowired
     private ServicioEncuesta servicioEncuesta;
-
+    @Operation(summary = "Listar encuestas")
+    @GetMapping
+    public List<EncuestaDTO> getEncuesta(){
+    	return servicioEncuesta.getEncuestas();
+    }
     @Operation(summary = "Listar encuestas de un profesor (todas las materias)")
     @GetMapping("/profesor/{idProfesor}")
     public List<EncuestaDTO> getEncuestasPorProfesor(@PathVariable Integer idProfesor) {

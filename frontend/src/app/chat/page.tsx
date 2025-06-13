@@ -60,7 +60,7 @@ export default function Chat() {
         chat_id: chatId,
         mensaje: userMessage,
       });
-
+      console.log('Respuesta del backend:', response);
 
       setRequireConfirmation(response.respuesta.requiere_confirmacion)
       setMessages((prev) => [...prev, `🤖 ${response.respuesta.respuesta}`]);

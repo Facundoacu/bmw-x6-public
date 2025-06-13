@@ -38,6 +38,17 @@ public class Encuesta {
     
     @Column(name = "quejas")
     private Integer quejas;
+    @Column(name= "texto")
+    private String texto;
+    
+    
+	public String getTexto() {
+		return texto;
+	}
+
+	public void setTexto(String text) {
+		this.texto = text;
+	}
 
 	public Integer getIdEncuesta() {
 		return idEncuesta;

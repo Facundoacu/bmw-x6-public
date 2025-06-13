@@ -28,7 +28,12 @@ public class ServicioEncuesta {
                 .map(this::toDTO)
                 .collect(Collectors.toList());
     }
-
+    
+    public List<EncuestaDTO> getEncuestas(){
+    	 return repositorioEncuesta.findAll().stream()
+                 .map(this::toDTO)
+                 .collect(Collectors.toList());
+    }
     private EncuestaDTO toDTO(Encuesta e) {
         return new EncuestaDTO(
                 e.getIdEncuesta(),
@@ -40,7 +45,8 @@ public class ServicioEncuesta {
                 e.getRespeto(),
                 e.getAsistencia(),
                 e.getPuntualidad(),
-                e.getQuejas()
+                e.getQuejas(),
+                e.getTexto()
         );
     }
 }
