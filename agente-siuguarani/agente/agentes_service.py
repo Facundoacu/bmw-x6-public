@@ -3,6 +3,7 @@ from pydantic import BaseModel
 from langchain.memory import ConversationBufferMemory
 from agente.agentes.agente_general import crear_agente_general
 from agente.agentes.agente_especializado import crear_agente_especializado, generar_prompt
+from agente.agentes.agente_traductor import crear_agente_traductor, crear_prompt_traductor
 from agente.agentes.agente_encuesta import crear_agente_encuestas
 from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
 from agente.agentes.Memoria.Mongo import (
@@ -93,7 +94,7 @@ def procesar_confirmacion(chat_id: str, mensaje_confirmacion: str):
         f"Tu tarea es interpretar su respuesta y determinar si es una aceptación para proceder o un rechazo/modificación.\n"
         f"Consulta Refinada Propuesta: '{consulta_refinada}'\n"
         f"Respuesta del Usuario a la Confirmación: '{mensaje_confirmacion}'\n"
-        f"- Si la respuesta indica una aceptación clara (ej. 'sí', 'dale', 'procede'), responde con <confirmacion-positiva>.\n"
+        f"- Si detectas una expresión positiva (sin ser estrictos), responde con <confirmacion-positiva>.\n"
         f"- Si indica un rechazo o cambio, responde con <confirmacion-negativa> seguido de una breve explicación."
     )
 
@@ -118,7 +119,11 @@ def procesar_confirmacion(chat_id: str, mensaje_confirmacion: str):
         agregar_mensaje(chat_id, "agente", respuesta_especializada)
 
         # Repregunta
-        prompt_repregunta = f"""La respuesta del Agente fue: {respuesta_especializada} ... [instrucciones de seguimiento]"""
+        prompt_repregunta = f"""Resultados: {respuesta_especializada} ... 
+            Encargate de formular una repregunta al usuario para que pueda aclarar o refinar aún más la consulta.
+            Si el usuario te habla de los resultados, tenes que ser capaz de interpretarlos para responderle
+            Ademas, el usuario puede querer refinar los resultados
+        """
         repregunta = agente_general.invoke({"input": prompt_repregunta}).get("output", "")
         agregar_mensaje(chat_id, "agente", repregunta)
 
@@ -142,7 +147,7 @@ def procesar_confirmacion(chat_id: str, mensaje_confirmacion: str):
         "requiere_confirmacion": True
 
     }
-    }
+    
 
 def generar_recomendacion(chat_id: str):
     agente_bienvenida = crear_agente_bienvenida_metricas()
@@ -170,3 +175,28 @@ def extraer_metricas_de_texto(texto: str):
         {"titulo": titulo.strip(), "descripcion": descripcion.strip()}
         for titulo, descripcion in coincidencias
     ]
+
+def procesar_pregunta_directa(mensaje_usuario: str):
+    agente_traductor = crear_agente_traductor()
+
+    respuesta_traducida = agente_traductor.invoke({"input": crear_prompt_traductor(mensaje_usuario)}).get("output", "<error>:No se pudo traducir la consulta.")
+    
+
+    if "<error>:" in respuesta_traducida:
+        return {"respuesta": respuesta_traducida.split("<error>:", 1)[1].strip(), "error":True}
+    
+    elif "<traduccion>:" in respuesta_traducida:
+        traduccion = respuesta_traducida.split("<traduccion>:", 1)[1].strip()
+        if not traduccion:
+            return {"respuesta": "No se pudo traducir la consulta.", "error":True}
+        
+        # Aquí podrías llamar al agente especializado con la traducción
+        agente_especializado = crear_agente_especializado()
+        respuesta = agente_especializado.invoke({"input": traduccion}).get("output")
+
+        if not respuesta:
+            return {"respuesta": "No se obtuvo respuesta del agente especializado.","error":True}  
+
+        return {"respuesta": respuesta, "error":False}          
+    
+    

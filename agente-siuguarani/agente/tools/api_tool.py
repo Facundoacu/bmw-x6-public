@@ -33,6 +33,16 @@ class APIGuaraniTool(BaseTool):
         url = params.get("url")
         query_params = params.get("query_params", {})
         url_completa = f"{API_URL}/{url.lstrip('/')}" if url else None
+
+        if "estudiante/historia-academica" in url_completa:
+            print("[DEBUG] Error: No se debe consultar el endpoint historia-academica directamente.")
+            return {
+                "error": "No se debe consultar el endpoint historia-academica directamente. "
+                "Este endpoint devuelve muchos datos, solo podes consutlarlo con la herramienta de python para"
+                "procesar los datos por codigo."
+            }
+
+
         if not url_completa:
             print("[DEBUG] Error: No se pudo construir la URL completa del endpoint.")
             return {"error": "No se pudo construir la URL completa del endpoint."}
