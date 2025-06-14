@@ -6,7 +6,7 @@ import { sendMessage, sendMessageConfirm, getRecomendations, ResponseRecomendati
 
 export default function Chat() {
   const [message, setMessage] = useState('');
-  const [chatId,setChatId] = useState<string>('2')
+  const [chatId,setChatId] = useState<string>('1')
   const [messages, setMessages] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
   const [requireConfirmation,setRequireConfirmation] = useState(false) 
@@ -43,7 +43,7 @@ export default function Chat() {
     } finally {
       setRequireConfirmation(false)
       setLoading(false);
-      setChatId((Number(chatId) + 1).toFixed())
+     // setChatId((Number(chatId) + 1).toFixed())
     }
   };
 
