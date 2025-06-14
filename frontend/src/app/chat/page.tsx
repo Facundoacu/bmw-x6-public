@@ -43,7 +43,7 @@ export default function Chat() {
     } finally {
       setRequireConfirmation(false)
       setLoading(false);
-      setChatId((Number(chatId) + 1).toFixed())
+     // setChatId((Number(chatId) + 1).toFixed())
     }
   };
 
