@@ -73,8 +73,7 @@ def generar_prompt(consulta_refinada):
     SIN dar información técnica de la API ni base de datos, ya que es para un usuario que no entiende de eso.
     Además, al usar herramientas, asegúrate de **NO incluir comillas alrededor de los diccionarios**, 
     ni tampoco uses bloques de código con ```json. Simplemente pasá el diccionario Python como tal.
-    MockEncuestaTool es una herramienta que devuelve encuestas hardcodeadas, cosas relacionadas con encuestas, utiliza esa herramienta,
-    y no la API Guarani.
+    Si necesitás datos, usá herramientas. No respondas directo sin usar herramientas si no tenés la información.
     ⚠️ Muy importante:
     - No devuelvas bloques de código (nada de Python, JSON, etc.).
     - No uses `print()`, ni `import`, ni listas largas.

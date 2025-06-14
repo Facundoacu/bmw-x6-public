@@ -10,4 +10,5 @@ import java.util.List;
 public interface RepositorioEncuesta extends JpaRepository<Encuesta, Integer> {
     List<Encuesta> findByProfesor_IdProfesor(Integer idProfesor);
     List<Encuesta> findByMateria_IdMateria(Integer idMateria);
+    List<Encuesta> findAll();
 }

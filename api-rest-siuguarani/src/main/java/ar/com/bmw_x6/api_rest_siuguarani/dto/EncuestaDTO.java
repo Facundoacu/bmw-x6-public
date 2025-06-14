@@ -16,10 +16,11 @@ public class EncuestaDTO {
     private Integer asistencia;
     private Integer puntualidad;
     private Integer quejas;
+    private String texto;
     
 	public EncuestaDTO(Integer idEncuesta, Integer idProfesor, String nombreProfesor, Integer idMateria,
 			String nombreMateria, Integer valoracionAcademica, Integer respeto, Integer asistencia, Integer puntualidad,
-			Integer quejas) {
+			Integer quejas,String texto) {
 		super();
 		this.idEncuesta = idEncuesta;
 		this.idProfesor = idProfesor;
@@ -31,6 +32,7 @@ public class EncuestaDTO {
 		this.asistencia = asistencia;
 		this.puntualidad = puntualidad;
 		this.quejas = quejas;
+		this.texto=texto;
 	}
 	public void setIdEncuesta(Integer idEncuesta) {
 		this.idEncuesta = idEncuesta;

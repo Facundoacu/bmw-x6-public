@@ -10,6 +10,8 @@ from agente.agentes.Memoria.Mongo import (
     inicializar_sesion, guardar_estado, agregar_mensaje)
 from agente.agentes.agente_metricas import crear_agente_bienvenida_metricas, generar_prompt_bienvenida
 from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
+import re
+from langchain.schema import OutputParserException
 
 
 # Mapa para mantener la memoria por cada chat_id
@@ -176,6 +178,29 @@ def extraer_metricas_de_texto(texto: str):
         for titulo, descripcion in coincidencias
     ]
 
+def chat_preguntas_alumnos(chat_id: str, mensaje_usuario: str):
+    if chat_id not in agente_especializado_por_chat:
+        agente_especializado_por_chat[chat_id] = crear_agente_especializado()
+    
+    agente_especializado = agente_especializado_por_chat[chat_id]
+    consulta_refinada = consulta_refinada_por_chat.get(chat_id)
+    if not consulta_refinada:
+        return {"respuesta": "No hay una consulta refinada pendiente de procesar."}
+    try:
+        respuesta_dict = agente_especializado.invoke(
+            {"input": generar_prompt(consulta_refinada)},
+            config={"handle_parsing_errors": True}  # Esto permite reintentar si falla el parser
+        )
+        respuesta = respuesta_dict.get("output", "Hubo un problema al obtener una respuesta.")
+    
+    except OutputParserException as e:
+        respuesta = f"Lo siento, no se pudo interpretar correctamente la respuesta del modelo: {str(e)}"
+    
+    except Exception as e:
+        respuesta = f"Ocurrió un error inesperado: {str(e)}"
+
+    return {"respuesta": respuesta}
+
 def procesar_pregunta_directa(mensaje_usuario: str):
     agente_traductor = crear_agente_traductor()
 
@@ -198,5 +223,4 @@ def procesar_pregunta_directa(mensaje_usuario: str):
             return {"respuesta": "No se obtuvo respuesta del agente especializado.","error":True}  
 
         return {"respuesta": respuesta, "error":False}          
-    
     
