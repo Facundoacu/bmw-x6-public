@@ -9,7 +9,7 @@ from agente.agentes.agente_especializado import crear_agente_especializado, gene
 from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
 from langchain.memory import ConversationBufferMemory
 from agente.db.db_incidencia import get_db
-from agente.agentes_service import procesar_mensaje, procesar_confirmacion, generar_recomendacion
+from agente.agentes_service import procesar_mensaje, procesar_confirmacion, generar_recomendacion, procesar_pregunta_directa
 from agente.routers.incidencia_router import incidencia_router
 
 # Inicializar FastAPI
@@ -36,6 +36,9 @@ class ChatRequest(BaseModel):
     chat_id: str
     mensaje: str
 
+class ConsultaDirectaRequest(BaseModel):
+    mensaje: str
+
 @app.post("/chat")
 async def chat_endpoint(request: ChatRequest):
     chat_id = request.chat_id
@@ -59,3 +62,9 @@ async def chat_recomendacion(request: ChatRequest):
     respuesta = generar_recomendacion(chat_id)
     
     return {"respuesta": respuesta["respuesta"]}
+
+@app.post("/pregunta_directa")
+async def chat_preguntas_alumnos(request: ConsultaDirectaRequest):
+    mensaje_usuario = request.mensaje
+    respuesta = procesar_pregunta_directa(mensaje_usuario)
+    return {"respuesta": respuesta}
