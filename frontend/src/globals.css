@@ -24,3 +24,24 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Personalizar los puntos (dots) del carrusel */
+.slick-dots li button:before {
+  font-size: 12px;
+  color: white; /* Para fondo oscuro */
+}
+
+.incidencias-blancas .slick-dots li button:before {
+  color: black; /* Para fondo claro */
+}
+
+/* Flechas */
+.slick-prev:before,
+.slick-next:before {
+  color: white;
+}
+
+.incidencias-blancas .slick-prev:before,
+.incidencias-blancas .slick-next:before {
+  color: black;
+}

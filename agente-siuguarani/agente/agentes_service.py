@@ -9,6 +9,7 @@ from agente.agentes.Memoria.Mongo import (
     inicializar_sesion, guardar_estado, agregar_mensaje)
 from agente.agentes.agente_metricas import crear_agente_bienvenida_metricas, generar_prompt_bienvenida
 from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
+import re
 
 
 # Mapa para mantener la memoria por cada chat_id
@@ -141,7 +142,6 @@ def procesar_confirmacion(chat_id: str, mensaje_confirmacion: str):
         "respuesta": "No entendí si querés proceder o no. Podés responder con 'sí' o explicar mejor.",
         "requiere_confirmacion": True
 
-    }
     }
 
 def generar_recomendacion(chat_id: str):
