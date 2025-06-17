@@ -6,8 +6,7 @@ from agente.agentes.agente_especializado import crear_agente_especializado, gene
 from agente.agentes.agente_traductor import crear_agente_traductor, crear_prompt_traductor
 from agente.agentes.agente_encuesta import crear_agente_encuestas
 from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
-from agente.agentes.Memoria.Mongo import (
-    inicializar_sesion, guardar_estado, agregar_mensaje)
+from agente.agentes.Memoria.Mongo import (inicializar_sesion, guardar_estado, agregar_mensaje)
 from agente.agentes.agente_metricas import crear_agente_bienvenida_metricas, generar_prompt_bienvenida
 from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
 import re
@@ -149,7 +148,6 @@ def procesar_confirmacion(chat_id: str, mensaje_confirmacion: str):
         "requiere_confirmacion": True
 
     }
-    
 
 def generar_recomendacion(chat_id: str):
     agente_bienvenida = crear_agente_bienvenida_metricas()
