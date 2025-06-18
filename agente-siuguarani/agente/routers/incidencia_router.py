@@ -1,23 +1,23 @@
 from fastapi import APIRouter, Query
 from typing import Optional
 from agente.db.db_incidencia import get_db
+from pydantic import BaseModel
 
 incidencia_router = APIRouter()
 
+class Incidencia(BaseModel):
+    id: str
+    nombre: str
+    target: str
+    comentario: str
+    estado: str
+
 @incidencia_router.post("/incidencias")
-async def post_incidencia():
+async def post_incidencia(incidencia: Incidencia):
     db = get_db()
     incidencias = db["incidencias"]
 
-    nueva_incidencia =      {
-        "id": "3",
-        "nombre": "Dificultad excesiva en los exámenes",
-        "target": "Análisis Matemático II",
-        "comentario": "El contenido evaluado supera lo dado en clase",
-        "estado": "Inactiva"
-    }
-
-
+    nueva_incidencia = incidencia.dict()  # Convierte el objeto Pydantic en un diccionario
 
     resultado = incidencias.insert_one(nueva_incidencia)
     incidencia_insertada = incidencias.find_one({"_id": resultado.inserted_id})

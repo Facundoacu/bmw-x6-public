@@ -2,6 +2,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from langchain.memory import ConversationBufferMemory
 from agente.agentes.agente_general import crear_agente_general
+from agente.agentes.agente_incidencia import crear_agente_incidencia
 from agente.agentes.agente_especializado import crear_agente_especializado, generar_prompt
 from agente.agentes.agente_traductor import crear_agente_traductor, crear_prompt_traductor
 from agente.agentes.agente_encuesta import crear_agente_encuestas
@@ -222,3 +223,9 @@ def procesar_pregunta_directa(mensaje_usuario: str):
 
         return {"respuesta": respuesta, "error":False}          
     
+def crear_incidencia(mensaje_usuario: str):
+    print(mensaje_usuario)
+
+    return {
+        "respuesta": "Entra aca",
+    }
