@@ -34,8 +34,8 @@ escaped_schema_str = schema_str.replace("{", "{{").replace("}", "}}")
 DOCUMENTRATION_TOOL_DESC = f"""
        
         Usa esta herramienta SOLO cuando necesites saber qué endpoints existen en la API Guarani:
-        {escaped_schema_str}
-        NOTA: Si te llega algo relacionado con encuestas, usa la herramienta MockEncuestaTool.
+        
+        
         Esta herramienta te ayudará a entender qué endpoints están disponibles
         y qué parámetros acepta cada uno. Esta herramienta devuelve la documentación técnica 
         (OpenAPI/Swagger) en formato JSON, que describe todos los endpoints, métodos, parámetros 
@@ -69,11 +69,15 @@ def crear_agente_especializado():
 
 def generar_prompt(consulta_refinada):
     return f"""
-     Es IMPORTANTE que en la respuesta, además del resultado, expliques el razonamiento exacto que seguiste, 
+    SIEMPRE antes de realizar un llamado a la API, estate 100% seguro de como son sus parametros, utilizando la TOOL Consultar Documentación API Guarani
+    Es IMPORTANTE que en la respuesta, además del resultado, expliques el razonamiento exacto que seguiste, 
     SIN dar información técnica de la API ni base de datos, ya que es para un usuario que no entiende de eso.
     Además, al usar herramientas, asegúrate de **NO incluir comillas alrededor de los diccionarios**, 
     ni tampoco uses bloques de código con ```json. Simplemente pasá el diccionario Python como tal.
     Si necesitás datos, usá herramientas. No respondas directo sin usar herramientas si no tenés la información.
+
+    
+
     ⚠️ Muy importante:
     - No devuelvas bloques de código (nada de Python, JSON, etc.).
     - No uses `print()`, ni `import`, ni listas largas.
