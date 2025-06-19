@@ -84,6 +84,8 @@ def generar_prompt(consulta_refinada):
     - El resultado debe ser una oración clara y concreta para el usuario. Ejemplo: "El promedio general de notas del estudiante es 6.33".
     - Si querés, podés dar una pequeña conclusión en una segunda oración, pero breve, sin términos técnicos ni estructura de código.
     - Evitá repetir los datos, y no muestres el contenido completo del historial académico.
+    
+    Al final de la respuesta le tenes que preguntar al usuario si desea abrir una incidencia para profundizar mas en el tema.
    
     {consulta_refinada}
 

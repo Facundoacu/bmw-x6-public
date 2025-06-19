@@ -5,11 +5,13 @@ from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 
 from agente.agentes.agente_general import crear_agente_general
+from agente.agentes.agente_incidencia import crear_agente_incidencia
 from agente.agentes.agente_especializado import crear_agente_especializado, generar_prompt
 from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
 from langchain.memory import ConversationBufferMemory
-
-from agente.agentes_service import procesar_mensaje, procesar_confirmacion, generar_recomendacion, procesar_pregunta_directa
+from agente.db.db_incidencia import get_db
+from agente.agentes_service import procesar_mensaje, procesar_confirmacion, generar_recomendacion, procesar_pregunta_directa, crear_incidencia
+from agente.routers.incidencia_router import incidencia_router
 
 # Inicializar FastAPI
 app = FastAPI()
@@ -27,6 +29,8 @@ chat_memorias = {}
 agente_general_por_chat = {}
 estado_por_chat = {}
 consulta_refinada_por_chat = {}
+
+app.include_router(incidencia_router)
 
 # Modelo de entrada
 class ChatRequest(BaseModel):
@@ -65,3 +69,9 @@ async def chat_preguntas_alumnos(request: ConsultaDirectaRequest):
     mensaje_usuario = request.mensaje
     respuesta = procesar_pregunta_directa(mensaje_usuario)
     return {"respuesta": respuesta}
+
+@app.post("/crear_incidencia")
+async def crear_incidencia(request: ConsultaDirectaRequest):
+    mensaje_usuario = request.mensaje
+    respuesta = crear_incidencia(mensaje_usuario)
+    return {"respuesta": mensaje_usuario}

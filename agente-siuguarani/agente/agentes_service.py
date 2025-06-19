@@ -2,12 +2,12 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from langchain.memory import ConversationBufferMemory
 from agente.agentes.agente_general import crear_agente_general
+from agente.agentes.agente_incidencia import crear_agente_incidencia
 from agente.agentes.agente_especializado import crear_agente_especializado, generar_prompt
 from agente.agentes.agente_traductor import crear_agente_traductor, crear_prompt_traductor
 from agente.agentes.agente_encuesta import crear_agente_encuestas
 from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
-from agente.agentes.Memoria.Mongo import (
-    inicializar_sesion, guardar_estado, agregar_mensaje)
+from agente.agentes.Memoria.Mongo import (inicializar_sesion, guardar_estado, agregar_mensaje)
 from agente.agentes.agente_metricas import crear_agente_bienvenida_metricas, generar_prompt_bienvenida
 from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
 import re
@@ -149,7 +149,6 @@ def procesar_confirmacion(chat_id: str, mensaje_confirmacion: str):
         "requiere_confirmacion": True
 
     }
-    
 
 def generar_recomendacion(chat_id: str):
     agente_bienvenida = crear_agente_bienvenida_metricas()
@@ -224,3 +223,9 @@ def procesar_pregunta_directa(mensaje_usuario: str):
 
         return {"respuesta": respuesta, "error":False}          
     
+def crear_incidencia(mensaje_usuario: str):
+    print(mensaje_usuario)
+
+    return {
+        "respuesta": "Entra aca",
+    }
