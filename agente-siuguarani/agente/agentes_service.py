@@ -12,7 +12,7 @@ from agente.agentes.agente_metricas import crear_agente_bienvenida_metricas, gen
 from agente.contexto.agente_general_system_message import AGENTE_GENERAL_SYSTEM_MESSAGE
 import re
 from langchain.schema import OutputParserException
-
+from agente.agentes.Memoria.Mongo import obtener_consulta_refinada
 
 # Mapa para mantener la memoria por cada chat_id
 agente_general_por_chat = {}
@@ -223,36 +223,34 @@ def procesar_pregunta_directa(mensaje_usuario: str):
         return {"respuesta": respuesta, "error":False}          
     
 def procesar_creacion_incidencia(chat_id: str, mensaje_usuario: str):
-    consulta_refinada = consulta_refinada_por_chat.get(chat_id)
-    #consulta_refinada = 'Tasa de recursada por materia'
-    agente_incidencia = crear_agente_incidencia()
 
+    consulta_refinada = obtener_consulta_refinada(chat_id)
+    agente_incidencia = crear_agente_incidencia()
+    agente_general = crear_agente_general(ConversationBufferMemory(memory_key="chat_history", return_messages=True))
     if consulta_refinada:
         prompt_confirmacion = (
-            f"Instrucción Especial: El usuario ha respondido afirmativamente o negativamente para crear una incidencia. "
-            f"Tu tarea es interpretar su respuesta y determinar si es una aceptación para proceder a crear la incidencia o un rechazo.\n"
-            f"Chat Id: '{chat_id}'\n"
-            f"Consulta Refinada: '{consulta_refinada}'\n"
             f"Respuesta del Usuario a la Confirmación: '{mensaje_usuario}'\n"
-            f"- Si detectas una expresión positiva (sin ser estrictos), procede a crear la incidencia a partir de la consulta refinada usando la herramienta 'crear_incidencia'.\n"
-            f"- Si indica un rechazo, responde preguntando como podes ayudarlo a encontrar una incidencia y no uses la herramienta 'crear_incidencia'."
-            f"Si se crea o no la incidencia responde con un String (Sin formato JSON) con las claves 'respuesta'(String) y 'creoIncidencia' (boolean)"
-            f"Por ejemplo: respuesta: Incidencia creada correctamente, creoIncidencia: true"
-            f"Ejemplo de incidencia que no se pudo crear: respuesta: No se pudo crear la incidencia, creoIncidencia: false"
+            f"Interpreta si el mensaje del usuario es una aceptacion o un rechazo. "
+            f"Si es una aceptacion, responde con <confirmacion-positiva>.\n"
+            f"Si es un rechazo, responde con <confirmacion-negativa> seguido de una breve explicación.\n"
         )
-        
+        result = agente_general.invoke({"input": prompt_confirmacion})['output']
+
+        if("<confirmacion-negativa>" in result):
+            return {
+                "respuesta": "No se pudo crear la incidencia porque el usuario rechazó la consulta refinada.",
+                "creoIncidencia": False
+            }
+    elif not consulta_refinada:
+        return {
+            "respuesta": "No hay una consulta refinada pendiente de crear una incidencia.",
+            "creoIncidencia": False
+        }    
+
     respuesta_agente = agente_incidencia.invoke({"input": generar_prompt_incidencia(mensaje_usuario)})
     texto_respuesta = respuesta_agente['output']
-    match = re.search(r"respuesta:\s*(.*?),\s*creoIncidencia:\s*(true|false)", texto_respuesta, re.IGNORECASE)
-    if match:
-        respuesta = match.group(1).strip()
-        creo = match.group(2).lower() == 'true'
-        return {
-            "respuesta": respuesta,
-            "creoIncidencia": creo
-        }
-    else:
-        return {
-            "respuesta": "No se pudo interpretar la respuesta del agente.",
-            "creoIncidencia": False
-        }
+
+    return {
+        "respuesta": texto_respuesta,
+        "creoIncidencia": True
+    }
