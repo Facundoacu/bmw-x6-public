@@ -2,8 +2,19 @@ from fastapi import APIRouter, Query
 from typing import Optional
 from agente.db.db_incidencia import get_db
 from pydantic import BaseModel
+from bson import ObjectId
 
 incidencia_router = APIRouter()
+
+class Grafico(BaseModel):
+    tipo: str
+    datos: list[float]
+    labels: list[str]
+    name: str
+
+class Log(BaseModel):
+    fecha: str  # ISO 8601 string o datetime
+    texto: str
 
 class Incidencia(BaseModel):
     id: str
@@ -11,6 +22,8 @@ class Incidencia(BaseModel):
     target: str
     comentario: str
     estado: str
+    graficos: Optional[list[Grafico]] = None
+    logs: Optional[list[Log]] = None
 
 @incidencia_router.post("/incidencia/crear-incidencia")
 async def post_incidencia(incidencia: Incidencia):
@@ -44,3 +57,32 @@ async def get_incidencia(active: Optional[bool] = Query(None)):
         incidencias.append(incidencia)
 
     return incidencias
+
+def agregar_grafico_a_incidencia(incidencia_id: str, grafico: Grafico):
+    db = get_db()
+    incidencias = db["incidencias"]
+    # Buscar la incidencia por id
+    incidencia = incidencias.find_one({"_id": ObjectId(incidencia_id)})
+    if not incidencia:
+        return {"error": "Incidencia no encontrada"}
+    # Agregar el gráfico a la lista de gráficos
+    graficos = incidencia.get("graficos", [])
+    graficos.append(grafico.model_dump())
+    incidencias.update_one({"_id": ObjectId(incidencia_id)}, {"$set": {"graficos": graficos}})
+    # Devolver la incidencia actualizada
+    incidencia_actualizada = incidencias.find_one({"_id": ObjectId(incidencia_id)})
+    incidencia_actualizada["_id"] = str(incidencia_actualizada["_id"])
+    return incidencia_actualizada
+
+def agregar_log_a_incidencia(incidencia_id: str, log: Log):
+    db = get_db()
+    incidencias = db["incidencias"]
+    incidencia = incidencias.find_one({"_id": ObjectId(incidencia_id)})
+    if not incidencia:
+        return {"error": "Incidencia no encontrada"}
+    logs = incidencia.get("logs", [])
+    logs.append(log.model_dump())
+    incidencias.update_one({"_id": ObjectId(incidencia_id)}, {"$set": {"logs": logs}})
+    incidencia_actualizada = incidencias.find_one({"_id": ObjectId(incidencia_id)})
+    incidencia_actualizada["_id"] = str(incidencia_actualizada["_id"])
+    return incidencia_actualizada

@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from langchain.memory import ConversationBufferMemory
 from agente.agentes.agente_general import crear_agente_general
-from agente.agentes.agente_incidencia import crear_agente_incidencia
+from agente.agentes.agente_incidencia import crear_agente_incidencia, generar_prompt_incidencia
 from agente.agentes.agente_especializado import crear_agente_especializado, generar_prompt
 from agente.agentes.agente_traductor import crear_agente_traductor, crear_prompt_traductor
 from agente.agentes.agente_encuesta import crear_agente_encuestas
@@ -73,7 +73,6 @@ def procesar_mensaje(chat_id: str, mensaje_usuario: str):
             except Exception as e:
                 # Manejo simple del error, podrías personalizar el mensaje si lo deseas
                 return {"respuesta": "Ocurrió un error al procesar la consulta refinada.", "requiere_confirmacion": False}
-        guardar_estado(chat_id, "refinamiento")
         return {"respuesta": respuesta, "requiere_confirmacion": False}
     
 def procesar_confirmacion(chat_id: str, mensaje_confirmacion: str):
@@ -131,14 +130,14 @@ def procesar_confirmacion(chat_id: str, mensaje_confirmacion: str):
 
         estado_por_chat[chat_id] = "refinamiento"
         consulta_refinada_por_chat[chat_id] = None
-        guardar_estado(chat_id, "refinamiento", None)
+        guardar_estado(chat_id, "refinamiento")
 
         return {"respuesta": respuesta_especializada}
 
     elif "<confirmacion-negativa>" in interpretacion:
         estado_por_chat[chat_id] = "refinamiento"
         consulta_refinada_por_chat[chat_id] = None
-        guardar_estado(chat_id, "refinamiento", None)
+        guardar_estado(chat_id, "refinamiento")
         return {
             "respuesta": f"No se confirmó la consulta. {interpretacion}",
             "requiere_confirmacion": False
@@ -224,8 +223,8 @@ def procesar_pregunta_directa(mensaje_usuario: str):
         return {"respuesta": respuesta, "error":False}          
     
 def procesar_creacion_incidencia(chat_id: str, mensaje_usuario: str):
-    #consulta_refinada = consulta_refinada_por_chat.get(chat_id)
-    consulta_refinada = 'Tasa de recursada por materia'
+    consulta_refinada = consulta_refinada_por_chat.get(chat_id)
+    #consulta_refinada = 'Tasa de recursada por materia'
     agente_incidencia = crear_agente_incidencia()
 
     if consulta_refinada:
@@ -242,22 +241,18 @@ def procesar_creacion_incidencia(chat_id: str, mensaje_usuario: str):
             f"Ejemplo de incidencia que no se pudo crear: respuesta: No se pudo crear la incidencia, creoIncidencia: false"
         )
         
-        respuesta_agente = agente_incidencia.invoke(prompt_confirmacion)
-        texto_respuesta = respuesta_agente['output']
-        match = re.search(r"respuesta:\s*(.*?),\s*creoIncidencia:\s*(true|false)", texto_respuesta, re.IGNORECASE)
-        if match:
-            respuesta = match.group(1).strip()
-            creo = match.group(2).lower() == 'true'
-            return {
-                "respuesta": respuesta,
-                "creoIncidencia": creo
-            }
-        else:
-            return {
-                "respuesta": "No se pudo interpretar la respuesta del agente.",
-                "creoIncidencia": False
-            }
+    respuesta_agente = agente_incidencia.invoke({"input": generar_prompt_incidencia(mensaje_usuario)})
+    texto_respuesta = respuesta_agente['output']
+    match = re.search(r"respuesta:\s*(.*?),\s*creoIncidencia:\s*(true|false)", texto_respuesta, re.IGNORECASE)
+    if match:
+        respuesta = match.group(1).strip()
+        creo = match.group(2).lower() == 'true'
+        return {
+            "respuesta": respuesta,
+            "creoIncidencia": creo
+        }
     else:
         return {
-            "respuesta": "No se encontró una consulta previa para este chat."
+            "respuesta": "No se pudo interpretar la respuesta del agente.",
+            "creoIncidencia": False
         }
