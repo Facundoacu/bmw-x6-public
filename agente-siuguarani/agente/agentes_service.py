@@ -237,14 +237,26 @@ def procesar_creacion_incidencia(chat_id: str, mensaje_usuario: str):
             f"Respuesta del Usuario a la Confirmación: '{mensaje_usuario}'\n"
             f"- Si detectas una expresión positiva (sin ser estrictos), procede a crear la incidencia a partir de la consulta refinada usando la herramienta 'crear_incidencia'.\n"
             f"- Si indica un rechazo, responde preguntando como podes ayudarlo a encontrar una incidencia y no uses la herramienta 'crear_incidencia'."
+            f"Si se crea o no la incidencia responde con un String (Sin formato JSON) con las claves 'respuesta'(String) y 'creoIncidencia' (boolean)"
+            f"Por ejemplo: respuesta: Incidencia creada correctamente, creoIncidencia: true"
+            f"Ejemplo de incidencia que no se pudo crear: respuesta: No se pudo crear la incidencia, creoIncidencia: false"
         )
         
         respuesta_agente = agente_incidencia.invoke(prompt_confirmacion)
-        respuesta_agente = respuesta_agente['output']
-        print(respuesta_agente)
-        return {
-            "respuesta": respuesta_agente
-        }
+        texto_respuesta = respuesta_agente['output']
+        match = re.search(r"respuesta:\s*(.*?),\s*creoIncidencia:\s*(true|false)", texto_respuesta, re.IGNORECASE)
+        if match:
+            respuesta = match.group(1).strip()
+            creo = match.group(2).lower() == 'true'
+            return {
+                "respuesta": respuesta,
+                "creoIncidencia": creo
+            }
+        else:
+            return {
+                "respuesta": "No se pudo interpretar la respuesta del agente.",
+                "creoIncidencia": False
+            }
     else:
         return {
             "respuesta": "No se encontró una consulta previa para este chat."
