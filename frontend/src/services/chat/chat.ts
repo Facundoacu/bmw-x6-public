@@ -77,6 +77,22 @@ const getRecomendations = async (body: chatInput): Promise<ResponseRecomendation
   return data;
 }
 
+const crearIncidencias = async (body: chatInput): Promise<any> => {
+  const response = await fetch(`${NEXT_PUBLIC_API_AGENTE}/crear_incidencia`, {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify(body),
+  });
+
+  if(!response.ok){
+    throw new Error(`HTTP error! status: ${response.status}`);
+  }
+
+  const data = response.json()
+  return data
+}
 
 
-export { sendMessage, sendMessageConfirm, getRecomendations }
+export { sendMessage, sendMessageConfirm, getRecomendations, crearIncidencias }
