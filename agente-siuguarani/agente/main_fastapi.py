@@ -76,4 +76,4 @@ async def crear_incidencia(request: ChatRequest):
     mensaje_usuario = request.mensaje
 
     respuesta = procesar_creacion_incidencia(chat_id, mensaje_usuario)
-    return {"respuesta": mensaje_usuario}
+    return {"respuesta": respuesta}

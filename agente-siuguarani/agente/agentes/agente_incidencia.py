@@ -70,13 +70,5 @@ def generar_prompt(consulta_usuario):
         Sos un agente inteligente encargado de crear incidencias a partir de la información brindada por el usuario.
         Tu objetivo es interpretar la consulta del usuario y, si es posible, usar la herramienta 'crear_incidencia' para 
         crear la incidencia correspondiente.
-
-        Recordá que una incidencia tiene los siguientes campos obligatorios:
-        - id (que sea el chat_id)
-        - nombre (breve título de la incidencia)
-        - target (componente afectado)
-        - comentario (detalle breve de la situación)
-        - estado (por ejemplo, 'Activa', 'Inactiva')
-
         Consulta del usuario: {consulta_usuario}
         """
