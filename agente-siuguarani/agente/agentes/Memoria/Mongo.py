@@ -40,13 +40,26 @@ def inicializar_sesion(chat_id: str):
         return memoria, "refinamiento", None
 
 def guardar_estado(chat_id: str, estado: str, consulta_refinada: str | None = None):
+    update = {
+        "estado": estado,
+        "fecha_actualizacion": datetime.utcnow()
+    }
+
+    if consulta_refinada is not None:
+        # Consultamos si ya hay una consulta_refinada guardada
+        doc = coleccion.find_one({"chat_id": chat_id}, {"consulta_refinada": 1})
+        if not doc or doc.get("consulta_refinada") is None:
+            update["consulta_refinada"] = consulta_refinada
+        else:
+            # Ya existe una refinada previa → NO la tocamos
+            print(f"[INFO] Ya existe consulta_refinada, no se sobreescribe para chat_id={chat_id}")
+    else:
+        # No se guarda consulta_refinada si es None (no la tocamos)
+        pass
+
     coleccion.update_one(
         {"chat_id": chat_id},
-        {"$set": {
-            "estado": estado,
-            "consulta_refinada": consulta_refinada,
-            "fecha_actualizacion": datetime.utcnow()
-        }},
+        {"$set": update},
         upsert=True
     )
 
@@ -65,3 +78,7 @@ def agregar_mensaje(chat_id: str, rol: str, mensaje: str):
 
 def limpiar_conversacion(chat_id: str):
     coleccion.delete_one({"chat_id": chat_id})
+
+def obtener_consulta_refinada(chat_id: str) -> str | None:
+    documento = coleccion.find_one({"chat_id": chat_id})
+    return documento.get("consulta_refinada") if documento else None
