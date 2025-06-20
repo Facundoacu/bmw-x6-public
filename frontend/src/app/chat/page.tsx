@@ -2,24 +2,50 @@
 
 import { Send } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { sendMessage, sendMessageConfirm, getRecomendations, ResponseRecomendations } from '@/services/chat/chat';
+import { sendMessage, sendMessageConfirm, getRecomendations, crearIncidencias } from '@/services/chat/chat';
 
 export default function Chat() {
   const [message, setMessage] = useState('');
-  const [chatId,setChatId] = useState<string>(new Date().getTime().toString()); // Genera un ID de chat único basado en la fecha actual
+  const [chatId,setChatId] = useState<string>(new Date().getTime().toString());
   const [messages, setMessages] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
-  const [requireConfirmation,setRequireConfirmation] = useState(false) 
+  const [chatStep, setChatStep] = useState<'normal' | 'confirm' | 'final'>('normal');
   const [loadingRec,setLoadingRec] = useState<boolean>(true);
   const [initialRecomendations, setInitialRecomendations] = useState<any[]>([])
 
   const handleSend = (mensaje: string | null) => {
-    if(requireConfirmation){
-      handleSendConfirm()
+    if (chatStep === 'confirm') {
+      handleSendConfirm();
+    } else if (chatStep === 'final') {
+      handleCrearIncidencia();
     } else {
-      handleSendNormal(mensaje)
+      handleSendNormal(mensaje);
     }
-  }
+  };
+
+  const handleCrearIncidencia = async () => {
+    if (message.trim() === '' || loading) return;
+
+    const userMessage = message;
+    setMessages((prev) => [...prev, `🧑‍💬 ${userMessage}`]);
+    setMessage('');
+    setLoading(true);
+
+    try {
+      const response = await crearIncidencias({
+        chat_id: chatId,
+        mensaje: userMessage,
+      });
+
+
+      setMessages((prev) => [...prev, `🤖 ${response.respuesta.respuesta}`]);
+    } catch (error) {
+      console.error('Error al enviar el mensaje:', error);
+      setMessages((prev) => [...prev, '❌ Error al obtener respuesta.']);
+    } finally {
+      setLoading(false);
+    }
+  };
 
   const handleSendConfirm = async () => {
     if (message.trim() === '' || loading) return;
@@ -41,9 +67,8 @@ export default function Chat() {
       console.error('Error al enviar el mensaje:', error);
       setMessages((prev) => [...prev, '❌ Error al obtener respuesta.']);
     } finally {
-      setRequireConfirmation(false)
+      setChatStep("final")
       setLoading(false);
-     // setChatId((Number(chatId) + 1).toFixed())
     }
   };
 
@@ -62,7 +87,9 @@ export default function Chat() {
       });
       console.log('Respuesta del backend:', response);
 
-      setRequireConfirmation(response.respuesta.requiere_confirmacion)
+      if (response.respuesta.requiere_confirmacion){
+        setChatStep('confirm')
+      }
       setMessages((prev) => [...prev, `🤖 ${response.respuesta.respuesta}`]);
     } catch (error) {
       console.error('Error al enviar el mensaje:', error);

@@ -121,7 +121,7 @@ export default function Grafico() {
       <h2 className="text-lg font-semibold text-gray-700">
         Inscriptos por año
       </h2>
-      <Line className='h-full' data={data} options={options} />
+      <Line className='h-full w-full' data={data} options={options} />
     </div>
   );
 }
