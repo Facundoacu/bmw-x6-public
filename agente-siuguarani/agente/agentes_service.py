@@ -2,7 +2,7 @@ from fastapi import FastAPI
 from pydantic import BaseModel
 from langchain.memory import ConversationBufferMemory
 from agente.agentes.agente_general import crear_agente_general
-from agente.agentes.agente_incidencia import crear_agente_incidencia
+from agente.agentes.agente_incidencia import crear_agente_incidencia, generar_prompt_incidencia
 from agente.agentes.agente_especializado import crear_agente_especializado, generar_prompt
 from agente.agentes.agente_traductor import crear_agente_traductor, crear_prompt_traductor
 from agente.agentes.agente_encuesta import crear_agente_encuestas
@@ -242,7 +242,7 @@ def procesar_creacion_incidencia(chat_id: str, mensaje_usuario: str):
             f"Ejemplo de incidencia que no se pudo crear: respuesta: No se pudo crear la incidencia, creoIncidencia: false"
         )
         
-        respuesta_agente = agente_incidencia.invoke(prompt_confirmacion)
+        respuesta_agente = agente_incidencia.invoke(generar_prompt_incidencia(mensaje_usuario))
         texto_respuesta = respuesta_agente['output']
         match = re.search(r"respuesta:\s*(.*?),\s*creoIncidencia:\s*(true|false)", texto_respuesta, re.IGNORECASE)
         if match:

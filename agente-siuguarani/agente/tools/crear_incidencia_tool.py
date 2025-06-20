@@ -8,6 +8,7 @@ def crear_incidencia(datos_incidencia: str):
         payload = json.loads(datos_incidencia)
 
         incidencia_guardada = guardar_incidencia_en_db(payload)
+        
         return f"Incidencia creada con éxito: {json.dumps(incidencia_guardada, ensure_ascii=False)}"
     except Exception as e:
         print("Error al guardar en MongoDB:", e)
