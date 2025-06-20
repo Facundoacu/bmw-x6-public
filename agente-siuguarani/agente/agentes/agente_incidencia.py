@@ -51,9 +51,9 @@ DOCUMENTRATION_TOOL_DESC = f"""
 
 def crear_agente_incidencia():
     herramientas = [
-        APIGuaraniTool(),
-        DocumentacionTool(description=DOCUMENTRATION_TOOL_DESC),
-        PythonREPLTool(description=PYTHON_TOOL_DESC),
+        #APIGuaraniTool(),
+        #DocumentacionTool(description=DOCUMENTRATION_TOOL_DESC),
+        #PythonREPLTool(description=PYTHON_TOOL_DESC),
         CrearIncidenciaTool(),
     ]
     return initialize_agent(
@@ -68,15 +68,7 @@ def crear_agente_incidencia():
 def generar_prompt(consulta_usuario):
     return f"""
         Sos un agente inteligente encargado de crear incidencias a partir de la información brindada por el usuario.
-        Tu objetivo es interpretar la consulta del usuario hacer un analisis profundo de los datos y, si es posible, usar la herramienta 'crear_incidencia' para 
+        Tu objetivo es interpretar la consulta del usuario y, si es posible, usar la herramienta 'crear_incidencia' para 
         crear la incidencia correspondiente.
-
-        Recordá que una incidencia tiene los siguientes campos obligatorios:
-        - id (cadena de texto, único)
-        - nombre (breve título de la incidencia)
-        - target (componente afectado)
-        - comentario (detalle de la situación)
-        - estado (por ejemplo, 'Activa', 'Pendiente', 'Resuelta')
-
         Consulta del usuario: {consulta_usuario}
         """

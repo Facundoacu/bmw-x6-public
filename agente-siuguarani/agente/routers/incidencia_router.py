@@ -12,12 +12,15 @@ class Incidencia(BaseModel):
     comentario: str
     estado: str
 
-@incidencia_router.post("/incidencias")
+@incidencia_router.post("/incidencia/crear-incidencia")
 async def post_incidencia(incidencia: Incidencia):
+    print("Entra por aca")
     db = get_db()
     incidencias = db["incidencias"]
 
     nueva_incidencia = incidencia.dict()  # Convierte el objeto Pydantic en un diccionario
+
+    print(nueva_incidencia)
 
     resultado = incidencias.insert_one(nueva_incidencia)
     incidencia_insertada = incidencias.find_one({"_id": resultado.inserted_id})
