@@ -223,9 +223,41 @@ def procesar_pregunta_directa(mensaje_usuario: str):
 
         return {"respuesta": respuesta, "error":False}          
     
-def crear_incidencia(mensaje_usuario: str):
-    print(mensaje_usuario)
+def procesar_creacion_incidencia(chat_id: str, mensaje_usuario: str):
+    #consulta_refinada = consulta_refinada_por_chat.get(chat_id)
+    consulta_refinada = 'Tasa de recursada por materia'
+    agente_incidencia = crear_agente_incidencia()
 
-    return {
-        "respuesta": "Entra aca",
-    }
+    if consulta_refinada:
+        prompt_confirmacion = (
+            f"Instrucción Especial: El usuario ha respondido afirmativamente o negativamente para crear una incidencia. "
+            f"Tu tarea es interpretar su respuesta y determinar si es una aceptación para proceder a crear la incidencia o un rechazo.\n"
+            f"Chat Id: '{chat_id}'\n"
+            f"Consulta Refinada: '{consulta_refinada}'\n"
+            f"Respuesta del Usuario a la Confirmación: '{mensaje_usuario}'\n"
+            f"- Si detectas una expresión positiva (sin ser estrictos), procede a crear la incidencia a partir de la consulta refinada usando la herramienta 'crear_incidencia'.\n"
+            f"- Si indica un rechazo, responde preguntando como podes ayudarlo a encontrar una incidencia y no uses la herramienta 'crear_incidencia'."
+            f"Si se crea o no la incidencia responde con un String (Sin formato JSON) con las claves 'respuesta'(String) y 'creoIncidencia' (boolean)"
+            f"Por ejemplo: respuesta: Incidencia creada correctamente, creoIncidencia: true"
+            f"Ejemplo de incidencia que no se pudo crear: respuesta: No se pudo crear la incidencia, creoIncidencia: false"
+        )
+        
+        respuesta_agente = agente_incidencia.invoke(prompt_confirmacion)
+        texto_respuesta = respuesta_agente['output']
+        match = re.search(r"respuesta:\s*(.*?),\s*creoIncidencia:\s*(true|false)", texto_respuesta, re.IGNORECASE)
+        if match:
+            respuesta = match.group(1).strip()
+            creo = match.group(2).lower() == 'true'
+            return {
+                "respuesta": respuesta,
+                "creoIncidencia": creo
+            }
+        else:
+            return {
+                "respuesta": "No se pudo interpretar la respuesta del agente.",
+                "creoIncidencia": False
+            }
+    else:
+        return {
+            "respuesta": "No se encontró una consulta previa para este chat."
+        }

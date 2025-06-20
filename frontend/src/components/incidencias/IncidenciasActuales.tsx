@@ -22,7 +22,7 @@ export default function IncidenciasActuales() {
   }, [])
 
   const sliderSettings = {
-    dots: true,
+    dots: false,
     infinite: true,
     speed: 500,
     slidesToShow: 1,
@@ -32,27 +32,29 @@ export default function IncidenciasActuales() {
   }
 
   return (
-<div className="flex gap-8" style={{ maxWidth: '1265px' }}>
-  <div className="w-1/2 bg-[#111] text-white p-8 rounded-xl">
-    <Slider {...sliderSettings}>
-      {activas.map((inc, index) => (
-        <div key={inc.id} className="px-4">
-          <IncidenciaComponent incidencia={inc} index={index} />
+    <React.Fragment>
+      <div className="flex gap-3 w-[99%] h-[180px]">
+        <div className="w-1/2 bg-[#444] text-white px-8 py-2 rounded-xl">
+          <Slider {...sliderSettings}>
+            {activas.map((inc, index) => (
+              <div key={inc.id}>
+                <IncidenciaComponent incidencia={inc} index={index} />
+              </div>
+            ))}
+          </Slider>
         </div>
-      ))}
-    </Slider>
-  </div>
 
-  <div className="w-1/2 bg-white text-black p-8 rounded-xl border border-gray-300 incidencias-blancas">
-    <Slider {...sliderSettings}>
-      {inactivas.map((inc, index) => (
-        <div key={inc.id} className="px-4">
-          <IncidenciaComponent incidencia={inc} index={index} />
+        <div className="w-1/2 bg-white text-black px-8 py-2 rounded-xl border border-gray-300 incidencias-blancas">
+          <Slider {...sliderSettings}>
+            {inactivas.map((inc, index) => (
+              <div key={inc.id}>
+                <IncidenciaComponent incidencia={inc} index={index} />
+              </div>
+            ))}
+          </Slider>
         </div>
-      ))}
-    </Slider>
-  </div>
-</div>
+      </div>
+    </React.Fragment>
 
   )
 }

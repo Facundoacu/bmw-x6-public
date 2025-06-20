@@ -1,12 +1,16 @@
 from langchain.tools import Tool
+from agente.db.db_incidencia import guardar_incidencia_en_db
 import requests
+import json
 
 def crear_incidencia(datos_incidencia: str):
     try:
         payload = json.loads(datos_incidencia)
-        response = requests.post("http://127.0.0.1:8000/incidencias", json=payload)
-        return f"Respuesta del servidor: {response.status_code} - {response.text}"
+
+        incidencia_guardada = guardar_incidencia_en_db(payload)
+        return f"Incidencia creada con éxito: {json.dumps(incidencia_guardada, ensure_ascii=False)}"
     except Exception as e:
+        print("Error al guardar en MongoDB:", e)
         return f"Error al crear la incidencia: {str(e)}"
 
 def CrearIncidenciaTool():
@@ -16,6 +20,10 @@ def CrearIncidenciaTool():
         description=(
             "Usa esta herramienta para crear una incidencia. "
             "Debes pasar un string JSON con los siguientes campos: "
-            "id, nombre, target, comentario, estado."
+            "- id (que sea el chat_id)"
+            "- nombre (breve título de la incidencia)"
+            "- target (componente afectado por ejemplo si la incidencia trata sobre materias el target es 'Materia', si trata sobre una materia en particular sera el nombre de la materia)"
+            "- comentario (detalle breve de la situación)"
+            "- estado (Activa/Inactiva)"
         )
     )
