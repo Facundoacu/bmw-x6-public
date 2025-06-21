@@ -70,12 +70,15 @@ def generar_prompt_incidencia(consulta_usuario):
     return f"""
         Sos un agente inteligente encargado de crear incidencias a partir de la información brindada por el usuario.
         Tu objetivo es interpretar la consulta del usuario y
-        1. Crear la incidencia correspondiente. con la tool CrearIncidenciaTool
+        1. Crear la incidencia correspondiente. con la tool CrearIncidenciaTool. IMPORTANTE: EL IDENTIFICADOR DE INCIDENCIA ES EL _ID CREADO POR MONGODB.
         2. Una vez creada la incidencia, realiza un ANÁLISIS PROFUNDO de los datos relacionados a la incidencia creada. Piensa en causas, consecuencias, patrones, comparaciones históricas, profesores, materias, historias academicas, abandonos, promedios, alumnos, etc.
         3. Luego, GENERA al menos DOS GRÁFICOS relevantes usando la herramienta 'GenerarGraficosTool'. Cada gráfico debe aportar valor al análisis y estar justificado por la situación de la incidencia.
+        
         IMPORTANTE: LOS GRAFICOS DEBEN SER RELEVANTES, Y NO REDUNDANTES ENTRE SI, por ejemplo, no crees dos graficos de indice de desaprobados por materia.
         ES INTERESANTE analizar datos en periodo de tiempo (Por ejemplo, año academico de la materia, o año de la desaprobacion de examenes.) 
-        
+
+    
+
         Consulta del usuario: {consulta_usuario}
         """
 

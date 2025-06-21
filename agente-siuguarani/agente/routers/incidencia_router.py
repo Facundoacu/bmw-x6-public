@@ -22,12 +22,30 @@ class Incidencia(BaseModel):
     target: str
     comentario: str
     estado: str
+    analisis: str
     graficos: Optional[list[Grafico]] = None
     logs: Optional[list[Log]] = None
 
+@incidencia_router.get("/incidencia/{incidencia_id}", response_model=Incidencia)
+async def get_incidencia_por_id(incidencia_id: str):
+    db = get_db()
+    incidencias = db["incidencias"]
+
+    try:
+        incidencia = incidencias.find_one({"_id": ObjectId(incidencia_id)})
+    except Exception:
+        raise HTTPException(status_code=400, detail="ID de incidencia inválido")
+
+    if not incidencia:
+        raise HTTPException(status_code=404, detail="Incidencia no encontrada")
+
+    incidencia["id"] = str(incidencia["_id"])
+    del incidencia["_id"]
+
+    return JSONResponse(content=incidencia)
+
 @incidencia_router.post("/incidencia/crear-incidencia")
 async def post_incidencia(incidencia: Incidencia):
-    print("Entra por aca")
     db = get_db()
     incidencias = db["incidencias"]
 
@@ -83,6 +101,17 @@ def agregar_log_a_incidencia(incidencia_id: str, log: Log):
     logs = incidencia.get("logs", [])
     logs.append(log.model_dump())
     incidencias.update_one({"_id": ObjectId(incidencia_id)}, {"$set": {"logs": logs}})
+    incidencia_actualizada = incidencias.find_one({"_id": ObjectId(incidencia_id)})
+    incidencia_actualizada["_id"] = str(incidencia_actualizada["_id"])
+    return incidencia_actualizada
+
+def actualizar_analisis_incidencia(incidencia_id: str, analisis: str):
+    db = get_db()
+    incidencias = db["incidencias"]
+    incidencia = incidencias.find_one({"_id": ObjectId(incidencia_id)})
+    if not incidencia:
+        return {"error": "Incidencia no encontrada"}
+    incidencias.update_one({"_id": ObjectId(incidencia_id)}, {"$set": {"analisis": analisis}})
     incidencia_actualizada = incidencias.find_one({"_id": ObjectId(incidencia_id)})
     incidencia_actualizada["_id"] = str(incidencia_actualizada["_id"])
     return incidencia_actualizada

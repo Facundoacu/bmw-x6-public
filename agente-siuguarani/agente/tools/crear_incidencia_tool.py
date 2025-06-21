@@ -8,7 +8,7 @@ def crear_incidencia(datos_incidencia: str):
         payload = json.loads(datos_incidencia)
 
         incidencia_guardada = guardar_incidencia_en_db(payload)
-        
+
         return f"Incidencia creada con éxito: {json.dumps(incidencia_guardada, ensure_ascii=False)}"
     except Exception as e:
         print("Error al guardar en MongoDB:", e)
@@ -25,6 +25,7 @@ def CrearIncidenciaTool():
             "- nombre (breve título de la incidencia)"
             "- target (componente afectado por ejemplo si la incidencia trata sobre materias el target es 'Materia', si trata sobre una materia en particular sera el nombre de la materia)"
             "- comentario (detalle breve de la situación)"
+            "- Analsis: un texto complejo que explique todo el analisis realizado, datos consultados, pasos a seguir, posibles soluciones. etc."
             "- estado (Activa/Inactiva)"
         )
     )
