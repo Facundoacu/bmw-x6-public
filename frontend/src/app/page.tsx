@@ -7,7 +7,7 @@ import ChatButton from '@/components/home/ChatButton';
 
 export default function Home() {
   return (
-    <main className="py-8 px-4 flex flex-col gap-8 w-[calc(100%-90px)] overflow-x-hidden">
+    <main className="py-8 px-4 flex flex-col gap-8 w-[calc(100vw-90px)] overflow-x-hidden">
       <IncidenciasActuales/>
       <div className="flex flex-col md:flex-row gap-4 ">
         {/* Gráfico de líneas a la izquierda */}

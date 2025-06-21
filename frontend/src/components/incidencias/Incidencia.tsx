@@ -11,7 +11,8 @@ type Props = {
 
 export default function IncidenciaComponent({ incidencia, index }: Props) {
   const esActiva = incidencia.estado === 'Activa'
-
+  console.log(incidencia)
+  console.log(esActiva)
   return (
     <div className={`p-2 w-full rounded-xl flex flex-col gap-4 border-gray-300`}>
       <div className='flex items-center'>
@@ -21,7 +22,7 @@ export default function IncidenciaComponent({ incidencia, index }: Props) {
       <div className='flex justify-between'>
         <div className='flex flex-col w-3/5'>
           <p className="text-2xl font-bold truncate">{incidencia.id} - {incidencia.target}</p>
-          <p className="text-sm text-gray-400">{incidencia.comentario}</p>
+          <p className="text-sm text-gray-400 line-clamp-2">{incidencia.comentario}</p>
         </div>
         <div className='flex flex-col justify-end'>
           <Link
