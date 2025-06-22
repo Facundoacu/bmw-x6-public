@@ -9,7 +9,7 @@ export default function Chat() {
   const [chatId,setChatId] = useState<string>(new Date().getTime().toString());
   const [messages, setMessages] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
-  const [chatStep, setChatStep] = useState<'normal' | 'confirm' | 'final'>('normal');
+  const [chatStep, setChatStep] = useState<'normal' | 'confirm' | 'final' | 'closed'>('normal');
   const [loadingRec,setLoadingRec] = useState<boolean>(true);
   const [initialRecomendations, setInitialRecomendations] = useState<any[]>([])
 
@@ -32,13 +32,21 @@ export default function Chat() {
     setLoading(true);
 
     try {
-      const response = await crearIncidencias({
+      const data = await crearIncidencias({
         chat_id: chatId,
         mensaje: userMessage,
       });
 
+      if(data.respuesta.creoIncidencia){
+        setMessages((prev) => [...prev, `🤖 Incidencia nro ${chatId} creada correctamente `]);
+        setChatStep('closed')
+        return;
+      } else  {
+        setMessages((prev) => [...prev, `🤖 No hemos creado la incidencia, en que te gustaria profundizar?`]);
+        setChatStep('normal')
+        return;
+      }
 
-      setMessages((prev) => [...prev, `🤖 ${response.respuesta.respuesta}`]);
     } catch (error) {
       console.error('Error al enviar el mensaje:', error);
       setMessages((prev) => [...prev, '❌ Error al obtener respuesta.']);
@@ -217,25 +225,34 @@ export default function Chat() {
 
 
         {/* Input + Botón */}
-        <div className="flex items-center border-t p-4 bg-white">
-          <div className="relative w-full">
-            <input
-              type="text"
-              className="w-full border border-gray-300 rounded-full px-4 py-2 pr-28 focus:outline-none focus:ring-2 focus:ring-black-200"
-              placeholder="Escribe tu mensaje..."
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              onKeyDown={(e) => e.key === 'Enter' && handleSend(null)}
-            />
-            <button
-              onClick={() => handleSend(null)}
-              disabled={loading}
-              className="absolute right-1 top-1 bottom-1 bg-black text-white px-4 rounded-full flex items-center gap-2 transition-all disabled:opacity-50"
-            >
-              {loading ? '...' : <Send className="w-4 h-4" />}
-            </button>
+        {chatStep === 'closed' ? (
+          <div className="flex items-center justify-center border-t p-6 bg-gray-50">
+            <div className="text-center">
+              <div className="text-gray-500 text-lg font-medium mb-2">Chat finalizado</div>
+              <div className="text-gray-400 text-sm">La incidencia ha sido creada exitosamente</div>
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="flex items-center border-t p-4 bg-white">
+            <div className="relative w-full">
+              <input
+                type="text"
+                className="w-full border border-gray-300 rounded-full px-4 py-2 pr-28 focus:outline-none focus:ring-2 focus:ring-black-200"
+                placeholder="Escribe tu mensaje..."
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleSend(null)}
+              />
+              <button
+                onClick={() => handleSend(null)}
+                disabled={loading}
+                className="absolute right-1 top-1 bottom-1 bg-black text-white px-4 rounded-full flex items-center gap-2 transition-all disabled:opacity-50"
+              >
+                {loading ? '...' : <Send className="w-4 h-4" />}
+              </button>
+            </div>
+          </div>
+        )}
 
       </div>
     </div>

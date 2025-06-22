@@ -1,8 +1,10 @@
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, Query, HTTPException
+from fastapi.responses import JSONResponse
 from typing import Optional
 from agente.db.db_incidencia import get_db
 from pydantic import BaseModel
 from bson import ObjectId
+from datetime import datetime
 
 incidencia_router = APIRouter()
 
@@ -26,9 +28,26 @@ class Incidencia(BaseModel):
     graficos: Optional[list[Grafico]] = None
     logs: Optional[list[Log]] = None
 
+@incidencia_router.get("/incidencia/{incidencia_id}", response_model=Incidencia)
+async def get_incidencia_por_id(incidencia_id: str):
+    db = get_db()
+    incidencias = db["incidencias"]
+
+    try:
+        incidencia = incidencias.find_one({"_id": ObjectId(incidencia_id)})
+    except Exception:
+        raise HTTPException(status_code=400, detail="ID de incidencia inválido")
+
+    if not incidencia:
+        raise HTTPException(status_code=404, detail="Incidencia no encontrada")
+
+    incidencia["id"] = str(incidencia["_id"])
+    del incidencia["_id"]
+
+    return JSONResponse(content=incidencia)
+
 @incidencia_router.post("/incidencia/crear-incidencia")
 async def post_incidencia(incidencia: Incidencia):
-    print("Entra por aca")
     db = get_db()
     incidencias = db["incidencias"]
 
@@ -88,6 +107,19 @@ def agregar_log_a_incidencia(incidencia_id: str, log: Log):
     incidencia_actualizada["_id"] = str(incidencia_actualizada["_id"])
     return incidencia_actualizada
 
+"""def agregar_log_por_chat_id(chat_id: str, texto: str):
+    db = get_db()
+    coleccion = db["incidencias"]
+    log_entry = {
+        "fecha": datetime.now().isoformat(),
+        "texto": texto
+    }
+    coleccion.update_one(
+        {"_id": ObjectId(chat_id)},
+        {"$push": {"logs": log_entry}}
+    )
+    return {"message": "Log agregado a todas las incidencias encontradas"}
+"""
 def actualizar_analisis_incidencia(incidencia_id: str, analisis: str):
     db = get_db()
     incidencias = db["incidencias"]
