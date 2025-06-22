@@ -13,7 +13,9 @@ class GenerarGraficosTool(BaseTool):
         "Debe recibir por parámetro un dict con 'prompt' y 'incidencia_id'. "
         "Además los guarda en dicha incidencia. "
         "Devuelve un dict con 'data', 'chart_type' y 'name'."
-        
+        "Los graficos de barras en el cual se analizan años solo considerar los ultimos 5 años"
+        "Para los graficos de Donut,Trata de utilizar los de mayor porcentaje ejemplo un top 5 no todas "
+        "En caso de enctonrar un gráfico que no se pueda generar, no insistas con ese tipo de gráfico"
         "Cuando generes los labels, siempre que sean nombres, entendibles por un humano. nunca IDS."
         "ES IMPORTANTE que el JSON tenga comillas dobles para las claves y valores, comillas simples dentro de los string si es necesario."
     )
