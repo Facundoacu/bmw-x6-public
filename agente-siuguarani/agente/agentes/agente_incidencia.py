@@ -7,7 +7,6 @@ from ..tools.crear_incidencia_tool import CrearIncidenciaTool
 from ..tools.documentacion_tool import DocumentacionTool
 from langchain_experimental.tools import PythonREPLTool
 from ..contexto.schema import SCHEMA
-from ..tools.mock_encuesta import MockEncuestaTool
 from ..tools.generar_graficos_tool import GenerarGraficosTool
 from agente.tools.analisis_complejo_tool import AnalisisComplejoTool
 # Configuración del modelo LLM
@@ -76,7 +75,7 @@ def generar_prompt_incidencia(consulta_usuario):
         IMPORTANTISIMO SEGUIR LOS 3 PASOS Y NO TERMINAR HASTA QUE SE CUMPLAN LOS 3 PASOS CON LA ENTRADA UNICA DEL USUARIO
         
         
-        1. Crear la incidencia correspondiente. con la tool CrearIncidenciaTool. IMPORTANTE: EL IDENTIFICADOR DE INCIDENCIA ES EL _ID CREADO POR MONGODB.
+        1. Crear la incidencia correspondiente. con la tool CrearIncidenciaTool. IMPORTANTE: EL IDENTIFICADOR DE INCIDENCIA ES EL _ID CREADO POR MONGODB, NO EL CAMPO ID COMUN.
         2. Una vez creada la incidencia, realiza un ANÁLISIS PROFUNDO de los datos. 
         PARA REALIZAR ESTE ANALISIS, utiliza la herramienta 'PythonREPLTool' para ejecutar código Python que te permita obtener y procesar los datos
         relacionados a la incidencia creada. Piensa en causas, consecuencias, patrones, 
@@ -90,9 +89,11 @@ def generar_prompt_incidencia(consulta_usuario):
         Una vez obtenido el análisis, debes enviarlo a la herramienta AnalisisComplejoTool,
         que se encargará de procesar el análisis y generar un informe detallado.
 
+        ES IMPORTANTE que el analisis lo guardes en ESPAÑOL.
+
         3. Luego, GENERA al menos DOS GRÁFICOS relevantes usando la herramienta 'GenerarGraficosTool'. Cada gráfico debe aportar valor al análisis y estar justificado por la situación de la incidencia.
         
-        IMPORTANTE: LOS GRAFICOS DEBEN SER RELEVANTES, Y NO REDUNDANTES ENTRE SI, por ejemplo, no crees dos graficos de indice de desaprobados por materia.
+        IMPORTANTE: LOS GRAFICOS DEBEN SER RELEVANTES, Si un grafico no obtuvo resultados relevantes (por ejemplo todo 0), hay que intentar con otro. Y NO REDUNDANTES ENTRE SI, por ejemplo, no crees dos graficos de indice de desaprobados por materia.
         ES INTERESANTE analizar datos en periodo de tiempo (Por ejemplo, año academico de la materia, o año de la desaprobacion de examenes.)     
 
         Consulta del usuario: {consulta_usuario}

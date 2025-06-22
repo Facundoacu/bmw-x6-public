@@ -1,2 +1,7 @@
 API_URL = "http://localhost:8080" 
-GEMINI_API_KEY = "AIzaSyCuNDabll9jSjImuMHC50mQ1BxiBAG4RlI"
+GEMINI_API_KEY = "AIzaSyDtve7dtM5wbhPn_VV2kJJnj7csMiba1JE"
+
+GEMINI_API_KEY_INCIDENCIA="AIzaSyDtve7dtM5wbhPn_VV2kJJnj7csMiba1JE"
+GEMINI_API_KEY_GRAFICOS="AIzaSyDtve7dtM5wbhPn_VV2kJJnj7csMiba1JE"
+
+
