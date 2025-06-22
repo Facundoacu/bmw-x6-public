@@ -62,6 +62,22 @@ def guardar_estado(chat_id: str, estado: str, consulta_refinada: str | None = No
         {"$set": update},
         upsert=True
     )
+def agregar_log_chat(chat_id: str, texto: str):
+    """
+    Agrega un log (evento) al historial del chat para fines de trazabilidad.
+    Se agrega como mensaje del rol "log" para distinguirlo del usuario y del agente.
+    """
+    coleccion.update_one(
+        {"chat_id": chat_id},
+        {"$push": {
+            "historial": {
+                "rol": "log",
+                "mensaje": texto,
+                "timestamp": datetime.utcnow()
+            }
+        }},
+        upsert=True
+    )
 
 def agregar_mensaje(chat_id: str, rol: str, mensaje: str):
     coleccion.update_one(

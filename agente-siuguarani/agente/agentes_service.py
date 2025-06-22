@@ -114,7 +114,8 @@ def procesar_confirmacion(chat_id: str, mensaje_confirmacion: str):
             agente_especializado = crear_agente_especializado()
 
         prompt_especialista = generar_prompt(consulta_refinada)
-        respuesta_final_dict = agente_especializado.invoke({"input": prompt_especialista})
+        respuesta_final_dict = agente_especializado.invoke({"input": prompt_especialista })
+        #,"params":{"chat_id": chat_id}
         respuesta_especializada = respuesta_final_dict.get("output", "No se pudo obtener respuesta.")
 
         agregar_mensaje(chat_id, "agente", respuesta_especializada)
