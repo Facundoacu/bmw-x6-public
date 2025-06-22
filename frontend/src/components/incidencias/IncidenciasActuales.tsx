@@ -43,7 +43,7 @@ export default function IncidenciasActuales() {
               <p className="text-lg font-medium">Cargando incidencias...</p>
             </div>
           ) : activas.length > 0 ? (
-            <div className="w-full h-full">
+            <div className="w-full h-full overflow-hidden">
               <Slider {...sliderSettings}>
                 {activas.map((inc, index) => (
                   <div key={inc.id} className="h-[160px] flex items-center">
@@ -65,7 +65,7 @@ export default function IncidenciasActuales() {
               <p className="text-lg font-medium">Cargando incidencias...</p>
             </div>
           ) : inactivas.length > 0 ? (
-            <div className="w-full h-full">
+            <div className="w-full h-full overflow-hidden">
               <Slider {...sliderSettings}>
                 {inactivas.map((inc, index) => (
                   <div key={inc.id} className="h-[160px] flex items-center">
