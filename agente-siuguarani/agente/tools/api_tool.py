@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field, root_validator
 import requests
 from ..env import API_URL
 from agente.agentes.Memoria.Mongo import agregar_log_chat
+from ..routers.incidencia_router import Grafico, Log, agregar_grafico_a_incidencia, agregar_log_a_incidencia
 
 
 class APIGuaraniTool(BaseTool):
@@ -23,6 +24,8 @@ class APIGuaraniTool(BaseTool):
     def _run(self, params: dict, **kwargs) -> dict:
         print(f"[DEBUG] Llamando a la API Guarani... params={params}")
         # Verificar si params es una cadena y convertirla a diccionario
+        
+        
         if isinstance(params, str):
             import json
             try:
@@ -32,13 +35,12 @@ class APIGuaraniTool(BaseTool):
                 print(f"[DEBUG] Error al parsear params: {e}")
                 return {"error": "El parámetro 'params' no es un diccionario válido."}
         #chat_id = params.get("chat_id")
-        #print(f"[DEBUG] chat_id obtenido: {chat_id}")
         url = params.get("url")
         query_params = params.get("query_params", {})
         url_completa = f"{API_URL}/{url.lstrip('/')}" if url else None
-        #if chat_id:
-        #    agregar_log_chat(chat_id, f"Inicio consulta a API Guaraní con endpoint: {url}")
-        if "estudiante/historia-academica" in url_completa:
+        #if chat_id and url:
+        #    agregar_log_por_chat_id(chat_id, f"Inicio consulta a API Guaraní con endpoint: {url}")
+        if url_completa and "estudiante/historia-academica" in url_completa:
             print("[DEBUG] Error: No se debe consultar el endpoint historia-academica directamente.")
             return {
                 "error": "No se debe consultar el endpoint historia-academica directamente. "
@@ -54,7 +56,8 @@ class APIGuaraniTool(BaseTool):
         
         response = requests.get(url_completa, params=query_params or {})
         #if chat_id:
-         #   agregar_log_chat(chat_id, f"Consulta a {url} finalizada con status {response.status_code}")
+        #   agregar_log_chat(chat_id, f"Consulta a {url} finalizada con status {response.status_code}")
+        #    agregar_log_por_chat_id(chat_id, f"Respuesta recibida desde API Guaraní con status: {response.status_code}")
         print(f"[DEBUG] Respuesta status: {response.status_code})")
         print("[DEBUG] JSON recibido:", response.json())  # <-- Esto
         return response.json()

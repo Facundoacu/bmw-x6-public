@@ -26,7 +26,7 @@ class GenerarGraficosTool(BaseTool):
         try:
             input = json.loads(str_input)
         except Exception as e:
-            return f"No se pudo crear el grafico por un error al parsear el INPUT. {e}"
+            return {"error": f"No se pudo crear el grafico por un error al parsear el INPUT. {e}"}
 
         prompt = input.get("prompt")
         incidencia_id = input.get("incidencia_id")
