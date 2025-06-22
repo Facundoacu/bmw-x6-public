@@ -26,7 +26,7 @@ export default function IncidenciaComponent({ incidencia, index }: Props) {
         </div>
         <div className='flex flex-col justify-end'>
           <Link
-            href={`/incidencias/${incidencia.id}`}
+            href={`/incidencias/${incidencia._id}`}
             className={`flex items-center gap-1 text-sm font-medium rounded-2xl p-4 h-8 ${esActiva? 'bg-white text-[#444]' : 'bg-[#444] text-white'}`}
           >
             Detalles

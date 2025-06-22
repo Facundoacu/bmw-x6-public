@@ -1,59 +1,92 @@
 'use client'
 import { useParams } from 'next/navigation';
 import { ChevronUp, ArrowRight } from 'lucide-react';
-import InscripcionesHistoricasChart from '@/components/incidencias/InscripcionesHistoricasChart';
+import { useEffect, useState } from 'react';
 import AnalisisIncidencia from '@/components/incidencias/AnalisisIncidencia';
 import BitacoraEventos from '@/components/incidencias/BitacoraEventos';
-import TasaRecursantesProfesorChart from '@/components/incidencias/TasaRecursantesProfesorChart';
+import DynamicChart from '@/components/incidencias/DynamicChart';
+
+type Grafico = {
+  tipo: 'bar' | 'line' | 'doughnut';
+  datos: number[];
+  labels: string[];
+  name: string;
+};
+
+type Log = {
+  fecha: string;
+  texto: string;
+};
+
+type Incidencia = {
+  id: string;
+  nombre: string;
+  target: string;
+  comentario: string;
+  estado: string;
+  analisis: string;
+  graficos?: Grafico[];
+  logs?: Log[];
+};
 
 export default function IncidenciaPage() {
   const params = useParams();
   const { id } = params;
+  const [incidencia, setIncidencia] = useState<Incidencia | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
-  // Mock data for the incidence
-  const incidencia = {
-    titulo: 'Alto porcentaje de Recursantes',
-    materia: 'Introducción al Machine Learning',
-    porcentaje: 45,
-    accion: {
-      titulo: 'Revisar otras materias del mismo profesor',
-      descripcion: 'El estilo de enseñanza del profesor podría ser un factor. La dificultad de los contenidos podría ser elevada en varias de sus materias',
-    },
-    inscripciones: [
-      { anio: '2018', aprobados: 80, recursantes: 15 },
-      { anio: '2019', aprobados: 120, recursantes: 30 },
-      { anio: '2020', aprobados: 130, recursantes: 40 },
-      { anio: '2021', aprobados: 125, recursantes: 45 },
-      { anio: '2022', aprobados: 135, recursantes: 35 },
-      { anio: '2023', aprobados: 140, recursantes: 50 },
-      { anio: '2024', aprobados: 130, recursantes: 60 },
-    ],
-    analisis: {
-      causas: [
-        'El estilo de enseñanza del profesor podría ser un factor.',
-        'Los prerrequisitos de la materia podrían no ser suficientes para los estudiantes.',
-        'El contenido introductorio podría ser demasiado abstracto o avanzado.',
-      ],
-      recomendaciones: [
-        'Revisar los prerrequisitos de Introducción al Machine Learning.',
-        'Evaluar la claridad y el nivel de los contenidos introductorios.',
-        'Analizar en detalle el contenido y la dificultad de sus otras materias.',
-      ],
-    },
-    eventos: [
-        { descripcion: 'Recomendando acción', tiempo: '14 min', actual: true },
-        { descripcion: 'Se emite la alerta', tiempo: '2 hours' },
-        { descripcion: 'Evaluando encuestas', tiempo: '1 día' },
-        { descripcion: 'Detectado 45% Recursantes', tiempo: '1 día' },
-        { descripcion: 'Analizando "Introducción al..."', tiempo: '2 días' },
-    ],
-    materiasProfesor: [
-        { nombre: 'Introducción al Machine Learning', tasaRecursantes: 45 },
-        { nombre: 'Inteligencia Artificial I', tasaRecursantes: 30 },
-        { nombre: 'Minería de Datos', tasaRecursantes: 25 },
-        { nombre: 'Visión por Computadora', tasaRecursantes: 20 },
-    ]
-  };
+  useEffect(() => {
+    const fetchIncidencia = async () => {
+      try {
+        setLoading(true);
+        const response = await fetch(`http://localhost:8000/incidencia/${id}`);
+        
+        if (!response.ok) {
+          throw new Error(`Error ${response.status}: ${response.statusText}`);
+        }
+        
+        const data = await response.json();
+        setIncidencia(data);
+      } catch (err) {
+        setError(err instanceof Error ? err.message : 'Error desconocido');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (id) {
+      fetchIncidencia();
+    }
+  }, [id]);
+
+  if (loading) {
+    return (
+      <main className="p-8 flex items-center justify-center bg-gray-50 min-h-screen">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-gray-900 mx-auto"></div>
+          <p className="mt-4 text-gray-600">Cargando incidencia...</p>
+        </div>
+      </main>
+    );
+  }
+
+  if (error || !incidencia) {
+    return (
+      <main className="p-8 flex items-center justify-center bg-gray-50 min-h-screen">
+        <div className="text-center">
+          <p className="text-red-600 text-lg">Error: {error || 'No se pudo cargar la incidencia'}</p>
+        </div>
+      </main>
+    );
+  }
+
+  // Convertir logs a formato de eventos para el componente BitacoraEventos
+  const eventos = incidencia.logs?.map((log, index) => ({
+    descripcion: log.texto,
+    tiempo: new Date(log.fecha).toLocaleString('es-ES'),
+    actual: index === 0
+  })) || [];
 
   return (
     <main className="p-8 flex flex-col gap-8 bg-gray-50">
@@ -62,9 +95,10 @@ export default function IncidenciaPage() {
         <div className="flex flex-col gap-8 lg:col-span-1">
           {/* Card de Incidencia */}
           <div className="bg-[#333] text-white p-6 rounded-2xl shadow-lg">
-            <h1 className="text-2xl font-bold">{incidencia.titulo}</h1>
-            <p className="text-gray-400">{incidencia.materia}</p>
-            <p className="text-5xl font-bold text-right mt-4">{incidencia.porcentaje}%</p>
+            <h1 className="text-2xl font-bold">{incidencia.nombre}</h1>
+            <p className="text-gray-400">{incidencia.target}</p>
+            <p className="text-lg mt-4">{incidencia.comentario}</p>
+            <p className="text-sm text-gray-400 mt-2">Estado: {incidencia.estado}</p>
           </div>
 
           {/* Card de Acción Recomendada - Coming Soon */}
@@ -75,8 +109,8 @@ export default function IncidenciaPage() {
             </div>
             <div className="relative mt-4">
               <div className="blur-sm select-none">
-                <p className="text-gray-500">{incidencia.accion.titulo}</p>
-                <p className="mt-4 text-gray-700">{incidencia.accion.descripcion}</p>
+                <p className="text-gray-500">Revisar análisis de la incidencia</p>
+                <p className="mt-4 text-gray-700">Analizar los gráficos y logs para determinar la mejor acción a tomar.</p>
                 <div className="flex justify-between mt-6">
                   <button className="flex items-center gap-2 text-gray-600" disabled>
                     Descartar acción <ArrowRight size={16} />
@@ -93,28 +127,37 @@ export default function IncidenciaPage() {
           </div>
         </div>
 
-        {/* Columna Derecha */}
-        <div className="bg-white p-6 rounded-2xl shadow-lg border border-gray-200 lg:col-span-2">
-          <h2 className="text-xl font-bold mb-4">Inscripciones históricas</h2>
-          <div className="h-96">
-            <InscripcionesHistoricasChart data={incidencia.inscripciones} />
-          </div>
+        {/* Columna Derecha - Primer Gráfico */}
+        <div className="lg:col-span-2">
+          {incidencia.graficos && incidencia.graficos.length > 0 ? (
+            <DynamicChart grafico={incidencia.graficos[0]} />
+          ) : (
+            <div className="bg-white p-6 rounded-2xl shadow-lg border border-gray-200 h-96 flex items-center justify-center">
+              <p className="text-gray-500">No hay gráficos disponibles</p>
+            </div>
+          )}
         </div>
       </div>
+
+      {/* Análisis de la Incidencia */}
       <AnalisisIncidencia
-        materia={incidencia.materia}
-        causas={incidencia.analisis.causas}
-        recomendaciones={incidencia.analisis.recomendaciones}
+        materia={incidencia.target}
+        causas={[incidencia.analisis]}
+        recomendaciones={['Revisar los datos de la incidencia', 'Analizar los gráficos generados']}
       />
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-1">
-          <BitacoraEventos eventos={incidencia.eventos} />
+          <BitacoraEventos eventos={eventos} />
         </div>
         <div className="lg:col-span-2">
-          <TasaRecursantesProfesorChart 
-              data={incidencia.materiasProfesor} 
-              materiaActual={incidencia.materia} 
-          />
+          {incidencia.graficos && incidencia.graficos.length > 1 ? (
+            <DynamicChart grafico={incidencia.graficos[1]} />
+          ) : (
+            <div className="bg-white p-6 rounded-2xl shadow-lg border border-gray-200 h-96 flex items-center justify-center">
+              <p className="text-gray-500">No hay segundo gráfico disponible</p>
+            </div>
+          )}
         </div>
       </div>
     </main>

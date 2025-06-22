@@ -32,12 +32,12 @@ export default function Chat() {
     setLoading(true);
 
     try {
-      const response = await crearIncidencias({
+      const data = await crearIncidencias({
         chat_id: chatId,
         mensaje: userMessage,
       });
 
-      if(response.creoIncidencia){
+      if(data.respuesta.creoIncidencia){
         setMessages((prev) => [...prev, `🤖 Incidencia nro ${chatId} creada correctamente `]);
         setChatStep('closed')
         return;
