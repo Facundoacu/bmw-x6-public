@@ -9,6 +9,7 @@ from langchain_experimental.tools import PythonREPLTool
 from ..contexto.schema import SCHEMA
 from ..tools.mock_encuesta import MockEncuestaTool
 from ..tools.generar_graficos_tool import GenerarGraficosTool
+from agente.tools.analisis_complejo_tool import AnalisisComplejoTool
 # Configuración del modelo LLM
 llm = ChatGoogleGenerativeAI(
     google_api_key=GEMINI_API_KEY,
@@ -56,6 +57,7 @@ def crear_agente_incidencia():
         PythonREPLTool(description=PYTHON_TOOL_DESC),
         CrearIncidenciaTool(),
         GenerarGraficosTool(),
+        AnalisisComplejoTool(),
     ]
     return initialize_agent(
         herramientas, 
@@ -70,14 +72,28 @@ def generar_prompt_incidencia(consulta_usuario):
     return f"""
         Sos un agente inteligente encargado de crear incidencias a partir de la información brindada por el usuario.
         Tu objetivo es interpretar la consulta del usuario y
+        
+        IMPORTANTISIMO SEGUIR LOS 3 PASOS Y NO TERMINAR HASTA QUE SE CUMPLAN LOS 3 PASOS CON LA ENTRADA UNICA DEL USUARIO
+        
+        
         1. Crear la incidencia correspondiente. con la tool CrearIncidenciaTool. IMPORTANTE: EL IDENTIFICADOR DE INCIDENCIA ES EL _ID CREADO POR MONGODB.
-        2. Una vez creada la incidencia, realiza un ANÁLISIS PROFUNDO de los datos relacionados a la incidencia creada. Piensa en causas, consecuencias, patrones, comparaciones históricas, profesores, materias, historias academicas, abandonos, promedios, alumnos, etc.
+        2. Una vez creada la incidencia, realiza un ANÁLISIS PROFUNDO de los datos. 
+        PARA REALIZAR ESTE ANALISIS, utiliza la herramienta 'PythonREPLTool' para ejecutar código Python que te permita obtener y procesar los datos
+        relacionados a la incidencia creada. Piensa en causas, consecuencias, patrones, 
+        comparaciones, profesores, materias, historias academicas, abandonos, 
+        promedios, alumnos, etc.
+
+        La idea de este analisis es que no sean muchos numeros, si no texto en lenguaje natural explicando la situacion, causas, consecuencias, 
+        formas de mejorar la situacion 
+
+        Este analisis profundo debe ser un texto extenso que explique y busque detalladamente en cosas mencionadas previamente.
+        Una vez obtenido el análisis, debes enviarlo a la herramienta AnalisisComplejoTool,
+        que se encargará de procesar el análisis y generar un informe detallado.
+
         3. Luego, GENERA al menos DOS GRÁFICOS relevantes usando la herramienta 'GenerarGraficosTool'. Cada gráfico debe aportar valor al análisis y estar justificado por la situación de la incidencia.
         
         IMPORTANTE: LOS GRAFICOS DEBEN SER RELEVANTES, Y NO REDUNDANTES ENTRE SI, por ejemplo, no crees dos graficos de indice de desaprobados por materia.
-        ES INTERESANTE analizar datos en periodo de tiempo (Por ejemplo, año academico de la materia, o año de la desaprobacion de examenes.) 
-
-    
+        ES INTERESANTE analizar datos en periodo de tiempo (Por ejemplo, año academico de la materia, o año de la desaprobacion de examenes.)     
 
         Consulta del usuario: {consulta_usuario}
         """

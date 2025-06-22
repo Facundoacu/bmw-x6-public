@@ -58,5 +58,5 @@ def generar_prompt_grafico(consigna):
     - Usa la herramienta de documentación para verificar los endpoints y parámetros disponibles SIEMPRE.
     - Consulta la API Guaraní si es necesario.
     - Procesa los datos usando Python SIEMRPE. NUNCA SIMULES DATOS, SIEMPRE USA LA API DEL GUARANI PARA OBTENERLOS DESDE PYTHON.
-    - El resultado debe ser un dict con dos claves: 'data' (dict label: valor) , 'chart_type' ('bar', 'line' o 'doughnut'). y name.
+    - El resultado debe ser un dict con dos claves: 'data' (dict label: valor) , 'chart_type' ('bar', 'line' o 'doughnut'). y name (obligatorio, en español, una breve nombre1 de el grafico.).
     """
