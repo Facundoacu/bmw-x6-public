@@ -3,7 +3,7 @@ from typing import Type, Optional
 from pydantic import BaseModel, Field, root_validator
 import requests
 from ..env import API_URL
-from ..routers.incidencia_router import Grafico, Log, agregar_grafico_a_incidencia, agregar_log_a_incidencia,agregar_log_por_chat_id
+from ..routers.incidencia_router import Grafico, Log, agregar_grafico_a_incidencia, agregar_log_a_incidencia
 
 
 class APIGuaraniTool(BaseTool):
