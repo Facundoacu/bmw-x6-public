@@ -24,7 +24,7 @@ class GenerarGraficosTool(BaseTool):
 
         print(f"[DEBUG] Recibiendo input para generar gráfico: {str_input}")
         try:
-            input = json.loads(str_input)
+            input = json.loads(str_input.replace("```", "").replace("json", ""))
         except Exception as e:
             return {"error": f"No se pudo crear el grafico por un error al parsear el INPUT. {e}"}
 
@@ -39,11 +39,17 @@ class GenerarGraficosTool(BaseTool):
 
             agente = crear_agente_graficos()
             prompt_grafico = generar_prompt_grafico(prompt)
+
             print(f"[DEBUG] Generando gráfico con el prompt: {prompt_grafico}")
+
             resultado = agente.run(prompt_grafico)
+
+            if "<error>" in resultado:
+                print(f"[DEBUG] Error en el agente de gráficos: {resultado}")
+                raise ValueError(resultado.replace("<error>", "").strip())
+
             print(f"[DEBUG] Resultado del agente de gráficos: {resultado}")
-            resultado = json.loads(resultado.replace("json", "").replace('```', ''))  # Asegurarse de que sea un dict válido
-            # Se espera que el resultado sea un dict {'data': ..., 'chart_type': ...}
+            resultado = json.loads(resultado.replace("json", "").replace('```', ''))  
             if not isinstance(resultado, dict) or 'data' not in resultado or 'chart_type' not in resultado:
                 raise ValueError("El agente de gráficos debe devolver un dict con 'data' y 'chart_type'.")
             # Guardar el gráfico en la incidencia

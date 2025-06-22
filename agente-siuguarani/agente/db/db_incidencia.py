@@ -7,32 +7,18 @@ DB_NAME = "db_incidencias"
 client = MongoClient(MONGO_URI)
 db = client["db_incidencias"]
 coleccion = db["incidencias"]
-incidencia = {
-    "nombre": "Problema con consulta a API Guaraní",
-    "target": "API Guaraní",
-    "comentario": "Falla al obtener historia académica",
-    "estado": "pendiente",
-    "analisis": "Aún no analizada",
-    "graficos": [],
-    "logs": [
-        {
-            "fecha": datetime.now().isoformat(),
-            "texto": "Incidencia creada para seguimiento de problema"
-        }
-    ]
-}
 
-resultado = coleccion.insert_one(incidencia)
 def get_db():
     return db
 
 def guardar_incidencia_en_db(payload: dict) -> dict:
     incidencias = db["incidencias"]
-
+    payload['id'] = ""
     resultado = incidencias.insert_one(payload)
     incidencia_insertada = incidencias.find_one({"_id": resultado.inserted_id})
     if incidencia_insertada is not None:
         incidencia_insertada["_id"] = str(incidencia_insertada["_id"])
+        incidencia_insertada["id"] = str(incidencia_insertada["_id"])
         return incidencia_insertada
     else:
         return {}

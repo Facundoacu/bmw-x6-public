@@ -9,12 +9,13 @@ class AnalisisComplejoTool(BaseTool):
         "Inserta un análisis complejo en la incidencia correspondiente. "
         "Recibe un string JSON con 'analisis' (texto del análisis) y 'incidencia_id'. "
         "El análisis se guarda como un log en la incidencia en MongoDB."
+        "Asegúrate de que el JSON esté bien formado y contenga ambos campos."
     )
 
     def _run(self, str_input: str) -> str:
         print(f"[DEBUG] Recibiendo input para análisis complejo: {str_input}")
         try:
-            input = json.loads(str_input)
+            input = json.loads(str_input.replace("```", "").replace("json", "").strip())
         except Exception as e:
             return f"No se pudo guardar el análisis por un error al parsear el INPUT. {e}"
 

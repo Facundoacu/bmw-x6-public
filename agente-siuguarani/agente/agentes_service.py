@@ -248,8 +248,7 @@ def procesar_creacion_incidencia(chat_id: str, mensaje_usuario: str):
             "creoIncidencia": False
         }    
 
-    respuesta_agente = agente_incidencia.invoke({"input": generar_prompt_incidencia(consulta_refinada) ,"input:": mensaje_usuario} )
-
+    respuesta_agente = agente_incidencia.invoke({"input": generar_prompt_incidencia(consulta_refinada)})
     texto_respuesta = respuesta_agente['output']
 
     return {
