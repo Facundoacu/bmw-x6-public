@@ -22,6 +22,7 @@ def CrearIncidenciaTool():
             "Usa esta herramienta para crear una incidencia. "
             "Debes pasar un string JSON con los siguientes campos: "
             "- nombre (breve título de la incidencia)"
+            "- id con un identificador unico"
             "- target (componente afectado por ejemplo si la incidencia trata sobre materias el target es 'Materia', si trata sobre una materia en particular sera el nombre de la materia)"
             "- comentario (detalle breve de la situación)"
             "- estado (Activa/Inactiva)"

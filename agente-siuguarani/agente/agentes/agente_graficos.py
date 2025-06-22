@@ -11,7 +11,7 @@ from ..tools.documentacion_tool import DocumentacionTool
 # Configuración del modelo LLM
 llm = ChatGoogleGenerativeAI(
     google_api_key=GEMINI_API_KEY,
-    model="gemini-2.5-flash"
+    model="gemini-2.0-flash"
 )
 
 documentacion_tool_desc = f"""
@@ -58,7 +58,7 @@ def generar_prompt_grafico(consigna):
     - Usa la herramienta de documentación para verificar los endpoints y parámetros disponibles SIEMPRE.
     - Consulta la API Guaraní si es necesario.
     - Procesa los datos usando Python SIEMRPE. NUNCA SIMULES DATOS, SIEMPRE USA LA API DEL GUARANI PARA OBTENERLOS DESDE PYTHON.
-    - El resultado debe ser un dict con dos claves: 'data' (dict label: valor) , 'chart_type' ('bar', 'line' o 'doughnut'). y name (obligatorio, en español, una breve nombre1 de el grafico.).
+    - El resultado debe ser un dict con dos claves: "data" (dict label: valor) , "chart_type" ("bar", "line" o "doughnut"). y "name" (obligatorio, en español, una breve nombre1 de el grafico.).
     - IMPORTANTE si no pudiste obtener un resultado relevante (por ejemplo, todos los datos son nulos o no hay suficientes datos), responde con <error>: no se pudo generar un grafico relevante
-    
+    - IMPORTANTE. LA RESPUESTA DEBE SER UN JSON VALIDO, LOS JSON USAN COMILLAS DOBLE PARA LAS CLAVES Y VALORES, NO COMILLAS SIMPLES.
       """

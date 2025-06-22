@@ -13,7 +13,6 @@ def get_db():
 
 def guardar_incidencia_en_db(payload: dict) -> dict:
     incidencias = db["incidencias"]
-    payload['id'] = ""
     resultado = incidencias.insert_one(payload)
     incidencia_insertada = incidencias.find_one({"_id": resultado.inserted_id})
     if incidencia_insertada is not None:

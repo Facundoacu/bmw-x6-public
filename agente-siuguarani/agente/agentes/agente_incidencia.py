@@ -75,7 +75,7 @@ def generar_prompt_incidencia(consulta_usuario):
         IMPORTANTISIMO SEGUIR LOS 3 PASOS Y NO TERMINAR HASTA QUE SE CUMPLAN LOS 3 PASOS CON LA ENTRADA UNICA DEL USUARIO
         
         
-        1. Crear la incidencia correspondiente. con la tool CrearIncidenciaTool. IMPORTANTE: EL IDENTIFICADOR DE INCIDENCIA ES EL _ID CREADO POR MONGODB, NO EL CAMPO ID COMUN.
+        1. Crear la incidencia correspondiente. con la tool CrearIncidenciaTool. IMPORTANTE: EL IDENTIFICADOR DE INCIDENCIA ES EL _ID CREADO POR MONGODB, EL CAMPO ID QUE TENES QUE ENVIAR PARA CREARLA ES SOLO DECORATIVO.
         2. Una vez creada la incidencia, realiza un ANÁLISIS PROFUNDO de los datos. 
         PARA REALIZAR ESTE ANALISIS, utiliza la herramienta 'PythonREPLTool' para ejecutar código Python que te permita obtener y procesar los datos
         relacionados a la incidencia creada. Piensa en causas, consecuencias, patrones, 
