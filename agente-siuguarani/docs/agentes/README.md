@@ -6,7 +6,24 @@ Esta carpeta contiene documentación sobre los agentes conversacionales implemen
 - **Agente General**: Orquesta la interacción con el usuario, refina las consultas y gestiona el flujo conversacional. Se encarga de interpretar las intenciones del usuario y confirmar/refinar las consultas antes de delegarlas, Para este caso se utilizo un tipo de agente conversacional provisto por **LangChain** el cual es **CHAT_CONVERSATIONAL_REACT_DESCRIPTION**
 
 - **Agente Especializado**: Procesa consultas refinadas, especialmente aquellas relacionadas con la historia académica, y realiza llamadas a la API o razonamiento lógico según sea necesario.
-
+   - **Tool**: Utiliza la herramienta ApiGuaraniTool()
+   - **Prompt**:
+     
+                SIEMPRE antes de realizar un llamado a la API, estate 100% seguro de como son sus parametros, utilizando la TOOL Consultar Documentación API Guarani
+                Es IMPORTANTE que en la respuesta, además del resultado, expliques el razonamiento exacto que seguiste, 
+                SIN dar información técnica de la API ni base de datos, ya que es para un usuario que no entiende de eso.
+                Además, al usar herramientas, asegúrate de **NO incluir comillas alrededor de los diccionarios**, 
+                ni tampoco uses bloques de código con ```json. Simplemente pasá el diccionario Python como tal.
+                Si necesitás datos, usá herramientas. No respondas directo sin usar herramientas si no tenés la información.
+            
+                ⚠️ Muy importante:
+                - No devuelvas bloques de código (nada de Python, JSON, etc.).
+                - No uses `print()`, ni `import`, ni listas largas.
+                - El resultado debe ser una oración clara y concreta para el usuario. Ejemplo: "El promedio general de notas del estudiante es 6.33".
+                - Si querés, podés dar una pequeña conclusión en una segunda oración, pero breve, sin términos técnicos ni estructura de código.
+                - Evitá repetir los datos, y no muestres el contenido completo del historial académico.
+    
+    Al final de la respuesta le tenes que preguntar al usuario si desea abrir una incidencia para profundizar mas en el tema.
 Cada agente está diseñado para cumplir un rol específico dentro del flujo de conversación, facilitando la separación de responsabilidades y la extensibilidad del sistema.
 
 
