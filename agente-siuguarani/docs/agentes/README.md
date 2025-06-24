@@ -9,7 +9,7 @@ Esta carpeta contiene documentación sobre los agentes conversacionales implemen
 Cada agente está diseñado para cumplir un rol específico dentro del flujo de conversación, facilitando la separación de responsabilidades y la extensibilidad del sistema.
 
 
-##Agente Encuesta
+## Agente Encuestas
 - Utilizado con la finalidad de poder realizar una analisis sobre las encuestas hechas por los usuarios con el fin de poder dar un breve resumen de las encuestas realizadas para una materia o un profesor particular
 verificando que no haya sesgos o problemas con dichas encuestas
 **Prompt**
