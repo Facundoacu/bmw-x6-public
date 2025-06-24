@@ -3,7 +3,8 @@
 Esta carpeta contiene documentación sobre los agentes conversacionales implementados en el sistema.
 
 ## Agentes principales
-- **Agente General**: Orquesta la interacción con el usuario, refina las consultas y gestiona el flujo conversacional. Se encarga de interpretar las intenciones del usuario y confirmar/refinar las consultas antes de delegarlas.
+- **Agente General**: Orquesta la interacción con el usuario, refina las consultas y gestiona el flujo conversacional. Se encarga de interpretar las intenciones del usuario y confirmar/refinar las consultas antes de delegarlas, Para este caso se utilizo un tipo de agente conversacional provisto por **LangChain** el cual es ** CHAT_CONVERSATIONAL_REACT_DESCRIPTION"**
+
 - **Agente Especializado**: Procesa consultas refinadas, especialmente aquellas relacionadas con la historia académica, y realiza llamadas a la API o razonamiento lógico según sea necesario.
 
 Cada agente está diseñado para cumplir un rol específico dentro del flujo de conversación, facilitando la separación de responsabilidades y la extensibilidad del sistema.
@@ -11,7 +12,9 @@ Cada agente está diseñado para cumplir un rol específico dentro del flujo de 
 
 ## Agente Encuestas
 - Utilizado con la finalidad de poder realizar una analisis sobre las encuestas hechas por los usuarios con el fin de poder dar un breve resumen de las encuestas realizadas para una materia o un profesor particular
-verificando que no haya sesgos o problemas con dichas encuestas
+verificando que no haya sesgos o problemas con dichas encuestas.
+
+- **Tool**: Utiliza la herramienta ApiGuaraniTool() La cual se utiliza para conectarse con el backend de Api-Siu-Guarani
 - **Prompt**:
 
             Tu análisis debe ser profundo e interpretativo:
