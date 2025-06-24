@@ -31,8 +31,8 @@ Cada agente está diseñado para cumplir un rol específico dentro del flujo de 
 - Utilizado con la finalidad de poder realizar una analisis sobre las encuestas hechas por los usuarios con el fin de poder dar un breve resumen de las encuestas realizadas para una materia o un profesor particular
 verificando que no haya sesgos o problemas con dichas encuestas.
 
-- **Tool**: Utiliza la herramienta ApiGuaraniTool() La cual se utiliza para conectarse con el backend de Api-Siu-Guarani
-- **Prompt**:
+   - **Tool**: Utiliza la herramienta ApiGuaraniTool() La cual se utiliza para conectarse con el backend de Api-Siu-Guarani
+   - **Prompt**:
 
             Tu análisis debe ser profundo e interpretativo:
             - Detectá posibles sesgos en los resultados (por ejemplo, si hay muchas respuestas concentradas en una sola opción, o si ciertos grupos no están representados).
