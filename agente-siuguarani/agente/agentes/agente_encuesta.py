@@ -28,7 +28,33 @@ LOS PARAMETROS SIEMPRE SON QUERY PARAMS, ejemplo: requests.get('http://localhost
 """
 
 DOCUMENTATION_TOOL_DESC = f"""
-Tu análisis debe ser profundo e interpretativo:
+Usa esta herramienta SOLO cuando necesites saber qué endpoints existen en la API Guarani:
+        
+        
+        Esta herramienta te ayudará a entender qué endpoints están disponibles
+        y qué parámetros acepta cada uno. Esta herramienta devuelve la documentación técnica 
+        (OpenAPI/Swagger) en formato JSON, que describe todos los endpoints, métodos, parámetros 
+        y entidades disponibles en la API. Lee y analiza esta documentación antes de intentar 
+        hacer cualquier consulta de datos para asegurarte de usar el endpoint correcto y los 
+        parámetros adecuados. No uses esta herramienta para responder preguntas generales o 
+        cuando ya conoces el endpoint y los parámetros necesarios.
+
+"""
+
+def crear_agente_encuestas():
+    herramientas = [
+        APIGuaraniTool(),
+        DocumentacionTool(description=DOCUMENTATION_TOOL_DESC),
+        PythonREPLTool(description=PYTHON_TOOL_DESC)
+    ]
+    return initialize_agent(
+        herramientas, llm, agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
+    )
+
+def generar_prompt(consulta_refinada):
+    return f"""
+    
+    Tu análisis debe ser profundo e interpretativo:
       - Detectá posibles sesgos en los resultados (por ejemplo, si hay muchas respuestas concentradas en una sola opción, o si ciertos grupos no están representados).
       - Evaluá la distribución de respuestas (por ejemplo, dispersión, tendencias, extremos).
       - Si la encuesta incluye comentarios abiertos, podés detectar sentimientos generales, quejas frecuentes o palabras clave repetidas.
@@ -47,14 +73,8 @@ Tu análisis debe ser profundo e interpretativo:
       - No uses comillas alrededor de diccionarios o claves.
       - No digas qué herramientas usaste.
       - No repitas toda la encuesta.
-"""
+   
+    {consulta_refinada}
 
-def crear_agente_encuestas():
-    herramientas = [
-        APIGuaraniTool(),
-        DocumentacionTool(description=DOCUMENTATION_TOOL_DESC),
-        PythonREPLTool(description=PYTHON_TOOL_DESC)
-    ]
-    return initialize_agent(
-        herramientas, llm, agent=AgentType.ZERO_SHOT_REACT_DESCRIPTION
-    )
+    
+    """
