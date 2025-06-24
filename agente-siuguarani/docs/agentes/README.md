@@ -3,7 +3,7 @@
 Esta carpeta contiene documentación sobre los agentes conversacionales implementados en el sistema.
 
 ## Agentes principales
-- **Agente General**: Orquesta la interacción con el usuario, refina las consultas y gestiona el flujo conversacional. Se encarga de interpretar las intenciones del usuario y confirmar/refinar las consultas antes de delegarlas, Para este caso se utilizo un tipo de agente conversacional provisto por **LangChain** el cual es ** CHAT_CONVERSATIONAL_REACT_DESCRIPTION"**
+- **Agente General**: Orquesta la interacción con el usuario, refina las consultas y gestiona el flujo conversacional. Se encarga de interpretar las intenciones del usuario y confirmar/refinar las consultas antes de delegarlas, Para este caso se utilizo un tipo de agente conversacional provisto por **LangChain** el cual es **CHAT_CONVERSATIONAL_REACT_DESCRIPTION**
 
 - **Agente Especializado**: Procesa consultas refinadas, especialmente aquellas relacionadas con la historia académica, y realiza llamadas a la API o razonamiento lógico según sea necesario.
 
