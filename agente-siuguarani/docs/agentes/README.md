@@ -26,6 +26,28 @@ Esta carpeta contiene documentación sobre los agentes conversacionales implemen
     Al final de la respuesta le tenes que preguntar al usuario si desea abrir una incidencia para profundizar mas en el tema.
 Cada agente está diseñado para cumplir un rol específico dentro del flujo de conversación, facilitando la separación de responsabilidades y la extensibilidad del sistema.
 
+- **Agente Incidencias**: Responsable de crear incidencias a partir de la información del usuario, realizar un análisis profundo y generar gráficos relevantes.
+   - **Tools**: Usa CrearIncidenciaTool, AnalisisComplejoTool, GenerarGraficosTool, PythonREPLTool, DocumentacionTool, ApiGuaraniTool.
+   - **Prompt**:
+
+            1. Crear la incidencia correspondiente con la tool CrearIncidenciaTool. IMPORTANTE: EL IDENTIFICADOR DE INCIDENCIA ES EL _ID CREADO POR MONGODB, EL CAMPO ID QUE TENES QUE ENVIAR PARA CREARLA ES SOLO DECORATIVO.
+            2. Realizar un análisis profundo de los datos relacionados a la incidencia creada, usando PythonREPLTool y AnalisisComplejoTool para guardar el análisis en la incidencia.
+            3. Generar al menos dos gráficos relevantes con GenerarGraficosTool, asegurando que no sean redundantes y que aporten valor al análisis.
+            - El análisis debe ser en español, extenso, y explicar causas, consecuencias y posibles mejoras.
+            - Los gráficos deben ser claros, con labels entendibles por humanos y nunca IDs.
+            - Si un gráfico no es relevante, intenta con otro.
+
+- **Agente Gráficos**: Especializado en la generación de datos para gráficos a partir de consignas, consultando la API Guaraní y procesando los datos con Python.
+   - **Tools**: ApiGuaraniTool, DocumentacionTool, PythonREPLTool.
+   - **Prompt**:
+
+            - Usa la herramienta de documentación para verificar los endpoints y parámetros disponibles SIEMPRE.
+            - Consulta la API Guaraní si es necesario.
+            - Procesa los datos usando Python SIEMPRE. NUNCA SIMULES DATOS, SIEMPRE USA LA API DEL GUARANI PARA OBTENERLOS DESDE PYTHON.
+            - El resultado debe ser un dict con dos claves: "data" (dict label: valor), "chart_type" ("bar", "line" o "doughnut"), y "name" (obligatorio, en español, una breve descripción del gráfico).
+            - Si no se pudo obtener un resultado relevante, responde con <error>: no se pudo generar un gráfico relevante.
+            - La respuesta debe ser un JSON válido, con comillas dobles para claves y valores.
+
 
 ## Agente Encuestas
 - Utilizado con la finalidad de poder realizar una analisis sobre las encuestas hechas por los usuarios con el fin de poder dar un breve resumen de las encuestas realizadas para una materia o un profesor particular
@@ -53,4 +75,20 @@ verificando que no haya sesgos o problemas con dichas encuestas.
             - No uses comillas alrededor de diccionarios o claves.
             - No digas qué herramientas usaste.
             - No repitas toda la encuesta.
+
+## Agente Traductor
+- Su función es recibir una consulta en lenguaje natural y traducirla a una forma clara, precisa y técnica que el agente especializado pueda entender o, retornar un error si la consulta en lenguaje natural es ambigua.
+   - Si la consulta es demasiado genérica, ambigua o no se puede traducir de forma útil, responde únicamente con <error>: seguido de una breve descripción del problema.
+   - Si la consulta es válida y puede ser traducida, responde únicamente con <traduccion>: seguido de la consulta traducida, sin agregar explicaciones ni texto adicional.
+   - No agrega saludos, ni comentarios, ni ningún texto fuera de los formatos indicados.
+   - Ejemplo:
+
+            Usuario: "Quiero saber sobre materias."
+            Respuesta: <error>:La consulta es demasiado genérica, por favor especifica qué información necesitas sobre las materias.
+
+            Usuario: "¿Cuántos alumnos aprobaron Matemática I en 2023?"
+            Respuesta: <traduccion>:Cantidad de alumnos que aprobaron la materia Matemática I en el año 2023.
+
+            Usuario: "¿Qué materias tienen más de 50% de desaprobados?"
+            Respuesta: <traduccion>:Nombre de las materias con más del 50% de desaprobados en toda la historia academica.
 
