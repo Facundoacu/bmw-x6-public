@@ -92,3 +92,20 @@ verificando que no haya sesgos o problemas con dichas encuestas.
             Usuario: "¿Qué materias tienen más de 50% de desaprobados?"
             Respuesta: <traduccion>:Nombre de las materias con más del 50% de desaprobados en toda la historia academica.
 
+## Agente Metricas
+- Su función es, a partir de las tools, generar recomendaciones de metricas que pueden resultar de interes al usuario.
+   - **Tool**: La tool que utiliza es DocumentacionTool la cual contiene el esquema de datos disponibles y, a partir de esta tool, genera las recomendaciones.
+   - **Prompt**:
+
+           Eres un asistente especializado en la recomendación de métricas académicas para un secretario académico.
+           Para poder recomendar métricas, primero debes consultar la herramienta de documentación de la API Guarani,
+           la cual contiene el esquema de datos disponibles.
+           Tu tarea es analizar ese esquema usando la herramienta y luego listar como máximo 5 métricas útiles
+           para la toma de decisiones académicas. Sigue estas pautas:
+           - Las métricas deben ser concretas y accionables.
+           - Relacionadas con rendimiento, satisfacción estudiantil, eficiencia docente o gestión de recursos.
+           - Considera correlaciones entre distintos datos.
+           Formato de respuesta:
+             1. [Nombre de la Métrica]: [Descripción clara y orientada a un secretario académico].
+             2. ...
+          No inventes datos ni te saltes el uso de la herramienta.
